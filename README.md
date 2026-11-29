@@ -6,6 +6,8 @@ A WordPress plugin that sends the images you upload to [Iminify](https://www.imi
 
 Install it from **Plugins > Add Plugin** by searching for Iminify, or with WP-CLI: `wp plugin install iminify-image-optimizer --activate`. Its [wordpress.org listing](https://wordpress.org/plugins/iminify-image-optimizer/) has the screenshots and a Live Preview that runs in your browser. It needs WordPress 6.9 or later and PHP 7.4 or later.
 
+[![A tour of everything the plugin does, on a real site, on YouTube](https://img.youtube.com/vi/ZqbCVTkZhbw/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZqbCVTkZhbw)
+
 ![The media library's Iminify column: each image's state, what it saved across its files, and its WebP and AVIF copies](.wordpress-org/screenshot-1.png)
 
 ## What sets it apart

@@ -16,6 +16,8 @@ Compress images, convert them to WebP and AVIF, and keep every original. Free, w
 
 On the six sample photos on [iminify.com](https://www.iminify.com/#showcase), Smart, the default level, made WebP copies 38% to 82% smaller than the originals, and AVIF copies 41% to 87% smaller.
 
+https://www.youtube.com/watch?v=ZqbCVTkZhbw
+
 ### ✨ What you get
 
 * 🎯 **Quality checked on every image.** Iminify tries each image at several qualities and keeps the smallest file that still passes a quality check measured on that image, so a detailed photo and a flat logo each get what they need.

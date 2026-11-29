@@ -16,14 +16,16 @@
 /**
  * Addresses a shipped file may hold outside Action Scheduler's folder, each
  * matched as the start of an address: the service itself, the licence, the
- * directory's support forum (the translations' header names it), and the
- * namespaces an SVG declares, which name no request.
+ * directory's support forum (the translations' header names it), YouTube,
+ * where the readme's tour video is, and the namespaces an SVG declares,
+ * which name no request.
  */
 const IMINIFY_BUILD_ALLOWED = array(
 	'https://www.iminify.com/',
 	'https://www.gnu.org/licenses/',
 	'https://fsf.org/',
 	'https://wordpress.org/support/plugin/iminify-image-optimizer',
+	'https://www.youtube.com/',
 	'http://www.w3.org/2000/svg',
 	'http://www.w3.org/1999/xlink',
 );
