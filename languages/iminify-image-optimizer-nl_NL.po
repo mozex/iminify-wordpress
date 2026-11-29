@@ -3497,11 +3497,11 @@ msgstr "Je server leest geen .htaccess bestanden en ook niet de configuratie van
 
 #: assets/build/settings.js:36
 msgid "Your site runs on Nginx, which doesn't read .htaccess. Put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
-msgstr "Je site draait op Nginx, dat .htaccess niet leest. Zet de eerste regels bovenaan het server-blok van de site, vóór elke if of rewrite, en het location-blok boven elk ander location-blok voor afbeeldingen, en herlaad daarna Nginx. Kopieer naar het location-blok alle expires-, Cache-Control- of add_header-regels die je afbeeldingen nodig hebben, omdat de add_header daarin die van het server-blok vervangt:"
+msgstr "Je site draait op Nginx, dat .htaccess niet leest. Zet de eerste regels bovenaan het serverblok van de site, vóór elke if of rewrite, en het locatieblok boven elk ander locatieblok voor afbeeldingen, en herlaad daarna Nginx. Kopieer naar het locatieblok alle expires, Cache-Control of add_header regels die je afbeeldingen nodig hebben, omdat de add_header daarin die van het serverblok vervangt:"
 
 #: assets/build/settings.js:36
 msgid "For Nginx, put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
-msgstr "Zet voor Nginx de eerste regels bovenaan het server-blok van de site, vóór elke if of rewrite, en het location-blok boven elk ander location-blok voor afbeeldingen, en herlaad daarna Nginx. Kopieer naar het location-blok alle expires-, Cache-Control- of add_header-regels die je afbeeldingen nodig hebben, omdat de add_header daarin die van het server-blok vervangt:"
+msgstr "Zet voor Nginx de eerste regels bovenaan het serverblok van de site, vóór elke if of rewrite, en het locatieblok boven elk ander locatieblok voor afbeeldingen, en herlaad daarna Nginx. Kopieer naar het locatieblok alle expires, Cache-Control of add_header regels die je afbeeldingen nodig hebben, omdat de add_header daarin die van het serverblok vervangt:"
 
 #. translators: %s: the folders the rules cover, separated by commas.
 #: assets/build/settings.js:37

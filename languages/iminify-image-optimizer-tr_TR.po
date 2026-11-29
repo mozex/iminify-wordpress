@@ -323,7 +323,7 @@ msgstr "Optimize ediliyor"
 #: assets/build/bulk.js:7
 #: assets/build/folders.js:8
 msgid "Waiting for the next batch"
-msgstr "Hakkın yenilenmesini bekliyor"
+msgstr "Sonraki grup bekleniyor"
 
 #: includes/admin/class-media-view.php:847
 msgid "Waiting for the connection"
@@ -346,7 +346,7 @@ msgstr "Optimize edilmedi"
 
 #: includes/admin/class-media-view.php:889
 msgid "The next batch is open, so it goes out shortly."
-msgstr "Hak yenilendi, bu yüzden görsel birazdan gönderilecek."
+msgstr "Sıradaki grup açıldı, bu nedenle kısa süre içinde gönderilecek."
 
 #. translators: %s: the date and time the next batch opens.
 #: includes/admin/class-media-view.php:891
@@ -1065,7 +1065,7 @@ msgstr "İşlem, bu sitenin Iminify bağlantısını bekliyor ve bağlantı çal
 
 #: includes/class-cli.php:628
 msgid "The run goes on in the background once it stops."
-msgstr "O eklenti durduğunda işlem arka planda sürer."
+msgstr "Durduğunda işlem arka planda devam eder."
 
 #. translators: %s: the date and time the next batch opens.
 #: includes/class-cli.php:639
@@ -1409,7 +1409,7 @@ msgstr "Denetim yalnızca bu sitenin kendi sayfalarını tarar. Bu sitedeki bir 
 
 #: includes/class-messages.php:166
 msgid "The network's key was made for a single site, so the network's sites can't join with it. A super admin connects the network again from the network admin."
-msgstr "Ağın anahtarı tek bir site için oluşturulmuş, bu yüzden ağın siteleri bu anahtarla katılamaz. Bir süper yönetici, ağı Ağ yöneticisi bölümünden yeniden bağlar."
+msgstr "Ağın anahtarı tek bir site için oluşturulmuş, bu nedenle ağın siteleri onunla katılamaz. Bir süper yönetici ağ yönetiminden ağı yeniden bağlar."
 
 #: includes/class-messages.php:168
 msgid "The network already has as many sites as one network can hold. Remove a site you no longer use under Settings, Sites on iminify.com, or connect this site on its own."
@@ -1433,7 +1433,7 @@ msgstr "Bu site, ücretsiz Pro denemesini başka bir Iminify hesabında kulland�
 
 #: includes/class-network.php:213
 msgid "The network isn't connected to Iminify. A super admin connects it from the network admin."
-msgstr "Ağ Iminify’a bağlı değil. Bir süper yönetici ağı Ağ yöneticisi bölümünden bağlar."
+msgstr "Ağ Iminify'a bağlı değil. Bir süper yönetici ağı ağ yöneticisinden bağlar."
 
 #: includes/class-network.php:223
 msgid "This site is joining the network already. Wait a moment and look again."
@@ -1445,11 +1445,11 @@ msgstr "Devam etmeyi bekliyor: bu görsel yoldayken eklenti etkisizleştirildi."
 
 #: includes/class-reasons.php:151
 msgid "Waiting for the next batch."
-msgstr "Hakkın yenilenmesini bekliyor."
+msgstr "Sonraki grup bekleniyor."
 
 #: includes/class-reasons.php:153
 msgid "Waiting for the site to be connected to Iminify."
-msgstr "Sitenin Iminify’a bağlanmasını bekliyor."
+msgstr "Sitenin Iminify'a bağlanması bekleniyor."
 
 #: includes/class-reasons.php:155
 msgid "Not optimized: the bulk run was stopped."
@@ -1457,7 +1457,7 @@ msgstr "Optimize edilmedi: toplu işlem durduruldu."
 
 #: includes/class-reasons.php:157
 msgid "Not optimized: the site isn't connected to Iminify."
-msgstr "Optimize edilmedi: site Iminify’a bağlı değil."
+msgstr "Optimize edilmedi: Site Iminify'a bağlı değil."
 
 #: includes/class-reasons.php:159
 msgid "Not optimized: update the Iminify plugin first."
@@ -1482,7 +1482,7 @@ msgstr "Bu sunucudaki PHP zip dosyalarını açamıyor: barındırma sağlayıc�
 
 #: includes/class-reasons.php:169
 msgid "Iminify's download couldn't be opened."
-msgstr "Iminify’dan indirilen dosya açılamadı."
+msgstr "Iminify'dan indirilen açılamadı."
 
 #: includes/class-reasons.php:171
 msgid "Not sent: this image's original is too large to send, past your plan's file size or more than this server's memory can hold."
@@ -1630,7 +1630,7 @@ msgstr "Bu görselin özgün hâli saklanmadığı için geri yüklenemez."
 #: includes/class-reasons.php:262
 #, php-format
 msgid "%s kept no original of this image that Iminify can check, so it can't be restored here."
-msgstr "%s eklentisi, bu görselin Iminify’ın doğrulayabileceği bir özgün hâlini saklamadı, bu yüzden görsel burada geri yüklenemez."
+msgstr "%s bu görselin Iminify tarafından denetlenebilecek bir özgününü saklamadı, bu yüzden burada geri yüklenemez."
 
 #. translators: %s: the reason the connection failed.
 #: includes/class-reasons.php:268
@@ -1700,7 +1700,7 @@ msgstr "Bir ağda diğer klasörler ana sitede seçilir."
 #: includes/folders/class-folders.php:285
 #, php-format
 msgid "That folder is already in the list, inside %s."
-msgstr "Bu klasör zaten listedeki %s klasörünün içinde."
+msgstr "Bu klasör zaten listede yer alan %s klasörünün içinde."
 
 #: includes/folders/class-folders.php:298
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
@@ -1716,7 +1716,7 @@ msgstr "Önce Iminify eklentisini güncelleyin."
 #: includes/media/class-optimizer.php:308
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
-msgstr "Hesabınızın günlük görsel hakkı doldu. Hakkınız %s tarihinde yenilenir."
+msgstr "Hesabınızın bugünkü görsel hakkı bitti. Sonraki grup şu tarihte açılacak: %s."
 
 #: includes/folders/class-optimizer.php:169
 #: includes/media/class-optimizer.php:320
@@ -1803,15 +1803,15 @@ msgstr "Bu görselin özgün hâli gönderilemeyecek kadar büyük: planınızı
 
 #: includes/switching/class-converter.php:52
 msgid "Deactivate Converter for Media, or turn off \"Conversion of new images\" in its General Settings, under Settings, Converter for Media."
-msgstr "Converter for Media eklentisini etkisizleştirin ya da Ayarlar, Converter for Media altındaki General Settings bölümünde “Conversion of new images” seçeneğini kapatın."
+msgstr "Converter for Media eklentisini etkisizleştirin ya da Ayarlar, Converter for Media altındaki General Settings bölümünden \"Conversion of new images\" ayarını kapatın."
 
 #: includes/switching/class-elementor.php:70
 msgid "Deactivate Image Optimizer by Elementor, or turn off \"Optimize new uploads\" under Elementor, Image Optimization, Settings."
-msgstr "Image Optimizer by Elementor eklentisini etkisizleştirin ya da Elementor, Image Optimization, Settings altında “Optimize new uploads” seçeneğini kapatın."
+msgstr "Image Optimizer by Elementor eklentisini etkisizleştirin ya da Elementor, Image Optimization, Settings altından \"Optimize new uploads\" seçeneğini kapatın."
 
 #: includes/switching/class-elementor.php:194
 msgid "Image Optimizer by Elementor converted this image, giving it a new address that your posts now link to, and kept its original beside it. Its own Restore puts the original back, with its address, while that plugin is installed; Iminify doesn't rewrite your posts, so it doesn't restore this image."
-msgstr "Image Optimizer by Elementor bu görseli dönüştürdü, ona yazılarınızın artık bağlandığı yeni bir adres verdi ve özgün hâlini yanında sakladı. O eklenti kurulu olduğu sürece kendi Restore düğmesi özgün hâli adresiyle birlikte geri koyar; Iminify yazılarınızı yeniden yazmadığı için bu görseli geri yüklemez."
+msgstr "Image Optimizer by Elementor bu görseli dönüştürdü, yazılarınızın artık bağlantı verdiği yeni bir adres atadı ve özgün hâlini yanında tuttu. Bu eklenti kurulu olduğu sürece kendi Restore seçeneği adresiyle birlikte özgün hâlini geri getirir; Iminify yazılarınızı yeniden yazmadığından bu görseli geri yüklemez."
 
 #: includes/switching/class-ewww.php:53
 msgid "Deactivate EWWW Image Optimizer."
@@ -2390,7 +2390,7 @@ msgstr "Duraklatıldı"
 
 #: assets/build/bulk.js:7
 msgid "Waiting for another optimizer"
-msgstr "Diğer eklentiyi bekliyor"
+msgstr "Başka bir optimize edici bekleniyor"
 
 #: assets/build/bulk.js:7
 msgid "Not moving"
@@ -2600,7 +2600,7 @@ msgstr "Planları karşılaştır"
 
 #: assets/build/bulk.js:17
 msgid "Connect this site to Iminify to optimize its images."
-msgstr "Görsellerini optimize etmek için bu siteyi Iminify’a bağlayın."
+msgstr "Görsellerini optimize etmek için bu siteyi Iminify'a bağlayın."
 
 #: assets/build/bulk.js:17
 msgid "The server is low on disk space, so nothing is optimized until some is freed."
@@ -2725,7 +2725,7 @@ msgstr "Bu görseller özgün hâllerinden yeniden optimize edilsin mi? Her biri
 
 #: assets/build/bulk.js:31
 msgid "LiteSpeed Cache is active. Whenever WordPress makes an image's sizes again (Regenerate Thumbnails, or replacing an image), it deletes the WebP and AVIF copies beside it and puts back the old files it kept of an image it optimized, so Iminify reads that image as changed. \"Remove Original Image Backups\", under LiteSpeed Cache, Image Optimization, stops it putting old files back."
-msgstr "LiteSpeed Cache etkin. WordPress bir görselin boyutlarını yeniden oluşturduğunda (Regenerate Thumbnails ile ya da bir görselin yerine yenisi konduğunda) LiteSpeed Cache yanındaki WebP ve AVIF kopyalarını siler ve optimize ettiği bir görsel için sakladığı eski dosyaları geri koyar; bu yüzden Iminify o görseli değişmiş olarak okur. LiteSpeed Cache, Image Optimization altındaki “Remove Original Image Backups” seçeneği, eski dosyaları geri koymasını durdurur."
+msgstr "LiteSpeed Cache etkin. WordPress bir görselin boyutlarını yeniden oluşturduğunda (Regenerate Thumbnails ile ya da bir görselin yerine yenisi konduğunda) LiteSpeed Cache yanındaki WebP ve AVIF kopyalarını siler ve optimize ettiği bir görsel için sakladığı eski dosyaları geri koyar; bu yüzden Iminify o görseli değişmiş olarak okur. LiteSpeed Cache, Image Optimization altındaki \"Remove Original Image Backups\" seçeneği, eski dosyaları geri koymasını durdurur."
 
 #: assets/build/bulk.js:31
 msgid "In the background"
@@ -2868,13 +2868,13 @@ msgstr "Üst teması"
 #: assets/build/folders.js:2
 #, js-format
 msgid "Add your theme, %s"
-msgstr "Temanızı ekle: %s"
+msgstr "Temanızı ekleyin: %s"
 
 #. translators: %s: the parent theme's name.
 #: assets/build/folders.js:3
 #, js-format
 msgid "Add its parent theme, %s"
-msgstr "Üst temasını ekle: %s"
+msgstr "Üst temasını ekleyin: %s"
 
 #: assets/build/folders.js:3
 msgid "Add"
@@ -3203,7 +3203,7 @@ msgstr "Bu anahtarla bağla"
 
 #: assets/build/settings.js:9
 msgid "becomes"
-msgstr "yerine"
+msgstr "dönüşür"
 
 #: assets/build/settings.js:9
 msgid "no change"
@@ -3360,7 +3360,7 @@ msgstr "Eklenti <file /> dosyasına yazamıyor. Bu satırları dosyadan elle kal
 
 #: assets/build/settings.js:21
 msgid "Every site of the network shares these lines, so someone who can manage the network removes them, from the network admin’s Iminify settings."
-msgstr "Ağın her sitesi bu satırları paylaşıyor; bu yüzden onları ağı yönetebilen biri, Ağ yöneticisi bölümündeki Iminify ayarlarından kaldırır."
+msgstr "Ağın her sitesi bu satırları paylaşıyor; bu yüzden ağı yönetebilen biri, onları ağ yöneticisinin Iminify ayarlarından kaldırır."
 
 #: assets/build/settings.js:21
 msgid "Every site of the network shares these lines, so a super admin removes them, on this page."
@@ -3403,8 +3403,8 @@ msgstr[1] "%d görsel optimize ediliyor."
 #, js-format
 msgid "%d image is waiting for the next batch."
 msgid_plural "%d images are waiting for the next batch."
-msgstr[0] "%d görsel, hakkın yenilenmesini bekliyor."
-msgstr[1] "%d görsel, hakkın yenilenmesini bekliyor."
+msgstr[0] "%d görsel sonraki grubu bekliyor."
+msgstr[1] "%d görsel sonraki grubu bekliyor."
 
 #. translators: %d: how many images.
 #: assets/build/settings.js:26
@@ -3418,7 +3418,7 @@ msgstr[1] "%d görsel sitenin bağlanmasını bekliyor. Site bağlandığında k
 #: assets/build/settings.js:27
 #, js-format
 msgid "The next batch opens on %s. New uploads go first, by themselves."
-msgstr "Görsel hakkınız %s tarihinde yenilenir. Önce yeni yüklemeler kendiliğinden gönderilir."
+msgstr "Sonraki grup %s tarihinde açılır. Yeni yüklemeler kendiliğinden ilk sırada gider."
 
 #: assets/build/settings.js:27
 msgid "Queue"
@@ -3473,7 +3473,7 @@ msgstr "<file /> dosyası <begin /> satırını içeriyor ama <end /> satırın�
 
 #: assets/build/settings.js:36
 msgid "Your uploads folder isn't inside the folder that holds the site's .htaccess file, so no rule there can name it. Choose picture tags."
-msgstr "Yüklemeler klasörünüz, sitenin .htaccess dosyasını barındıran klasörün içinde değil; bu yüzden oradaki hiçbir kural onu adlandıramaz. Picture etiketlerini seçin."
+msgstr "Yüklemeler klasörünüz sitenin .htaccess dosyasını içeren klasörün içinde değil; bu yüzden oradaki hiçbir kural onu belirtemez. picture etiketlerini seçin."
 
 #: assets/build/settings.js:36
 msgid "There’s no <file /> yet. Create it with these lines, then save again."
@@ -3493,7 +3493,7 @@ msgstr "Eklenti <file /> dosyasına yazamıyor. Bu satırları dosyanın sonuna 
 
 #: assets/build/settings.js:36
 msgid "Your server reads neither .htaccess files nor Nginx's configuration, so the plugin has no rules to give it. Choose picture tags."
-msgstr "Sunucunuz ne .htaccess dosyalarını ne de Nginx yapılandırmasını okuyor, bu yüzden eklentinin ona verebileceği kural yok. Picture etiketlerini seçin."
+msgstr "Sunucunuz ne .htaccess dosyalarını ne de Nginx yapılandırmasını okuyor, bu yüzden eklentinin ona verecek bir kuralı yok. picture etiketlerini seçin."
 
 #: assets/build/settings.js:36
 msgid "Your site runs on Nginx, which doesn't read .htaccess. Put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
@@ -3675,11 +3675,11 @@ msgstr "Bağlantı zamanında onaylanmadı ya da reddedildi. Yeniden denemek iç
 
 #: assets/build/settings.js:37
 msgid "The network is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
-msgstr "Ağın bağlantısı burada kesildi, ancak anahtarı Iminify’da durdurulamadı. Bağlantıyı iminify.com’da Settings, Sites altında da kesin."
+msgstr "Ağın bağlantısı burada kesildi, ancak anahtarı Iminify üzerinde durdurulamadı. Bağlantıyı iminify.com üzerinde Settings, Sites altından da kesin."
 
 #: assets/build/settings.js:37
 msgid "The site is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
-msgstr "Sitenin bağlantısı burada kesildi, ancak anahtarı Iminify’da durdurulamadı. Bağlantıyı iminify.com’da Settings, Sites altında da kesin."
+msgstr "Sitenin bağlantısı burada kesildi, ancak anahtarı Iminify üzerinde durdurulamadı. Bağlantıyı iminify.com üzerinde Settings, Sites altından da kesin."
 
 #: assets/build/settings.js:37
 msgid "The site joined the network."
@@ -3725,7 +3725,7 @@ msgstr "Iminify ağın bağlantısını kesti, bu yüzden sitelerindeki yeni yü
 
 #: assets/build/settings.js:38
 msgid "Iminify disconnected the network, so new uploads aren't optimized. A super admin connects it again in the network admin."
-msgstr "Iminify ağın bağlantısını kesti, bu yüzden yeni yüklemeler optimize edilmiyor. Bir süper yönetici ağı Ağ yöneticisi bölümünde yeniden bağlar."
+msgstr "Iminify ağın bağlantısını kesti, bu nedenle yeni yüklemeler optimize edilmiyor. Bir süper yönetici, ağ yöneticisinden ağı yeniden bağlar."
 
 #: assets/build/settings.js:38
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Join the network again, or connect the site on its own, to carry on."
