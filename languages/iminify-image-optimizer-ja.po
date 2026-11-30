@@ -434,7 +434,7 @@ msgstr "コピー"
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
 #: assets/build/bulk.js:25
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "AI で代替テキストを作成"
 
@@ -552,7 +552,7 @@ msgstr "Iminify の設定を開く"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connected"
 msgstr "接続済み"
 
@@ -560,7 +560,7 @@ msgstr "接続済み"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Not connected"
 msgstr "未接続"
 
@@ -631,52 +631,52 @@ msgid "Those settings changed since they were shown. Look at them again before u
 msgstr "表示された後に設定が変更されました。使用する前にもう一度確認してください。"
 
 #: includes/admin/class-settings-import.php:208
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize new uploads"
 msgstr "新しいアップロードを最適化"
 
 #: includes/admin/class-settings-import.php:210
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Compression level"
 msgstr "圧縮レベル"
 
 #: includes/admin/class-settings-import.php:212
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make WebP copies"
 msgstr "WebP のコピーを作成"
 
 #: includes/admin/class-settings-import.php:214
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make AVIF copies"
 msgstr "AVIF のコピーを作成"
 
 #: includes/admin/class-settings-import.php:216
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Maximum width, in pixels"
 msgstr "最大幅 (ピクセル)"
 
 #: includes/admin/class-settings-import.php:218
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Size limit, in KB"
 msgstr "サイズ上限 (KB)"
 
 #: includes/admin/class-settings-import.php:220
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep metadata"
 msgstr "メタデータを保持"
 
 #: includes/admin/class-settings-import.php:222
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Sizes to optimize"
 msgstr "最適化するサイズ"
 
 #: includes/admin/class-settings-import.php:224
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep a backup of each original"
 msgstr "元の画像のバックアップを保持"
 
 #: includes/admin/class-settings-import.php:242
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "No limit"
 msgstr "上限なし"
 
@@ -1895,7 +1895,7 @@ msgstr "読み込み中…"
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
 #: assets/build/settings.js:2
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Try again"
 msgstr "再試行"
 
@@ -2190,7 +2190,7 @@ msgstr "コピー"
 #: assets/build/media.js:1
 #: assets/build/settings.js:1
 #: assets/build/settings.js:9
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -2435,7 +2435,7 @@ msgid_plural "%d images couldn't be restored. Their panels in the media library 
 msgstr[0] "%d 枚の画像を復元できませんでした。理由はメディアライブラリの各画像のパネルに表示されています。"
 
 #: assets/build/bulk.js:13
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Start now"
 msgstr "今すぐ開始"
 
@@ -2800,7 +2800,7 @@ msgid "Choose your theme or any folder in wp-content, and Iminify optimizes the 
 msgstr "テーマまたは wp-content 内の任意のフォルダーを選択すると、Iminify がその中の画像を、その場所のまま、それぞれのバックアップを保持して最適化します。"
 
 #: assets/build/folders.js:1
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Remove"
 msgstr "削除"
 
@@ -2939,7 +2939,7 @@ msgstr "このサイトと Iminify の接続を解除しますか ? 新しいア
 
 #: assets/build/settings.js:2
 #: assets/build/settings.js:9
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Disconnect"
 msgstr "接続解除"
 
@@ -3064,7 +3064,7 @@ msgid "How connecting works"
 msgstr "接続のしくみ"
 
 #: assets/build/settings.js:9
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Waiting for your approval"
 msgstr "承認待ち"
 
@@ -3148,534 +3148,530 @@ msgstr "サイトキー"
 msgid "Connect with this key"
 msgstr "このキーで接続"
 
-#: assets/build/settings.js:9
-msgid "becomes"
-msgstr "変更後:"
-
-#: assets/build/settings.js:9
+#: assets/build/settings.js:10
 msgid "no change"
 msgstr "変更なし"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:10
+#: assets/build/settings.js:11
 #, js-format
 msgid "%s’s settings"
 msgstr "%s の設定"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:11
+#: assets/build/settings.js:12
 #, js-format
 msgid "Iminify found %s’s settings on this site. It can set this site’s settings to match them, as far as Iminify has the same settings: the compression level, the maximum width, metadata, WebP and AVIF copies, the sizes and backups. You see what changes before anything does."
 msgstr "Iminify は、このサイトで %s の設定を見つけました。Iminify に同じ設定がある範囲で、このサイトの設定をそれに合わせることができます: 圧縮レベル、最大幅、メタデータ、WebP と AVIF のコピー、サイズ、バックアップ。実際に変更される前に、変更内容を確認できます。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 #, js-format
 msgid "Use %s’s settings"
 msgstr "%s の設定を使用"
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 msgid "No thanks"
 msgstr "使用しない"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:13
+#: assets/build/settings.js:14
 #, js-format
 msgid "This site already uses what %s’s settings match."
 msgstr "このサイトはすでに、%s の設定に対応する内容を使用しています。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:14
+#: assets/build/settings.js:15
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them, and using them replaces the changes you haven’t saved in the settings below."
 msgstr "%s の設定から、Iminify は次の内容を設定します。使用するまで何も変更されません。使用すると、以下の設定で保存していない変更は置き換えられます。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:15
+#: assets/build/settings.js:16
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them."
 msgstr "%s の設定から、Iminify は次の内容を設定します。使用するまで何も変更されません。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 #, js-format
 msgid "None of %s’s settings has a match in Iminify, so this site keeps its own."
 msgstr "%s の設定には Iminify で対応するものがないため、このサイトは現在の設定を維持します。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Use these settings"
 msgstr "これらの設定を使用"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "OK"
 msgstr "OK"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Open the network's Iminify settings"
 msgstr "サイトネットワークの Iminify 設定を開く"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's connection"
 msgstr "サイトネットワークの接続"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify. A super admin connects and disconnects the network in the network admin."
 msgstr "これはサイトネットワークのメインサイトのため、サイトネットワークの Iminify への接続を使用します。サイトネットワークの接続と接続解除は、特権管理者がサイトネットワーク管理画面で行います。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify, which isn't made yet. A super admin connects the network in the network admin, and every site joins it by itself."
 msgstr "これはサイトネットワークのメインサイトのため、サイトネットワークの Iminify への接続を使用しますが、その接続はまだ行われていません。特権管理者がサイトネットワーク管理画面でサイトネットワークを接続すると、各サイトが自動的に参加します。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's sites"
 msgstr "サイトネットワークのサイト"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This key was made for a single site, so the network's sites can't join with it. Disconnect, then connect the network again, or make a key under Settings, Sites on iminify.com with This is a multisite network ticked."
 msgstr "このキーは単一サイト用に作成されたため、サイトネットワークのサイトはこのキーで参加できません。接続を解除してからサイトネットワークを再接続するか、iminify.com の「Settings」→「Sites」で「This is a multisite network」にチェックを入れてキーを作成してください。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site of the network joins by itself the first time it needs Iminify, with a key of its own, and starts with the main site's settings. Each counts as a site of its own on your account. A site disconnected on its own page, or under Settings, Sites on iminify.com, doesn't join again by itself."
 msgstr "サイトネットワークの各サイトは、初めて Iminify が必要になったときに独自のキーで自動的に参加し、メインサイトの設定で開始します。各サイトは、アカウント上でそれぞれ独立した1サイトとしてカウントされます。サイト自身のページ、または iminify.com の「Settings」→「Sites」で接続を解除したサイトは、自動的に再参加しません。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site's settings are on its own Settings, Iminify page. The images in themes and other folders are the main site's to optimize, once for the whole network."
 msgstr "各サイトの設定は、それぞれの「設定」→「Iminify」ページにあります。テーマやその他のフォルダーの画像は、メインサイトがサイトネットワーク全体に対して一度だけ最適化します。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's settings"
 msgstr "メインサイトの設定"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's other folders"
 msgstr "メインサイトのその他のフォルダー"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "How a network connects"
 msgstr "サイトネットワークの接続のしくみ"
 
-#: assets/build/settings.js:16
 #: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "Join the network"
 msgstr "サイトネットワークに参加"
 
 #. translators: %s: the network's name.
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 #, js-format
 msgid "%s is connected to Iminify. This site can join it with a key of its own, and counts as a site of its own on the account."
 msgstr "%s は Iminify に接続されています。このサイトは独自のキーで参加でき、アカウント上で独立した1サイトとしてカウントされます。"
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In WordPress’s rewrite rules:"
 msgstr "WordPress のリライトルール内:"
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In <file />:"
 msgstr "<file /> 内:"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:18
+#: assets/build/settings.js:19
 #, js-format
 msgid "Take %s’s rule out of WordPress’s rewrite rules? Every other rule stays."
 msgstr "WordPress のリライトルールから %s のルールを削除しますか ? その他のルールはすべて残ります。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:19
+#: assets/build/settings.js:20
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is. Nginx keeps them until it is reloaded, so reload it afterwards."
 msgstr "このファイルから %s の行を削除しますか ? ファイル内のその他の内容はそのまま残ります。Nginx は再読み込みされるまでこれらの行を保持するため、削除後に再読み込みしてください。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:20
+#: assets/build/settings.js:21
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is."
 msgstr "このファイルから %s の行を削除しますか ? ファイル内のその他の内容はそのまま残ります。"
 
 #. translators: %s: the first line of another plugin's block, such as "# BEGIN EWWWIO".
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 #, js-format
 msgid "<file /> holds the line %s, but the block it starts has no end of its own, or runs across another block, so the plugin leaves the file alone. Remove the block’s lines by hand."
 msgstr "<file /> には %s という行がありますが、それで始まるブロックに終わりの行がないか、別のブロックとまたがっているため、プラグインはこのファイルを変更しません。ブロックの行を手動で削除してください。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand, then reload Nginx."
 msgstr "プラグインは <file /> に書き込めません。これらの行を手動で削除してから、Nginx を再読み込みしてください。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand."
 msgstr "プラグインは <file /> に書き込めません。これらの行を手動で削除してください。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so someone who can manage the network removes them, from the network admin’s Iminify settings."
 msgstr "これらの行はサイトネットワークのすべてのサイトで共有されているため、サイトネットワークを管理できるユーザーが、サイトネットワーク管理画面の Iminify 設定から削除します。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so a super admin removes them, on this page."
 msgstr "これらの行はサイトネットワークのすべてのサイトで共有されているため、特権管理者がこのページで削除します。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:22
+#: assets/build/settings.js:23
 #, js-format
 msgid "%s’s rewrite rule"
 msgstr "%s のリライトルール"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 #, js-format
 msgid "%s’s rules"
 msgstr "%s のルール"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Rules another optimizer left"
 msgstr "他の最適化プラグインが残したルール"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "The rules another optimizer left are gone."
 msgstr "他の最適化プラグインが残したルールは削除されました。"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "An image optimizer you had before left these rules behind when it was switched off. Iminify never removes another plugin’s rules by itself."
 msgstr "以前使用していた画像最適化プラグインが、無効化されたときにこれらのルールを残しました。Iminify が他のプラグインのルールを自動で削除することはありません。"
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:24
+#: assets/build/settings.js:25
 #, js-format
 msgid "%d image is being optimized."
 msgid_plural "%d images are being optimized."
 msgstr[0] "%d 枚の画像を最適化中です。"
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:25
+#: assets/build/settings.js:26
 #, js-format
 msgid "%d image is waiting for the next batch."
 msgid_plural "%d images are waiting for the next batch."
 msgstr[0] "%d 枚の画像が次の枠を待っています。"
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:26
+#: assets/build/settings.js:27
 #, js-format
 msgid "%d image is waiting for the site to be connected. It goes out by itself once it is."
 msgid_plural "%d images are waiting for the site to be connected. They go out by themselves once it is."
 msgstr[0] "%d 枚の画像がサイトの接続を待っています。接続されると自動的に送信されます。"
 
 #. translators: %s: the date and time the next batch opens.
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 #, js-format
 msgid "The next batch opens on %s. New uploads go first, by themselves."
 msgstr "次の枠は %s に開きます。新しいアップロードが自動的に優先されます。"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Queue"
 msgstr "キュー"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "The server is low on disk space, so Iminify has stopped optimizing images here. Free some up, then optimize the images marked \"Not optimized\"."
 msgstr "サーバーのディスク容量が不足しているため、Iminify はここでの画像の最適化を停止しました。空き容量を確保してから、「未最適化」と表示されている画像を最適化してください。"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Your server answered with an error once the rules were in, so the plugin took them out again and your images load as before. Ask your host whether .htaccess files may set rewrite rules and file types, or choose picture tags."
 msgstr "ルールを追加したところサーバーがエラーを返したため、プラグインはルールを削除しました。画像は以前と同じように読み込まれます。.htaccess ファイルでリライトルールとファイルタイプを設定できるかホスティング会社に確認するか、picture タグを選択してください。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:28
+#: assets/build/settings.js:29
 #, js-format
 msgid "Your server sends the WebP and AVIF copies. Checked %s."
 msgstr "サーバーは WebP と AVIF のコピーを配信しています。確認日時: %s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:30
+#: assets/build/settings.js:31
 #, js-format
 msgid "Your server still sends the originals: something answers for images before these rules are read, often Nginx in front of Apache. Add the Nginx lines below to its configuration, or choose picture tags. Checked %s."
 msgstr "サーバーはまだ元の画像を配信しています。これらのルールが読み込まれる前に、別のものが画像に応答しています。多くの場合、Apache の前段にある Nginx です。以下の Nginx の行をその設定に追加するか、picture タグを選択してください。確認日時: %s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:32
+#: assets/build/settings.js:33
 #, js-format
 msgid "Your server still sends the originals. Add the lines below to its configuration and reload Nginx, then save again. Checked %s."
 msgstr "サーバーはまだ元の画像を配信しています。以下の行を設定に追加して Nginx を再読み込みしてから、もう一度保存してください。確認日時: %s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:34
+#: assets/build/settings.js:35
 #, js-format
 msgid "Cloudflare answered with the original, so a visitor may never get a copy through these rules. Choose picture tags, which work behind Cloudflare. Checked %s."
 msgstr "Cloudflare が元の画像を返したため、これらのルールでは訪問者がコピーを受け取れない可能性があります。Cloudflare の背後でも機能する picture タグを選択してください。確認日時: %s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 #, js-format
 msgid "The plugin couldn't ask your site for an image to see whether the rules work, which happens when a site can't reach its own address. Open one of your images with a browser's developer tools: its type should read image/avif or image/webp. Tried %s."
 msgstr "プラグインは、ルールが機能しているか確認するための画像をサイトにリクエストできませんでした。これは、サイトが自身のアドレスにアクセスできない場合に起こります。ブラウザーの開発者ツールで画像を開き、タイプが image/avif または image/webp になっているか確認してください。試行日時: %s。"
 
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 msgid "The rules are in <file />."
 msgstr "ルールは <file /> にあります。"
 
 #. translators: <file /> is the file's path, <begin /> and <end /> the first and last lines of the plugin's block in it (such as "# BEGIN Iminify"), <closing /> the line </IfModule>.
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> holds the line <begin /> without its <end /> line, so the plugin leaves the file alone. Put the line <end /> back after the block’s last <closing />, or delete every line of the block, then save again."
 msgstr "<file /> には <begin /> の行がありますが、対応する <end /> の行がないため、プラグインはこのファイルを変更しません。ブロックの最後の <closing /> の後に <end /> の行を戻すか、ブロックの行をすべて削除してから、もう一度保存してください。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your uploads folder isn't inside the folder that holds the site's .htaccess file, so no rule there can name it. Choose picture tags."
 msgstr "アップロードフォルダーが、サイトの .htaccess ファイルがあるフォルダーの中にないため、そこに書いたルールでは対象にできません。picture タグを選択してください。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "There’s no <file /> yet. Create it with these lines, then save again."
 msgstr "<file /> はまだありません。これらの行で作成してから、もう一度保存してください。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> doesn’t turn on rewriting, so the plugin leaves it alone. If your server reads rewrite rules there, paste these lines into it, then save again."
 msgstr "<file /> でリライトが有効になっていないため、プラグインはこのファイルを変更しません。サーバーがそこにあるリライトルールを読み込む場合は、これらの行を貼り付けてから、もう一度保存してください。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines into it, above the rules WordPress gave the network, then save again."
 msgstr "プラグインは <file /> に書き込めません。WordPress がサイトネットワーク用に出力したルールの上に、これらの行を貼り付けてから、もう一度保存してください。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines at its end, then save again."
 msgstr "プラグインは <file /> に書き込めません。これらの行をファイルの末尾に貼り付けてから、もう一度保存してください。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your server reads neither .htaccess files nor Nginx's configuration, so the plugin has no rules to give it. Choose picture tags."
 msgstr "サーバーは .htaccess ファイルも Nginx の設定も読み込まないため、プラグインが提供できるルールはありません。picture タグを選択してください。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your site runs on Nginx, which doesn't read .htaccess. Put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "サイトは Nginx で動作しており、Nginx は .htaccess を読み込みません。最初の行をサイトの server ブロックの先頭、if や rewrite より前に置き、location を画像用の他の location より上に置いてから、Nginx を再読み込みしてください。location 内の add_header は server ブロックのものを置き換えるため、画像に必要な expires、Cache-Control、add_header の行を location 内にコピーしてください:"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "For Nginx, put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "Nginx の場合は、最初の行をサイトの server ブロックの先頭、if や rewrite より前に置き、location を画像用の他の location より上に置いてから、Nginx を再読み込みしてください。location 内の add_header は server ブロックのものを置き換えるため、画像に必要な expires、Cache-Control、add_header の行を location 内にコピーしてください:"
 
 #. translators: %s: the folders the rules cover, separated by commas.
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 #, js-format
 msgid "They cover: %s."
 msgstr "対象: %s。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They serve any WebP or AVIF copy named after an image beside it, so a copy another optimizer left there is served too until Iminify makes its own. Iminify never deletes another plugin’s copies."
 msgstr "これらのルールは、画像の横にあるその画像の名前を持つ WebP や AVIF のコピーを配信するため、他の最適化プラグインがそこに残したコピーも、Iminify が独自のコピーを作成するまで配信されます。Iminify が他のプラグインのコピーを削除することはありません。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Cloudflare answers for your site. It keeps one version of each image whatever the browser reads, so a browser that can't show AVIF could get the AVIF copy. Choose picture tags, which work behind any CDN."
 msgstr "サイトは Cloudflare を経由しています。Cloudflare はブラウザーの対応形式に関係なく各画像を1種類だけ保持するため、AVIF を表示できないブラウザーに AVIF のコピーが届く可能性があります。どの CDN の背後でも機能する picture タグを選択してください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WP Offload Media serves your images from its bucket, which these rules never reach, so those keep their originals. With its “Remove Local Media” on, the rules serve nothing."
 msgstr "WP Offload Media は画像をバケットから配信しており、これらのルールはそこに届かないため、それらの画像は元の画像のままになります。「Remove Local Media」がオンの場合、これらのルールは何も配信しません。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also reaches the images in raw HTML, page builders and your theme's own markup, the backgrounds set in the page itself, and the images in the folders you chose, by reading each page as it's sent. A background set in a stylesheet file keeps its original. A page your cache hasn't kept takes a little longer."
 msgstr "各ページを送信時に読み取ることで、生の HTML、ページビルダー、テーマ独自のマークアップ内の画像、ページ自体で設定された背景、選択したフォルダー内の画像にも適用されます。スタイルシートファイルで設定された背景は元の画像のままです。キャッシュされていないページは、表示に少し時間がかかります。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are, and your server sends the WebP or AVIF copy in place of the image to each browser that reads it. That reaches every image in the uploads folder and the folders you chose, backgrounds in stylesheet files too. Needs rules in your server’s configuration, written for you on Apache, and behind a CDN, one that keeps a version of each image per format."
 msgstr "ページはそのままで、サーバーが、WebP や AVIF を読み込める各ブラウザーに画像の代わりにそのコピーを配信します。アップロードフォルダーと選択したフォルダー内のすべての画像、スタイルシートファイル内の背景にも適用されます。サーバーの設定にルールが必要で、Apache では自動で書き込まれます。CDN の背後では、形式ごとに画像を別々に保持する CDN が必要です。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are: the copies are made, but no page names them."
 msgstr "ページはそのままです。コピーは作成されますが、どのページもそれを参照しません。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "For the images in your posts and those your theme shows through WordPress. Each page is the same for every visitor, so page caches and CDNs keep working, and a browser that reads neither format gets the original."
 msgstr "投稿内の画像と、テーマが WordPress を通じて表示する画像が対象です。各ページはすべての訪問者に同じ内容になるため、ページキャッシュや CDN はそのまま機能し、どちらの形式も読み込めないブラウザーには元の画像が配信されます。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimization"
 msgstr "最適化"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "These settings are kept with the site on iminify.com, which applies them to every image the site sends."
 msgstr "これらの設定はサイトとともに iminify.com に保存され、サイトが送信するすべての画像に適用されます。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Send each image to Iminify as it is uploaded."
 msgstr "画像がアップロードされるたびに Iminify に送信します。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A WebP copy of every size, served to browsers that read it. A copy larger than its image isn't kept."
 msgstr "すべてのサイズの WebP のコピーを作成し、対応するブラウザーに配信します。元の画像より大きいコピーは保持しません。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "An AVIF copy of every size too: usually smaller than WebP, and slower to make."
 msgstr "すべてのサイズの AVIF のコピーも作成します。通常は WebP より小さくなりますが、作成に時間がかかります。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Any width"
 msgstr "幅の制限なし"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Shrinks a wider main image to this width. Leave it empty to keep each image's width."
 msgstr "メイン画像がこの幅より広い場合は、この幅に縮小します。各画像の幅を維持するには空欄のままにしてください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Fits the main image under this size. Leave it empty for no limit."
 msgstr "メイン画像をこのサイズ以下に収めます。上限なしにするには空欄のままにしてください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keeps each image's EXIF data, such as the camera and the place it was taken. Off removes it."
 msgstr "カメラや撮影場所など、各画像の EXIF データを保持します。オフにすると削除されます。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Describes each image that has no alt text. An alt text you wrote is never replaced. A small copy of the image goes to Anthropic's AI, and each one counts against your AI alt texts for the day."
 msgstr "代替テキストのない各画像の説明を作成します。入力済みの代替テキストが置き換えられることはありません。画像の縮小コピーが Anthropic の AI に送信され、1枚ごとに本日の AI 代替テキストを1回分使用します。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Language of the alt text"
 msgstr "代替テキストの言語"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize every size"
 msgstr "すべてのサイズを最適化"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Every size WordPress makes of an upload. Turn it off to pick the sizes."
 msgstr "WordPress がアップロードから作成するすべてのサイズです。サイズを選ぶにはオフにしてください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "On this site"
 msgstr "このサイトの設定"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Kept in the uploads folder under iminify-backup, so any image can be restored as it was."
 msgstr "アップロードフォルダーの iminify-backup 内に保持され、どの画像も元の状態に復元できます。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WebP and AVIF on your pages"
 msgstr "ページでの WebP と AVIF"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them with picture tags"
 msgstr "picture タグで配信"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them on the whole page"
 msgstr "ページ全体で配信"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them through server rules"
 msgstr "サーバールールで配信"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Don't change the pages"
 msgstr "ページを変更しない"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Add the width, height and alt text images lack"
 msgstr "画像に不足している幅、高さ、代替テキストを追加"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Where a page’s markup leaves them out of an image from your media library, the plugin adds its width and height, so the page doesn’t jump as it loads, and the alt text it has in the library, as each page is sent. An alt text left empty on purpose stays empty."
 msgstr "ページのマークアップでメディアライブラリの画像に幅と高さが指定されていない場合、プラグインは各ページの送信時に幅と高さを追加して読み込み中のページのずれを防ぎ、ライブラリにある代替テキストも追加します。意図的に空にした代替テキストは空のままです。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "When you delete the plugin"
 msgstr "プラグインを削除するとき"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the WebP and AVIF copies"
 msgstr "WebP と AVIF のコピーも削除"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A page your cache kept with picture tags would show a broken image until the cache is cleared."
 msgstr "キャッシュに picture タグ付きで保存されたページは、キャッシュがクリアされるまで画像が壊れて表示されます。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the backups"
 msgstr "バックアップも削除"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They're the only originals of the images Iminify optimized, so those images can't be restored afterwards. With the copies deleted too, installing the plugin again would optimize those images a second time."
 msgstr "バックアップは Iminify が最適化した画像の唯一の元の画像のため、削除後はそれらの画像を復元できなくなります。コピーも削除した場合、プラグインを再インストールすると、それらの画像がもう一度最適化されます。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Save changes"
 msgstr "変更を保存"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Unsaved changes"
 msgstr "未保存の変更"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Needs attention"
 msgstr "要対応"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is connected."
 msgstr "サイトネットワークは接続されています。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is connected."
 msgstr "サイトは接続されています。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect the network to try again."
 msgstr "接続が時間内に承認されなかったか、拒否されました。もう一度試すには「サイトネットワークを接続」を押してください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect to try again."
 msgstr "接続が時間内に承認されなかったか、拒否されました。もう一度試すには「接続」を押してください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "サイトネットワークの接続はここでは解除されましたが、Iminify 側でキーを停止できませんでした。iminify.com の「Settings」→「Sites」でも接続を解除してください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "サイトの接続はここでは解除されましたが、Iminify 側でキーを停止できませんでした。iminify.com の「Settings」→「Sites」でも接続を解除してください。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site joined the network."
 msgstr "サイトがサイトネットワークに参加しました。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Move the connection here"
 msgstr "接続をこちらに移動"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connect this copy as its own site"
 msgstr "このコピーを独立したサイトとして接続"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 #, js-format
 msgid "This site now uses %s’s settings."
 msgstr "このサイトは %s の設定を使用するようになりました。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed. Reload Nginx so it stops serving them."
 msgstr "行を削除しました。それらの配信を止めるため、Nginx を再読み込みしてください。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed."
 msgstr "行を削除しました。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Settings saved."
 msgstr "設定を保存しました。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The images waiting are on their way."
 msgstr "待機中の画像を送信しています。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Your account's images for the day are still used up."
 msgstr "アカウントの本日の画像枠はまだ使い切ったままです。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads on its sites aren't optimized. Connect it again to carry on."
 msgstr "Iminify がサイトネットワークの接続を解除したため、そのサイトの新しいアップロードは最適化されません。続けるには再接続してください。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads aren't optimized. A super admin connects it again in the network admin."
 msgstr "Iminify がサイトネットワークの接続を解除したため、新しいアップロードは最適化されません。特権管理者がサイトネットワーク管理画面で再接続してください。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Join the network again, or connect the site on its own, to carry on."
 msgstr "Iminify がこのサイトの接続を解除したため、新しいアップロードは最適化されません。続けるには、サイトネットワークに再参加するか、サイトを単独で接続してください。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Connect it again to carry on."
 msgstr "Iminify がこのサイトの接続を解除したため、新しいアップロードは最適化されません。続けるには再接続してください。"
 
@@ -3683,3 +3679,9 @@ msgstr "Iminify がこのサイトの接続を解除したため、新しいア�
 #: iminify-image-optimizer.php
 msgid "https://www.iminify.com/wordpress-plugin"
 msgstr "https://www.iminify.com/wordpress-plugin"
+
+#. translators: 1: a setting's value now, 2: the value it takes instead.
+#: assets/build/settings.js:10
+#, js-format
+msgid "%1$s becomes %2$s"
+msgstr "%1$s から %2$s に変更"

@@ -437,7 +437,7 @@ msgstr "Kopier"
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
 #: assets/build/bulk.js:25
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "Skriv alt-tekst med KI"
 
@@ -555,7 +555,7 @@ msgstr "Åpne Iminify-innstillingene"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connected"
 msgstr "Tilkoblet"
 
@@ -563,7 +563,7 @@ msgstr "Tilkoblet"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Not connected"
 msgstr "Ikke tilkoblet"
 
@@ -634,52 +634,52 @@ msgid "Those settings changed since they were shown. Look at them again before u
 msgstr "Disse innstillingene er endret siden de ble vist. Se på dem igjen før du bruker dem."
 
 #: includes/admin/class-settings-import.php:208
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize new uploads"
 msgstr "Optimaliser nye opplastinger"
 
 #: includes/admin/class-settings-import.php:210
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Compression level"
 msgstr "Komprimeringsnivå"
 
 #: includes/admin/class-settings-import.php:212
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make WebP copies"
 msgstr "Lag WebP-kopier"
 
 #: includes/admin/class-settings-import.php:214
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make AVIF copies"
 msgstr "Lag AVIF-kopier"
 
 #: includes/admin/class-settings-import.php:216
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Maximum width, in pixels"
 msgstr "Maksimal bredde, i piksler"
 
 #: includes/admin/class-settings-import.php:218
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Size limit, in KB"
 msgstr "Størrelsesgrense, i KB"
 
 #: includes/admin/class-settings-import.php:220
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep metadata"
 msgstr "Behold metadata"
 
 #: includes/admin/class-settings-import.php:222
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Sizes to optimize"
 msgstr "Størrelser som skal optimaliseres"
 
 #: includes/admin/class-settings-import.php:224
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep a backup of each original"
 msgstr "Behold en sikkerhetskopi av hver original"
 
 #: includes/admin/class-settings-import.php:242
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "No limit"
 msgstr "Ingen grense"
 
@@ -1919,7 +1919,7 @@ msgstr "Laster…"
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
 #: assets/build/settings.js:2
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Try again"
 msgstr "Prøv igjen"
 
@@ -2220,7 +2220,7 @@ msgstr "Kopier"
 #: assets/build/media.js:1
 #: assets/build/settings.js:1
 #: assets/build/settings.js:9
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -2477,7 +2477,7 @@ msgstr[0] "%d bilde kunne ikke gjenopprettes. Panelet til bildet i mediebibliote
 msgstr[1] "%d bilder kunne ikke gjenopprettes. Panelene til bildene i mediebiblioteket forklarer hvorfor."
 
 #: assets/build/bulk.js:13
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Start now"
 msgstr "Start nå"
 
@@ -2852,7 +2852,7 @@ msgid "Choose your theme or any folder in wp-content, and Iminify optimizes the 
 msgstr "Velg temaet ditt eller en hvilken som helst mappe i wp-content, så optimaliserer Iminify bildene i den der de ligger, og tar en sikkerhetskopi av hvert."
 
 #: assets/build/folders.js:1
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Remove"
 msgstr "Fjern"
 
@@ -2992,7 +2992,7 @@ msgstr "Vil du koble dette nettstedet fra Iminify? Nye opplastinger blir ikke le
 
 #: assets/build/settings.js:2
 #: assets/build/settings.js:9
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Disconnect"
 msgstr "Koble fra"
 
@@ -3117,7 +3117,7 @@ msgid "How connecting works"
 msgstr "Slik fungerer tilkoblingen"
 
 #: assets/build/settings.js:9
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Waiting for your approval"
 msgstr "Venter på godkjenningen din"
 
@@ -3201,197 +3201,193 @@ msgstr "Nettstedsnøkkel"
 msgid "Connect with this key"
 msgstr "Koble til med denne nøkkelen"
 
-#: assets/build/settings.js:9
-msgid "becomes"
-msgstr "blir"
-
-#: assets/build/settings.js:9
+#: assets/build/settings.js:10
 msgid "no change"
 msgstr "ingen endring"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:10
+#: assets/build/settings.js:11
 #, js-format
 msgid "%s’s settings"
 msgstr "Innstillingene til %s"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:11
+#: assets/build/settings.js:12
 #, js-format
 msgid "Iminify found %s’s settings on this site. It can set this site’s settings to match them, as far as Iminify has the same settings: the compression level, the maximum width, metadata, WebP and AVIF copies, the sizes and backups. You see what changes before anything does."
 msgstr "Iminify fant innstillingene til %s på dette nettstedet og kan stille inn dette nettstedets innstillinger slik at de samsvarer med dem, så langt Iminify har de samme innstillingene: komprimeringsnivået, maksimal bredde, metadata, WebP- og AVIF-kopier, størrelsene og sikkerhetskopier. Du ser hva som endres, før noe endres."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 #, js-format
 msgid "Use %s’s settings"
 msgstr "Bruk innstillingene fra %s"
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 msgid "No thanks"
 msgstr "Nei takk"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:13
+#: assets/build/settings.js:14
 #, js-format
 msgid "This site already uses what %s’s settings match."
 msgstr "Dette nettstedet bruker allerede det innstillingene til %s tilsvarer."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:14
+#: assets/build/settings.js:15
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them, and using them replaces the changes you haven’t saved in the settings below."
 msgstr "Ut fra innstillingene til %s ville Iminify stilt inn disse. Ingenting endres før du bruker dem, og å bruke dem erstatter endringene du ikke har lagret i innstillingene nedenfor."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:15
+#: assets/build/settings.js:16
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them."
 msgstr "Ut fra innstillingene til %s ville Iminify stilt inn disse. Ingenting endres før du bruker dem."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 #, js-format
 msgid "None of %s’s settings has a match in Iminify, so this site keeps its own."
 msgstr "Ingen av innstillingene til %s har noe tilsvarende i Iminify, så dette nettstedet beholder sine egne."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Use these settings"
 msgstr "Bruk disse innstillingene"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "OK"
 msgstr "OK"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Open the network's Iminify settings"
 msgstr "Åpne nettverkets Iminify-innstillinger"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's connection"
 msgstr "Nettverkets tilkobling"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify. A super admin connects and disconnects the network in the network admin."
 msgstr "Dette er hovednettstedet i nettverket, så det bruker nettverkets tilkobling til Iminify. En superadmin kobler nettverket til og fra i nettverksadmin."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify, which isn't made yet. A super admin connects the network in the network admin, and every site joins it by itself."
 msgstr "Dette er hovednettstedet i nettverket, så det bruker nettverkets tilkobling til Iminify, som ikke er opprettet ennå. En superadmin kobler til nettverket i nettverksadmin, og hvert nettsted blir med av seg selv."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's sites"
 msgstr "Nettstedene i nettverket"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This key was made for a single site, so the network's sites can't join with it. Disconnect, then connect the network again, or make a key under Settings, Sites on iminify.com with This is a multisite network ticked."
 msgstr "Denne nøkkelen ble laget for ett enkelt nettsted, så nettstedene i nettverket kan ikke bruke den til å bli med. Koble fra, og koble deretter til nettverket på nytt, eller lag en nøkkel under Settings, Sites på iminify.com med «This is a multisite network» krysset av."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site of the network joins by itself the first time it needs Iminify, with a key of its own, and starts with the main site's settings. Each counts as a site of its own on your account. A site disconnected on its own page, or under Settings, Sites on iminify.com, doesn't join again by itself."
 msgstr "Hvert nettsted i nettverket blir med av seg selv første gang det trenger Iminify, med en egen nøkkel, og starter med innstillingene til hovednettstedet. Hvert av dem teller som et eget nettsted på kontoen din. Et nettsted som er koblet fra på sin egen side, eller under Settings, Sites på iminify.com, blir ikke med igjen av seg selv."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site's settings are on its own Settings, Iminify page. The images in themes and other folders are the main site's to optimize, once for the whole network."
 msgstr "Innstillingene for hvert nettsted ligger på nettstedets egen side Innstillinger, Iminify. Bildene i temaer og andre mapper optimaliseres av hovednettstedet, én gang for hele nettverket."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's settings"
 msgstr "Innstillingene til hovednettstedet"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's other folders"
 msgstr "Andre mapper på hovednettstedet"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "How a network connects"
 msgstr "Slik kobles et nettverk til"
 
-#: assets/build/settings.js:16
 #: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "Join the network"
 msgstr "Bli med i nettverket"
 
 #. translators: %s: the network's name.
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 #, js-format
 msgid "%s is connected to Iminify. This site can join it with a key of its own, and counts as a site of its own on the account."
 msgstr "%s er koblet til Iminify. Dette nettstedet kan bli med i det med en egen nøkkel, og teller som et eget nettsted på kontoen."
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In WordPress’s rewrite rules:"
 msgstr "I omskrivingsreglene i WordPress:"
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In <file />:"
 msgstr "I <file />:"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:18
+#: assets/build/settings.js:19
 #, js-format
 msgid "Take %s’s rule out of WordPress’s rewrite rules? Every other rule stays."
 msgstr "Vil du ta regelen til %s ut av omskrivingsreglene i WordPress? Alle andre regler blir værende."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:19
+#: assets/build/settings.js:20
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is. Nginx keeps them until it is reloaded, so reload it afterwards."
 msgstr "Vil du fjerne linjene til %s fra denne filen? Alt annet i den blir som det er. Nginx beholder dem til den lastes inn på nytt, så last den inn på nytt etterpå."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:20
+#: assets/build/settings.js:21
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is."
 msgstr "Vil du fjerne linjene til %s fra denne filen? Alt annet i den blir som det er."
 
 #. translators: %s: the first line of another plugin's block, such as "# BEGIN EWWWIO".
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 #, js-format
 msgid "<file /> holds the line %s, but the block it starts has no end of its own, or runs across another block, so the plugin leaves the file alone. Remove the block’s lines by hand."
 msgstr "<file /> inneholder linjen %s, men blokken den starter, har ingen egen slutt eller går over i en annen blokk, så utvidelsen lar filen være. Fjern linjene i blokken manuelt."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand, then reload Nginx."
 msgstr "Utvidelsen kan ikke skrive til <file />. Fjern disse linjene fra den manuelt, og last deretter inn Nginx på nytt."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand."
 msgstr "Utvidelsen kan ikke skrive til <file />. Fjern disse linjene fra den manuelt."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so someone who can manage the network removes them, from the network admin’s Iminify settings."
 msgstr "Alle nettstedene i nettverket deler disse linjene, så de fjernes av noen som kan administrere nettverket, fra Iminify-innstillingene i nettverksadmin."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so a super admin removes them, on this page."
 msgstr "Alle nettstedene i nettverket deler disse linjene, så en superadmin fjerner dem, på denne siden."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:22
+#: assets/build/settings.js:23
 #, js-format
 msgid "%s’s rewrite rule"
 msgstr "Omskrivingsregelen til %s"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 #, js-format
 msgid "%s’s rules"
 msgstr "Reglene til %s"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Rules another optimizer left"
 msgstr "Regler en annen optimaliserer etterlot"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "The rules another optimizer left are gone."
 msgstr "Reglene en annen optimaliserer etterlot, er borte."
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "An image optimizer you had before left these rules behind when it was switched off. Iminify never removes another plugin’s rules by itself."
 msgstr "En bildeoptimaliserer du hadde tidligere, etterlot disse reglene da den ble slått av. Iminify fjerner aldri en annen utvidelses regler av seg selv."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:24
+#: assets/build/settings.js:25
 #, js-format
 msgid "%d image is being optimized."
 msgid_plural "%d images are being optimized."
@@ -3399,7 +3395,7 @@ msgstr[0] "%d bilde optimaliseres."
 msgstr[1] "%d bilder optimaliseres."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:25
+#: assets/build/settings.js:26
 #, js-format
 msgid "%d image is waiting for the next batch."
 msgid_plural "%d images are waiting for the next batch."
@@ -3407,7 +3403,7 @@ msgstr[0] "%d bilde venter på neste pulje."
 msgstr[1] "%d bilder venter på neste pulje."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:26
+#: assets/build/settings.js:27
 #, js-format
 msgid "%d image is waiting for the site to be connected. It goes out by itself once it is."
 msgid_plural "%d images are waiting for the site to be connected. They go out by themselves once it is."
@@ -3415,323 +3411,323 @@ msgstr[0] "%d bilde venter på at nettstedet skal kobles til. Det sendes automat
 msgstr[1] "%d bilder venter på at nettstedet skal kobles til. De sendes automatisk når det er gjort."
 
 #. translators: %s: the date and time the next batch opens.
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 #, js-format
 msgid "The next batch opens on %s. New uploads go first, by themselves."
 msgstr "Neste pulje åpner %s. Nye opplastinger sendes først, automatisk."
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Queue"
 msgstr "Kø"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "The server is low on disk space, so Iminify has stopped optimizing images here. Free some up, then optimize the images marked \"Not optimized\"."
 msgstr "Serveren har lite diskplass, så Iminify har sluttet å optimalisere bilder her. Frigjør litt, og optimaliser deretter bildene merket «Ikke optimalisert»."
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Your server answered with an error once the rules were in, so the plugin took them out again and your images load as before. Ask your host whether .htaccess files may set rewrite rules and file types, or choose picture tags."
 msgstr "Serveren din svarte med en feil etter at reglene ble lagt inn, så utvidelsen tok dem ut igjen, og bildene dine lastes som før. Spør nettverten din om .htaccess-filer kan sette omskrivingsregler og filtyper, eller velg picture-tagger."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:28
+#: assets/build/settings.js:29
 #, js-format
 msgid "Your server sends the WebP and AVIF copies. Checked %s."
 msgstr "Serveren din leverer WebP- og AVIF-kopiene. Sjekket %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:30
+#: assets/build/settings.js:31
 #, js-format
 msgid "Your server still sends the originals: something answers for images before these rules are read, often Nginx in front of Apache. Add the Nginx lines below to its configuration, or choose picture tags. Checked %s."
 msgstr "Serveren din leverer fortsatt originalene: noe svarer på bildeforespørsler før disse reglene leses, ofte Nginx foran Apache. Legg til Nginx-linjene nedenfor i konfigurasjonen der, eller velg picture-tagger. Sjekket %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:32
+#: assets/build/settings.js:33
 #, js-format
 msgid "Your server still sends the originals. Add the lines below to its configuration and reload Nginx, then save again. Checked %s."
 msgstr "Serveren din leverer fortsatt originalene. Legg til linjene nedenfor i konfigurasjonen og last inn Nginx på nytt, og lagre deretter igjen. Sjekket %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:34
+#: assets/build/settings.js:35
 #, js-format
 msgid "Cloudflare answered with the original, so a visitor may never get a copy through these rules. Choose picture tags, which work behind Cloudflare. Checked %s."
 msgstr "Cloudflare svarte med originalen, så en besøkende får kanskje aldri en kopi gjennom disse reglene. Velg picture-tagger, som virker bak Cloudflare. Sjekket %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 #, js-format
 msgid "The plugin couldn't ask your site for an image to see whether the rules work, which happens when a site can't reach its own address. Open one of your images with a browser's developer tools: its type should read image/avif or image/webp. Tried %s."
 msgstr "Utvidelsen kunne ikke be nettstedet ditt om et bilde for å se om reglene virker, noe som skjer når et nettsted ikke kan nå sin egen adresse. Åpne et av bildene dine med nettleserens utviklerverktøy: typen skal være image/avif eller image/webp. Forsøkt %s."
 
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 msgid "The rules are in <file />."
 msgstr "Reglene ligger i <file />."
 
 #. translators: <file /> is the file's path, <begin /> and <end /> the first and last lines of the plugin's block in it (such as "# BEGIN Iminify"), <closing /> the line </IfModule>.
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> holds the line <begin /> without its <end /> line, so the plugin leaves the file alone. Put the line <end /> back after the block’s last <closing />, or delete every line of the block, then save again."
 msgstr "<file /> inneholder linjen <begin /> uten den avsluttende linjen <end />, så utvidelsen lar filen være. Sett linjen <end /> tilbake etter blokkens siste <closing />, eller slett alle linjene i blokken, og lagre deretter igjen."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your uploads folder isn't inside the folder that holds the site's .htaccess file, so no rule there can name it. Choose picture tags."
 msgstr "Opplastingsmappen din ligger ikke inne i mappen som har nettstedets .htaccess-fil, så ingen regel der kan nevne den. Velg picture-tagger."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "There’s no <file /> yet. Create it with these lines, then save again."
 msgstr "Det finnes ingen <file /> ennå. Opprett den med disse linjene, og lagre deretter igjen."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> doesn’t turn on rewriting, so the plugin leaves it alone. If your server reads rewrite rules there, paste these lines into it, then save again."
 msgstr "<file /> slår ikke på omskriving, så utvidelsen lar den være. Hvis serveren din leser omskrivingsregler der, lim inn disse linjene i den, og lagre deretter igjen."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines into it, above the rules WordPress gave the network, then save again."
 msgstr "Utvidelsen kan ikke skrive til <file />. Lim inn disse linjene i den, over reglene WordPress ga nettverket, og lagre deretter igjen."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines at its end, then save again."
 msgstr "Utvidelsen kan ikke skrive til <file />. Lim inn disse linjene på slutten av den, og lagre deretter igjen."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your server reads neither .htaccess files nor Nginx's configuration, so the plugin has no rules to give it. Choose picture tags."
 msgstr "Serveren din leser verken .htaccess-filer eller konfigurasjonen til Nginx, så utvidelsen har ingen regler å gi den. Velg picture-tagger."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your site runs on Nginx, which doesn't read .htaccess. Put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "Nettstedet ditt kjører på Nginx, som ikke leser .htaccess. Legg de første linjene øverst i nettstedets server-blokk, før eventuelle if eller rewrite, og location-blokken over alle andre location-blokker for bilder, og last deretter inn Nginx på nytt. Kopier eventuelle expires-, Cache-Control- eller add_header-linjer bildene dine trenger, inn i location-blokken, siden add_header der erstatter add_header i server-blokken:"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "For Nginx, put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "For Nginx legger du de første linjene øverst i nettstedets server-blokk, før eventuelle if eller rewrite, og location-blokken over alle andre location-blokker for bilder, og laster deretter inn Nginx på nytt. Kopier eventuelle expires-, Cache-Control- eller add_header-linjer bildene dine trenger, inn i location-blokken, siden add_header der erstatter add_header i server-blokken:"
 
 #. translators: %s: the folders the rules cover, separated by commas.
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 #, js-format
 msgid "They cover: %s."
 msgstr "De dekker: %s."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They serve any WebP or AVIF copy named after an image beside it, so a copy another optimizer left there is served too until Iminify makes its own. Iminify never deletes another plugin’s copies."
 msgstr "De leverer enhver WebP- eller AVIF-kopi som er oppkalt etter et bilde ved siden av, så en kopi en annen optimaliserer har latt ligge der, leveres også inntil Iminify lager sin egen. Iminify sletter aldri en annen utvidelses kopier."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Cloudflare answers for your site. It keeps one version of each image whatever the browser reads, so a browser that can't show AVIF could get the AVIF copy. Choose picture tags, which work behind any CDN."
 msgstr "Cloudflare svarer for nettstedet ditt og beholder én versjon av hvert bilde uansett hva nettleseren kan lese, så en nettleser som ikke kan vise AVIF, kan få AVIF-kopien. Velg picture-tagger, som virker bak alle CDN-er."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WP Offload Media serves your images from its bucket, which these rules never reach, so those keep their originals. With its “Remove Local Media” on, the rules serve nothing."
 msgstr "WP Offload Media leverer bildene dine fra bøtten sin, som disse reglene aldri når, så de bildene beholder originalene. Med «Remove Local Media» slått på leverer reglene ingenting."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also reaches the images in raw HTML, page builders and your theme's own markup, the backgrounds set in the page itself, and the images in the folders you chose, by reading each page as it's sent. A background set in a stylesheet file keeps its original. A page your cache hasn't kept takes a little longer."
 msgstr "Dekker også bildene i rå HTML, sidebyggere og temaets egen kode, bakgrunnene som er satt i selve siden, og bildene i mappene du valgte, ved å lese hver side når den sendes. En bakgrunn som er satt i en stilarkfil, beholder originalen. En side mellomlageret ditt ikke har lagret, tar litt lenger tid."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are, and your server sends the WebP or AVIF copy in place of the image to each browser that reads it. That reaches every image in the uploads folder and the folders you chose, backgrounds in stylesheet files too. Needs rules in your server’s configuration, written for you on Apache, and behind a CDN, one that keeps a version of each image per format."
 msgstr "Sidene dine forblir som de er, og serveren din leverer WebP- eller AVIF-kopien i stedet for bildet til hver nettleser som kan lese den. Det dekker hvert bilde i opplastingsmappen og mappene du valgte, også bakgrunner i stilarkfiler. Krever regler i serverkonfigurasjonen, som skrives for deg på Apache, og bak et CDN, et som beholder én versjon av hvert bilde per format."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are: the copies are made, but no page names them."
 msgstr "Sidene dine forblir som de er: kopiene lages, men ingen side viser til dem."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "For the images in your posts and those your theme shows through WordPress. Each page is the same for every visitor, so page caches and CDNs keep working, and a browser that reads neither format gets the original."
 msgstr "For bildene i innleggene dine og de temaet ditt viser gjennom WordPress. Hver side er lik for alle besøkende, så sidemellomlagre og CDN-er fortsetter å virke, og en nettleser som ikke kan lese noen av formatene, får originalen."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimization"
 msgstr "Optimalisering"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "These settings are kept with the site on iminify.com, which applies them to every image the site sends."
 msgstr "Disse innstillingene lagres sammen med nettstedet på iminify.com, som bruker dem på hvert bilde nettstedet sender."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Send each image to Iminify as it is uploaded."
 msgstr "Send hvert bilde til Iminify når det lastes opp."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A WebP copy of every size, served to browsers that read it. A copy larger than its image isn't kept."
 msgstr "En WebP-kopi av hver størrelse, levert til nettlesere som kan lese den. En kopi som er større enn bildet, beholdes ikke."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "An AVIF copy of every size too: usually smaller than WebP, and slower to make."
 msgstr "En AVIF-kopi av hver størrelse også: vanligvis mindre enn WebP, og tregere å lage."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Any width"
 msgstr "Alle bredder"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Shrinks a wider main image to this width. Leave it empty to keep each image's width."
 msgstr "Krymper et bredere hovedbilde til denne bredden. La feltet stå tomt for å beholde bredden på hvert bilde."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Fits the main image under this size. Leave it empty for no limit."
 msgstr "Får hovedbildet under denne størrelsen. La feltet stå tomt for ingen grense."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keeps each image's EXIF data, such as the camera and the place it was taken. Off removes it."
 msgstr "Beholder EXIF-dataene i hvert bilde, for eksempel kameraet og stedet det ble tatt. Når innstillingen er slått av, fjernes de."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Describes each image that has no alt text. An alt text you wrote is never replaced. A small copy of the image goes to Anthropic's AI, and each one counts against your AI alt texts for the day."
 msgstr "Beskriver hvert bilde som mangler alt-tekst. En alt-tekst du har skrevet, blir aldri erstattet. En liten kopi av bildet sendes til Anthropics KI, og hver av dem teller mot dagens KI-alt-tekster."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Language of the alt text"
 msgstr "Språk for alt-teksten"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize every size"
 msgstr "Optimaliser alle størrelser"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Every size WordPress makes of an upload. Turn it off to pick the sizes."
 msgstr "Alle størrelser WordPress lager av en opplasting. Slå av for å velge størrelsene selv."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "On this site"
 msgstr "På dette nettstedet"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Kept in the uploads folder under iminify-backup, so any image can be restored as it was."
 msgstr "Lagres i opplastingsmappen under iminify-backup, slik at et hvilket som helst bilde kan gjenopprettes slik det var."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WebP and AVIF on your pages"
 msgstr "WebP og AVIF på sidene dine"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them with picture tags"
 msgstr "Lever dem med picture-tagger"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them on the whole page"
 msgstr "Lever dem på hele siden"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them through server rules"
 msgstr "Lever dem gjennom serverregler"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Don't change the pages"
 msgstr "Ikke endre sidene"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Add the width, height and alt text images lack"
 msgstr "Legg til bredden, høyden og alt-teksten bildene mangler"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Where a page’s markup leaves them out of an image from your media library, the plugin adds its width and height, so the page doesn’t jump as it loads, and the alt text it has in the library, as each page is sent. An alt text left empty on purpose stays empty."
 msgstr "Der koden på en side utelater dem for et bilde fra mediebiblioteket ditt, legger utvidelsen til bredden og høyden, slik at siden ikke hopper mens den lastes, og alt-teksten bildet har i biblioteket, når hver side sendes. En alt-tekst som er latt stå tom med vilje, forblir tom."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "When you delete the plugin"
 msgstr "Når du sletter utvidelsen"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the WebP and AVIF copies"
 msgstr "Slett også WebP- og AVIF-kopiene"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A page your cache kept with picture tags would show a broken image until the cache is cleared."
 msgstr "En side mellomlageret ditt har lagret med picture-tagger, vil vise et ødelagt bilde til mellomlageret tømmes."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the backups"
 msgstr "Slett også sikkerhetskopiene"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They're the only originals of the images Iminify optimized, so those images can't be restored afterwards. With the copies deleted too, installing the plugin again would optimize those images a second time."
 msgstr "De er de eneste originalene av bildene Iminify optimaliserte, så de bildene kan ikke gjenopprettes etterpå. Hvis kopiene også slettes, vil en ny installasjon av utvidelsen optimalisere de bildene en gang til."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Save changes"
 msgstr "Lagre endringene"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Unsaved changes"
 msgstr "Ulagrede endringer"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Needs attention"
 msgstr "Krever oppmerksomhet"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is connected."
 msgstr "Nettverket er tilkoblet."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is connected."
 msgstr "Nettstedet er tilkoblet."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect the network to try again."
 msgstr "Tilkoblingen ble ikke godkjent i tide, eller ble avvist. Trykk Koble til nettverket for å prøve igjen."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect to try again."
 msgstr "Tilkoblingen ble ikke godkjent i tide, eller ble avvist. Trykk Koble til for å prøve igjen."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "Nettverket er koblet fra her, men nøkkelen kunne ikke stoppes hos Iminify. Koble det fra under Settings, Sites på iminify.com også."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "Nettstedet er koblet fra her, men nøkkelen kunne ikke stoppes hos Iminify. Koble det fra under Settings, Sites på iminify.com også."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site joined the network."
 msgstr "Nettstedet ble med i nettverket."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Move the connection here"
 msgstr "Flytt tilkoblingen hit"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connect this copy as its own site"
 msgstr "Koble til denne kopien som et eget nettsted"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 #, js-format
 msgid "This site now uses %s’s settings."
 msgstr "Dette nettstedet bruker nå innstillingene fra %s."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed. Reload Nginx so it stops serving them."
 msgstr "Linjene er fjernet. Last inn Nginx på nytt, så den slutter å levere dem."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed."
 msgstr "Linjene er fjernet."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Settings saved."
 msgstr "Innstillinger lagret."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The images waiting are on their way."
 msgstr "Bildene som venter, er på vei."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Your account's images for the day are still used up."
 msgstr "Dagens bilder på kontoen din er fortsatt brukt opp."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads on its sites aren't optimized. Connect it again to carry on."
 msgstr "Iminify koblet fra nettverket, så nye opplastinger på nettstedene i det blir ikke optimalisert. Koble det til igjen for å fortsette."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads aren't optimized. A super admin connects it again in the network admin."
 msgstr "Iminify koblet fra nettverket, så nye opplastinger blir ikke optimalisert. En superadmin kobler det til igjen i nettverksadmin."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Join the network again, or connect the site on its own, to carry on."
 msgstr "Iminify koblet fra dette nettstedet, så nye opplastinger blir ikke optimalisert. Bli med i nettverket igjen, eller koble til nettstedet for seg selv, for å fortsette."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Connect it again to carry on."
 msgstr "Iminify koblet fra dette nettstedet, så nye opplastinger blir ikke optimalisert. Koble det til igjen for å fortsette."
 
@@ -3739,3 +3735,9 @@ msgstr "Iminify koblet fra dette nettstedet, så nye opplastinger blir ikke opti
 #: iminify-image-optimizer.php
 msgid "https://www.iminify.com/wordpress-plugin"
 msgstr "https://www.iminify.com/wordpress-plugin"
+
+#. translators: 1: a setting's value now, 2: the value it takes instead.
+#: assets/build/settings.js:10
+#, js-format
+msgid "%1$s becomes %2$s"
+msgstr "%1$s blir %2$s"

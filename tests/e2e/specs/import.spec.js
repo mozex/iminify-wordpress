@@ -35,7 +35,13 @@ test( 'Another optimizer’s settings are shown before they are used, then used'
 		.filter( { hasText: 'Compression level' } );
 	await expect( level ).toContainText( 'Smart' );
 	await expect( level ).toContainText( 'Lossless' );
-
+	/* A screen reader hears one sentence, which each language words in its own order. */
+	await expect( level.locator( '.iminify-sr' ) ).toHaveText(
+		'Smart becomes Lossless'
+	);
+	await expect( level.locator( 'dd > [aria-hidden="true"]' ) ).toHaveCount(
+		3
+	);
 	/* The proposal says it replaces an edit not saved yet only while there is one. */
 	const lead = panel.getByRole( 'status' );
 	const replaces = 'using them replaces the changes you haven’t saved';

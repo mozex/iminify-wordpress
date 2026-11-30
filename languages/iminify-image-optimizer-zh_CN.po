@@ -434,7 +434,7 @@ msgstr "副本"
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
 #: assets/build/bulk.js:25
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "用 AI 生成替代文本"
 
@@ -552,7 +552,7 @@ msgstr "打开 Iminify 设置"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connected"
 msgstr "已连接"
 
@@ -560,7 +560,7 @@ msgstr "已连接"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Not connected"
 msgstr "未连接"
 
@@ -631,52 +631,52 @@ msgid "Those settings changed since they were shown. Look at them again before u
 msgstr "这些设置在显示后已发生变化。请重新查看后再使用。"
 
 #: includes/admin/class-settings-import.php:208
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize new uploads"
 msgstr "优化新上传的图片"
 
 #: includes/admin/class-settings-import.php:210
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Compression level"
 msgstr "压缩级别"
 
 #: includes/admin/class-settings-import.php:212
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make WebP copies"
 msgstr "生成 WebP 副本"
 
 #: includes/admin/class-settings-import.php:214
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make AVIF copies"
 msgstr "生成 AVIF 副本"
 
 #: includes/admin/class-settings-import.php:216
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Maximum width, in pixels"
 msgstr "最大宽度（像素）"
 
 #: includes/admin/class-settings-import.php:218
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Size limit, in KB"
 msgstr "大小上限（KB）"
 
 #: includes/admin/class-settings-import.php:220
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep metadata"
 msgstr "保留元数据"
 
 #: includes/admin/class-settings-import.php:222
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Sizes to optimize"
 msgstr "要优化的尺寸"
 
 #: includes/admin/class-settings-import.php:224
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep a backup of each original"
 msgstr "为每张原图保留备份"
 
 #: includes/admin/class-settings-import.php:242
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "No limit"
 msgstr "无上限"
 
@@ -1895,7 +1895,7 @@ msgstr "载入中…"
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
 #: assets/build/settings.js:2
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Try again"
 msgstr "重试"
 
@@ -2190,7 +2190,7 @@ msgstr "复制"
 #: assets/build/media.js:1
 #: assets/build/settings.js:1
 #: assets/build/settings.js:9
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Cancel"
 msgstr "取消"
 
@@ -2435,7 +2435,7 @@ msgid_plural "%d images couldn't be restored. Their panels in the media library 
 msgstr[0] "%d 张图片无法恢复。原因见媒体库中相应图片的面板。"
 
 #: assets/build/bulk.js:13
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Start now"
 msgstr "立即开始"
 
@@ -2800,7 +2800,7 @@ msgid "Choose your theme or any folder in wp-content, and Iminify optimizes the 
 msgstr "选择您的主题或 wp-content 中的任意文件夹，Iminify 会就地优化其中的图片，并为每张图片保留备份。"
 
 #: assets/build/folders.js:1
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Remove"
 msgstr "移除"
 
@@ -2939,7 +2939,7 @@ msgstr "要断开此站点与 Iminify 的连接吗？新上传的图片将不再
 
 #: assets/build/settings.js:2
 #: assets/build/settings.js:9
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Disconnect"
 msgstr "断开连接"
 
@@ -3064,7 +3064,7 @@ msgid "How connecting works"
 msgstr "连接的工作方式"
 
 #: assets/build/settings.js:9
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Waiting for your approval"
 msgstr "等待您的批准"
 
@@ -3148,534 +3148,530 @@ msgstr "站点密钥"
 msgid "Connect with this key"
 msgstr "使用此密钥连接"
 
-#: assets/build/settings.js:9
-msgid "becomes"
-msgstr "变为"
-
-#: assets/build/settings.js:9
+#: assets/build/settings.js:10
 msgid "no change"
 msgstr "不变"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:10
+#: assets/build/settings.js:11
 #, js-format
 msgid "%s’s settings"
 msgstr "%s 的设置"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:11
+#: assets/build/settings.js:12
 #, js-format
 msgid "Iminify found %s’s settings on this site. It can set this site’s settings to match them, as far as Iminify has the same settings: the compression level, the maximum width, metadata, WebP and AVIF copies, the sizes and backups. You see what changes before anything does."
 msgstr "Iminify 在此站点上发现了 %s 的设置。只要 Iminify 有相同的设置，它就可以按这些设置来设定此站点：压缩级别、最大宽度、元数据、WebP 和 AVIF 副本、尺寸和备份。在做出任何更改之前，您都会先看到将要更改的内容。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 #, js-format
 msgid "Use %s’s settings"
 msgstr "使用 %s 的设置"
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 msgid "No thanks"
 msgstr "不用了"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:13
+#: assets/build/settings.js:14
 #, js-format
 msgid "This site already uses what %s’s settings match."
 msgstr "此站点已在使用与 %s 的设置相对应的配置。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:14
+#: assets/build/settings.js:15
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them, and using them replaces the changes you haven’t saved in the settings below."
 msgstr "根据 %s 的设置，Iminify 将设定以下内容。在您使用之前不会有任何更改；使用后将替换您在下方设置中尚未保存的更改。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:15
+#: assets/build/settings.js:16
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them."
 msgstr "根据 %s 的设置，Iminify 将设定以下内容。在您使用之前不会有任何更改。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 #, js-format
 msgid "None of %s’s settings has a match in Iminify, so this site keeps its own."
 msgstr "%s 的设置在 Iminify 中均无对应项，因此此站点保留自己的设置。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Use these settings"
 msgstr "使用这些设置"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "OK"
 msgstr "确定"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Open the network's Iminify settings"
 msgstr "打开站点网络的 Iminify 设置"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's connection"
 msgstr "站点网络的连接"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify. A super admin connects and disconnects the network in the network admin."
 msgstr "这是站点网络的主站点，因此它使用站点网络与 Iminify 的连接。超级管理员在「管理网络」中连接和断开站点网络。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify, which isn't made yet. A super admin connects the network in the network admin, and every site joins it by itself."
 msgstr "这是站点网络的主站点，因此它使用站点网络与 Iminify 的连接，但该连接尚未建立。超级管理员可在「管理网络」中连接站点网络，之后每个站点都会自动加入。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's sites"
 msgstr "站点网络中的站点"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This key was made for a single site, so the network's sites can't join with it. Disconnect, then connect the network again, or make a key under Settings, Sites on iminify.com with This is a multisite network ticked."
 msgstr "此密钥是为单个站点创建的，因此站点网络中的站点无法用它加入。请断开连接后重新连接站点网络，或在 iminify.com 的「Settings, Sites」中勾选「This is a multisite network」来创建密钥。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site of the network joins by itself the first time it needs Iminify, with a key of its own, and starts with the main site's settings. Each counts as a site of its own on your account. A site disconnected on its own page, or under Settings, Sites on iminify.com, doesn't join again by itself."
 msgstr "站点网络中的每个站点会在首次需要 Iminify 时，使用自己的密钥自动加入，并沿用主站点的设置。每个站点在您的账户中都计为独立站点。在其自身页面或 iminify.com 的「Settings, Sites」中断开连接的站点不会自动重新加入。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site's settings are on its own Settings, Iminify page. The images in themes and other folders are the main site's to optimize, once for the whole network."
 msgstr "每个站点的设置位于其自己的「设置，Iminify」页面。主题和其他文件夹中的图片由主站点为整个站点网络统一优化。"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's settings"
 msgstr "主站点的设置"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's other folders"
 msgstr "主站点的其他文件夹"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "How a network connects"
 msgstr "站点网络的连接方式"
 
-#: assets/build/settings.js:16
 #: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "Join the network"
 msgstr "加入站点网络"
 
 #. translators: %s: the network's name.
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 #, js-format
 msgid "%s is connected to Iminify. This site can join it with a key of its own, and counts as a site of its own on the account."
 msgstr "%s 已连接到 Iminify。此站点可以使用自己的密钥加入，并在该账户中计为独立站点。"
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In WordPress’s rewrite rules:"
 msgstr "在 WordPress 的重写规则中："
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In <file />:"
 msgstr "在 <file /> 中："
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:18
+#: assets/build/settings.js:19
 #, js-format
 msgid "Take %s’s rule out of WordPress’s rewrite rules? Every other rule stays."
 msgstr "要从 WordPress 的重写规则中移除 %s 的规则吗？其他规则均保持不变。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:19
+#: assets/build/settings.js:20
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is. Nginx keeps them until it is reloaded, so reload it afterwards."
 msgstr "要从此文件中移除 %s 的行吗？文件中的其他内容保持不变。Nginx 在重新加载前会继续使用这些行，因此之后请重新加载 Nginx。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:20
+#: assets/build/settings.js:21
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is."
 msgstr "要从此文件中移除 %s 的行吗？文件中的其他内容保持不变。"
 
 #. translators: %s: the first line of another plugin's block, such as "# BEGIN EWWWIO".
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 #, js-format
 msgid "<file /> holds the line %s, but the block it starts has no end of its own, or runs across another block, so the plugin leaves the file alone. Remove the block’s lines by hand."
 msgstr "<file /> 包含行 %s，但由该行开始的代码块没有自己的结束行，或跨越了其他代码块，因此插件不会改动该文件。请手动删除该代码块的各行。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand, then reload Nginx."
 msgstr "插件无法写入 <file />。请手动从中删除这些行，然后重新加载 Nginx。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand."
 msgstr "插件无法写入 <file />。请手动从中删除这些行。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so someone who can manage the network removes them, from the network admin’s Iminify settings."
 msgstr "站点网络中的所有站点共用这些行，因此需由能够管理站点网络的用户在「管理网络」的 Iminify 设置中移除。"
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so a super admin removes them, on this page."
 msgstr "站点网络中的所有站点共用这些行，因此需由超级管理员在此页面上移除。"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:22
+#: assets/build/settings.js:23
 #, js-format
 msgid "%s’s rewrite rule"
 msgstr "%s 的重写规则"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 #, js-format
 msgid "%s’s rules"
 msgstr "%s 的规则"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Rules another optimizer left"
 msgstr "其他优化插件留下的规则"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "The rules another optimizer left are gone."
 msgstr "其他优化插件留下的规则已移除。"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "An image optimizer you had before left these rules behind when it was switched off. Iminify never removes another plugin’s rules by itself."
 msgstr "您之前使用的某个图片优化插件在禁用时留下了这些规则。Iminify 绝不会自行移除其他插件的规则。"
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:24
+#: assets/build/settings.js:25
 #, js-format
 msgid "%d image is being optimized."
 msgid_plural "%d images are being optimized."
 msgstr[0] "%d 张图片正在优化。"
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:25
+#: assets/build/settings.js:26
 #, js-format
 msgid "%d image is waiting for the next batch."
 msgid_plural "%d images are waiting for the next batch."
 msgstr[0] "%d 张图片正在等待下一批次。"
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:26
+#: assets/build/settings.js:27
 #, js-format
 msgid "%d image is waiting for the site to be connected. It goes out by itself once it is."
 msgid_plural "%d images are waiting for the site to be connected. They go out by themselves once it is."
 msgstr[0] "%d 张图片正在等待站点连接，连接后会自动发送。"
 
 #. translators: %s: the date and time the next batch opens.
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 #, js-format
 msgid "The next batch opens on %s. New uploads go first, by themselves."
 msgstr "下一批次将于 %s 开放。新上传的图片会优先自动发送。"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Queue"
 msgstr "队列"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "The server is low on disk space, so Iminify has stopped optimizing images here. Free some up, then optimize the images marked \"Not optimized\"."
 msgstr "服务器磁盘空间不足，Iminify 已停止优化此处的图片。请释放部分空间，然后优化标记为「未优化」的图片。"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Your server answered with an error once the rules were in, so the plugin took them out again and your images load as before. Ask your host whether .htaccess files may set rewrite rules and file types, or choose picture tags."
 msgstr "规则添加后您的服务器返回了错误，因此插件已将规则撤下，您的图片会照常加载。请询问您的主机商 .htaccess 文件能否设置重写规则和文件类型，或选择 picture 标签。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:28
+#: assets/build/settings.js:29
 #, js-format
 msgid "Your server sends the WebP and AVIF copies. Checked %s."
 msgstr "您的服务器正在提供 WebP 和 AVIF 副本。检查时间：%s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:30
+#: assets/build/settings.js:31
 #, js-format
 msgid "Your server still sends the originals: something answers for images before these rules are read, often Nginx in front of Apache. Add the Nginx lines below to its configuration, or choose picture tags. Checked %s."
 msgstr "您的服务器仍在提供原图：有其他程序在读取这些规则之前就响应了图片请求，通常是位于 Apache 前面的 Nginx。请将下方的 Nginx 行添加到其配置中，或选择 picture 标签。检查时间：%s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:32
+#: assets/build/settings.js:33
 #, js-format
 msgid "Your server still sends the originals. Add the lines below to its configuration and reload Nginx, then save again. Checked %s."
 msgstr "您的服务器仍在提供原图。请将下方的行添加到其配置中并重新加载 Nginx，然后再次保存。检查时间：%s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:34
+#: assets/build/settings.js:35
 #, js-format
 msgid "Cloudflare answered with the original, so a visitor may never get a copy through these rules. Choose picture tags, which work behind Cloudflare. Checked %s."
 msgstr "Cloudflare 返回的是原图，因此访客可能永远无法通过这些规则获得副本。请选择 picture 标签，它在 Cloudflare 后面也能正常工作。检查时间：%s。"
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 #, js-format
 msgid "The plugin couldn't ask your site for an image to see whether the rules work, which happens when a site can't reach its own address. Open one of your images with a browser's developer tools: its type should read image/avif or image/webp. Tried %s."
 msgstr "插件无法向您的站点请求图片来检查规则是否生效，站点无法访问自身地址时会出现这种情况。请用浏览器的开发者工具打开您的某张图片：其类型应显示为 image/avif 或 image/webp。尝试时间：%s。"
 
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 msgid "The rules are in <file />."
 msgstr "规则位于 <file /> 中。"
 
 #. translators: <file /> is the file's path, <begin /> and <end /> the first and last lines of the plugin's block in it (such as "# BEGIN Iminify"), <closing /> the line </IfModule>.
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> holds the line <begin /> without its <end /> line, so the plugin leaves the file alone. Put the line <end /> back after the block’s last <closing />, or delete every line of the block, then save again."
 msgstr "<file /> 中有 <begin /> 行，但缺少对应的 <end /> 行，因此插件不会改动该文件。请将 <end /> 行放回该代码块最后的 <closing /> 之后，或删除该代码块的所有行，然后再次保存。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your uploads folder isn't inside the folder that holds the site's .htaccess file, so no rule there can name it. Choose picture tags."
 msgstr "您的 uploads 文件夹不在存放站点 .htaccess 文件的文件夹内，因此那里的规则无法指向它。请选择 picture 标签。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "There’s no <file /> yet. Create it with these lines, then save again."
 msgstr "<file /> 尚不存在。请用这些行创建它，然后再次保存。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> doesn’t turn on rewriting, so the plugin leaves it alone. If your server reads rewrite rules there, paste these lines into it, then save again."
 msgstr "<file /> 没有开启重写，因此插件不会改动它。如果您的服务器会读取其中的重写规则，请将这些行粘贴进去，然后再次保存。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines into it, above the rules WordPress gave the network, then save again."
 msgstr "插件无法写入 <file />。请将这些行粘贴到其中 WordPress 为站点网络提供的规则之上，然后再次保存。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines at its end, then save again."
 msgstr "插件无法写入 <file />。请将这些行粘贴到其末尾，然后再次保存。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your server reads neither .htaccess files nor Nginx's configuration, so the plugin has no rules to give it. Choose picture tags."
 msgstr "您的服务器既不读取 .htaccess 文件，也不读取 Nginx 的配置，因此插件无法为其提供规则。请选择 picture 标签。"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your site runs on Nginx, which doesn't read .htaccess. Put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "您的站点运行在 Nginx 上，而 Nginx 不读取 .htaccess。请将开头几行放在站点 server 块的顶部、任何 if 或 rewrite 之前，并将 location 放在其他任何图片 location 之上，然后重新加载 Nginx。请将您的图片所需的 expires、Cache-Control 或 add_header 行复制到该 location 中，因为其中的 add_header 会替换 server 块中的设置："
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "For Nginx, put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "对于 Nginx，请将开头几行放在站点 server 块的顶部、任何 if 或 rewrite 之前，并将 location 放在其他任何图片 location 之上，然后重新加载 Nginx。请将您的图片所需的 expires、Cache-Control 或 add_header 行复制到该 location 中，因为其中的 add_header 会替换 server 块中的设置："
 
 #. translators: %s: the folders the rules cover, separated by commas.
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 #, js-format
 msgid "They cover: %s."
 msgstr "这些规则适用于：%s。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They serve any WebP or AVIF copy named after an image beside it, so a copy another optimizer left there is served too until Iminify makes its own. Iminify never deletes another plugin’s copies."
 msgstr "这些规则会提供与图片同名并位于其旁边的任何 WebP 或 AVIF 副本，因此在 Iminify 生成自己的副本之前，其他优化插件留在那里的副本也会被提供。Iminify 绝不会删除其他插件的副本。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Cloudflare answers for your site. It keeps one version of each image whatever the browser reads, so a browser that can't show AVIF could get the AVIF copy. Choose picture tags, which work behind any CDN."
 msgstr "Cloudflare 正在为您的站点提供响应。无论浏览器支持何种格式，它都只为每张图片保留 1 个版本，因此不支持 AVIF 的浏览器可能会收到 AVIF 副本。请选择 picture 标签，它在任何 CDN 后面都能正常工作。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WP Offload Media serves your images from its bucket, which these rules never reach, so those keep their originals. With its “Remove Local Media” on, the rules serve nothing."
 msgstr "WP Offload Media 从其存储桶提供您的图片，而这些规则无法作用于存储桶，因此这些图片仍提供原图。如果开启了其「Remove Local Media」，这些规则将不提供任何内容。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also reaches the images in raw HTML, page builders and your theme's own markup, the backgrounds set in the page itself, and the images in the folders you chose, by reading each page as it's sent. A background set in a stylesheet file keeps its original. A page your cache hasn't kept takes a little longer."
 msgstr "通过在发送每个页面时读取其内容，还能覆盖原始 HTML、页面构建器和主题自身标记中的图片、页面内设置的背景图，以及您所选文件夹中的图片。样式表文件中设置的背景图仍使用原图。未被缓存的页面加载会稍慢一些。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are, and your server sends the WebP or AVIF copy in place of the image to each browser that reads it. That reaches every image in the uploads folder and the folders you chose, backgrounds in stylesheet files too. Needs rules in your server’s configuration, written for you on Apache, and behind a CDN, one that keeps a version of each image per format."
 msgstr "您的页面保持不变，服务器会向支持的浏览器提供 WebP 或 AVIF 副本来代替该图片。这将覆盖 uploads 文件夹及您所选文件夹中的每张图片，包括样式表文件中的背景图。需要在服务器配置中添加规则（在 Apache 上会为您写好）；如果使用 CDN，则需要能为每种格式分别保存图片版本的 CDN。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are: the copies are made, but no page names them."
 msgstr "您的页面保持不变：会生成副本，但没有页面使用它们。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "For the images in your posts and those your theme shows through WordPress. Each page is the same for every visitor, so page caches and CDNs keep working, and a browser that reads neither format gets the original."
 msgstr "适用于文章中的图片以及主题通过 WordPress 显示的图片。每个页面对所有访客都相同，因此页面缓存和 CDN 仍可正常工作，不支持 WebP 和 AVIF 的浏览器会收到原图。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimization"
 msgstr "优化"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "These settings are kept with the site on iminify.com, which applies them to every image the site sends."
 msgstr "这些设置随站点保存在 iminify.com 上，并应用于站点发送的每张图片。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Send each image to Iminify as it is uploaded."
 msgstr "在上传每张图片时将其发送到 Iminify。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A WebP copy of every size, served to browsers that read it. A copy larger than its image isn't kept."
 msgstr "为每个尺寸生成 WebP 副本，提供给支持该格式的浏览器。比对应图片更大的副本不会保留。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "An AVIF copy of every size too: usually smaller than WebP, and slower to make."
 msgstr "同时为每个尺寸生成 AVIF 副本：通常比 WebP 更小，但生成速度较慢。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Any width"
 msgstr "任意宽度"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Shrinks a wider main image to this width. Leave it empty to keep each image's width."
 msgstr "将更宽的主图缩小到此宽度。留空则保持每张图片的原有宽度。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Fits the main image under this size. Leave it empty for no limit."
 msgstr "将主图压缩到此大小以内。留空则不设上限。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keeps each image's EXIF data, such as the camera and the place it was taken. Off removes it."
 msgstr "保留每张图片的 EXIF 数据，例如相机型号和拍摄地点。关闭则将其移除。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Describes each image that has no alt text. An alt text you wrote is never replaced. A small copy of the image goes to Anthropic's AI, and each one counts against your AI alt texts for the day."
 msgstr "为每张没有替代文本的图片生成描述。您填写的替代文本绝不会被替换。图片的缩小版会发送给 Anthropic 的 AI，每张都会占用 1 条今日 AI 替代文本额度。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Language of the alt text"
 msgstr "替代文本的语言"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize every size"
 msgstr "优化所有尺寸"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Every size WordPress makes of an upload. Turn it off to pick the sizes."
 msgstr "WordPress 为上传的图片生成的每个尺寸。关闭后可选择要优化的尺寸。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "On this site"
 msgstr "在此站点上"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Kept in the uploads folder under iminify-backup, so any image can be restored as it was."
 msgstr "保存在 uploads 文件夹的 iminify-backup 下，任何图片都可以恢复原样。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WebP and AVIF on your pages"
 msgstr "页面上的 WebP 和 AVIF"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them with picture tags"
 msgstr "通过 picture 标签提供"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them on the whole page"
 msgstr "在整个页面中提供"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them through server rules"
 msgstr "通过服务器规则提供"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Don't change the pages"
 msgstr "不更改页面"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Add the width, height and alt text images lack"
 msgstr "补上图片缺少的宽度、高度和替代文本"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Where a page’s markup leaves them out of an image from your media library, the plugin adds its width and height, so the page doesn’t jump as it loads, and the alt text it has in the library, as each page is sent. An alt text left empty on purpose stays empty."
 msgstr "如果页面标记中来自媒体库的图片缺少这些属性，插件会在发送每个页面时补上其宽度和高度（让页面在加载时不会跳动），以及其在媒体库中的替代文本。特意留空的替代文本会保持为空。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "When you delete the plugin"
 msgstr "删除插件时"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the WebP and AVIF copies"
 msgstr "同时删除 WebP 和 AVIF 副本"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A page your cache kept with picture tags would show a broken image until the cache is cleared."
 msgstr "如果某个页面的缓存中包含 picture 标签，在清除缓存之前，该页面会显示损坏的图片。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the backups"
 msgstr "同时删除备份"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They're the only originals of the images Iminify optimized, so those images can't be restored afterwards. With the copies deleted too, installing the plugin again would optimize those images a second time."
 msgstr "备份是 Iminify 所优化图片仅有的原图，删除后这些图片将无法恢复。如果副本也一并删除，重新安装插件会再次优化这些图片。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Save changes"
 msgstr "保存更改"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Unsaved changes"
 msgstr "有未保存的更改"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Needs attention"
 msgstr "需要注意"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is connected."
 msgstr "站点网络已连接。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is connected."
 msgstr "站点已连接。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect the network to try again."
 msgstr "连接未在规定时间内获得批准，或已被拒绝。请点击「连接站点网络」重试。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect to try again."
 msgstr "连接未在规定时间内获得批准，或已被拒绝。请点击「连接」重试。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "站点网络已在此处断开连接，但无法在 Iminify 上停用其密钥。请同时在 iminify.com 的「Settings, Sites」中断开其连接。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "站点已在此处断开连接，但无法在 Iminify 上停用其密钥。请同时在 iminify.com 的「Settings, Sites」中断开其连接。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site joined the network."
 msgstr "站点已加入站点网络。"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Move the connection here"
 msgstr "将连接移到此处"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connect this copy as its own site"
 msgstr "将此克隆站点作为独立站点连接"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 #, js-format
 msgid "This site now uses %s’s settings."
 msgstr "此站点现已使用 %s 的设置。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed. Reload Nginx so it stops serving them."
 msgstr "这些行已移除。请重新加载 Nginx，使其停止使用这些行。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed."
 msgstr "这些行已移除。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Settings saved."
 msgstr "设置已保存。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The images waiting are on their way."
 msgstr "等待中的图片正在发送。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Your account's images for the day are still used up."
 msgstr "您账户今日的图片额度仍已用完。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads on its sites aren't optimized. Connect it again to carry on."
 msgstr "Iminify 已断开站点网络的连接，其站点新上传的图片不会被优化。请重新连接以继续。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads aren't optimized. A super admin connects it again in the network admin."
 msgstr "Iminify 已断开站点网络的连接，新上传的图片不会被优化。超级管理员可在「管理网络」中重新连接。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Join the network again, or connect the site on its own, to carry on."
 msgstr "Iminify 已断开此站点的连接，新上传的图片不会被优化。请重新加入站点网络，或单独连接此站点，以继续使用。"
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Connect it again to carry on."
 msgstr "Iminify 已断开此站点的连接，新上传的图片不会被优化。请重新连接以继续。"
 
@@ -3683,3 +3679,9 @@ msgstr "Iminify 已断开此站点的连接，新上传的图片不会被优化�
 #: iminify-image-optimizer.php
 msgid "https://www.iminify.com/wordpress-plugin"
 msgstr "https://www.iminify.com/wordpress-plugin"
+
+#. translators: 1: a setting's value now, 2: the value it takes instead.
+#: assets/build/settings.js:10
+#, js-format
+msgid "%1$s becomes %2$s"
+msgstr "%1$s 变为 %2$s"

@@ -24,19 +24,31 @@ function Proposal( { rows } ) {
 					<dd>
 						{ row.changes ? (
 							<>
-								<span className="iminify-import__now">
+								{ /* One sentence for screen readers, never a word between the two values: a verb-final language (Turkish, Japanese) puts it after both. */ }
+								<span className="iminify-sr">
+									{ sprintf(
+										/* translators: 1: a setting's value now, 2: the value it takes instead. */
+										__(
+											'%1$s becomes %2$s',
+											'iminify-image-optimizer'
+										),
+										row.now,
+										row.then
+									) }
+								</span>
+								<span
+									className="iminify-import__now"
+									aria-hidden="true"
+								>
 									{ row.now }
 								</span>
-								<span className="iminify-import__arrow">
+								<span
+									className="iminify-import__arrow"
+									aria-hidden="true"
+								>
 									<Icon name="arrow" flip />
-									<span className="iminify-sr">
-										{ __(
-											'becomes',
-											'iminify-image-optimizer'
-										) }
-									</span>
 								</span>
-								{ row.then }
+								<span aria-hidden="true">{ row.then }</span>
 							</>
 						) : (
 							<>

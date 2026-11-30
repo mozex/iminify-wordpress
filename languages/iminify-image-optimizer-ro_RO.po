@@ -440,7 +440,7 @@ msgstr "Copii"
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
 #: assets/build/bulk.js:25
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "Scrie textul alternativ cu AI"
 
@@ -558,7 +558,7 @@ msgstr "Deschide setările Iminify"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connected"
 msgstr "Conectat"
 
@@ -566,7 +566,7 @@ msgstr "Conectat"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Not connected"
 msgstr "Neconectat"
 
@@ -637,52 +637,52 @@ msgid "Those settings changed since they were shown. Look at them again before u
 msgstr "Acele setări s-au schimbat de când au fost afișate. Verifică-le din nou înainte de a le folosi."
 
 #: includes/admin/class-settings-import.php:208
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize new uploads"
 msgstr "Optimizează încărcările noi"
 
 #: includes/admin/class-settings-import.php:210
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Compression level"
 msgstr "Nivel de compresie"
 
 #: includes/admin/class-settings-import.php:212
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make WebP copies"
 msgstr "Creează copii WebP"
 
 #: includes/admin/class-settings-import.php:214
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make AVIF copies"
 msgstr "Creează copii AVIF"
 
 #: includes/admin/class-settings-import.php:216
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Maximum width, in pixels"
 msgstr "Lățime maximă, în pixeli"
 
 #: includes/admin/class-settings-import.php:218
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Size limit, in KB"
 msgstr "Limită de mărime, în KB"
 
 #: includes/admin/class-settings-import.php:220
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep metadata"
 msgstr "Păstrează metadatele"
 
 #: includes/admin/class-settings-import.php:222
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Sizes to optimize"
 msgstr "Dimensiuni de optimizat"
 
 #: includes/admin/class-settings-import.php:224
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep a backup of each original"
 msgstr "Păstrează o copie de siguranță a fiecărui original"
 
 #: includes/admin/class-settings-import.php:242
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "No limit"
 msgstr "Fără limită"
 
@@ -1943,7 +1943,7 @@ msgstr "Încarc…"
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
 #: assets/build/settings.js:2
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Try again"
 msgstr "Încearcă din nou"
 
@@ -2250,7 +2250,7 @@ msgstr "Copiază"
 #: assets/build/media.js:1
 #: assets/build/settings.js:1
 #: assets/build/settings.js:9
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -2519,7 +2519,7 @@ msgstr[1] "%d imagini nu au putut fi restaurate. Panourile lor din biblioteca Me
 msgstr[2] "%d de imagini nu au putut fi restaurate. Panourile lor din biblioteca Media spun de ce."
 
 #: assets/build/bulk.js:13
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Start now"
 msgstr "Pornește acum"
 
@@ -2904,7 +2904,7 @@ msgid "Choose your theme or any folder in wp-content, and Iminify optimizes the 
 msgstr "Alege tema ta sau orice dosar din wp-content, iar Iminify optimizează imaginile din el acolo unde se află, păstrând o copie de siguranță a fiecăreia."
 
 #: assets/build/folders.js:1
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Remove"
 msgstr "Înlătură"
 
@@ -3045,7 +3045,7 @@ msgstr "Deconectezi acest site de la Iminify? Încărcările noi nu mai sunt opt
 
 #: assets/build/settings.js:2
 #: assets/build/settings.js:9
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Disconnect"
 msgstr "Deconectează"
 
@@ -3170,7 +3170,7 @@ msgid "How connecting works"
 msgstr "Cum funcționează conectarea"
 
 #: assets/build/settings.js:9
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Waiting for your approval"
 msgstr "Se așteaptă aprobarea ta"
 
@@ -3254,197 +3254,193 @@ msgstr "Cheie de site"
 msgid "Connect with this key"
 msgstr "Conectează cu această cheie"
 
-#: assets/build/settings.js:9
-msgid "becomes"
-msgstr "devine"
-
-#: assets/build/settings.js:9
+#: assets/build/settings.js:10
 msgid "no change"
 msgstr "fără modificări"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:10
+#: assets/build/settings.js:11
 #, js-format
 msgid "%s’s settings"
 msgstr "Setările din %s"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:11
+#: assets/build/settings.js:12
 #, js-format
 msgid "Iminify found %s’s settings on this site. It can set this site’s settings to match them, as far as Iminify has the same settings: the compression level, the maximum width, metadata, WebP and AVIF copies, the sizes and backups. You see what changes before anything does."
 msgstr "Iminify a găsit pe acest site setările din %s. Poate configura acest site să se potrivească cu ele, în măsura în care Iminify are aceleași setări: nivelul de compresie, lățimea maximă, metadatele, copiile WebP și AVIF, dimensiunile și copiile de siguranță. Vezi ce se schimbă înainte să se schimbe ceva."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 #, js-format
 msgid "Use %s’s settings"
 msgstr "Folosește setările din %s"
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 msgid "No thanks"
 msgstr "Nu, mulțumesc"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:13
+#: assets/build/settings.js:14
 #, js-format
 msgid "This site already uses what %s’s settings match."
 msgstr "Acest site folosește deja ce corespunde setărilor din %s."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:14
+#: assets/build/settings.js:15
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them, and using them replaces the changes you haven’t saved in the settings below."
 msgstr "Pornind de la setările din %s, Iminify ar seta următoarele. Nimic nu se schimbă până nu le folosești, iar folosirea lor înlocuiește modificările nesalvate din setările de mai jos."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:15
+#: assets/build/settings.js:16
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them."
 msgstr "Pornind de la setările din %s, Iminify ar seta următoarele. Nimic nu se schimbă până nu le folosești."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 #, js-format
 msgid "None of %s’s settings has a match in Iminify, so this site keeps its own."
 msgstr "Niciuna dintre setările din %s nu are corespondent în Iminify, așa că acest site își păstrează setările proprii."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Use these settings"
 msgstr "Folosește aceste setări"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "OK"
 msgstr "OK"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Open the network's Iminify settings"
 msgstr "Deschide setările Iminify ale rețelei"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's connection"
 msgstr "Conexiunea rețelei"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify. A super admin connects and disconnects the network in the network admin."
 msgstr "Acesta este site-ul principal al rețelei, așa că folosește conexiunea rețelei la Iminify. Un super-administrator conectează și deconectează rețeaua din Administrare rețea."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify, which isn't made yet. A super admin connects the network in the network admin, and every site joins it by itself."
 msgstr "Acesta este site-ul principal al rețelei, așa că folosește conexiunea rețelei la Iminify, care nu este încă făcută. Un super-administrator conectează rețeaua din Administrare rețea, iar fiecare site se alătură automat."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's sites"
 msgstr "Site-urile rețelei"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This key was made for a single site, so the network's sites can't join with it. Disconnect, then connect the network again, or make a key under Settings, Sites on iminify.com with This is a multisite network ticked."
 msgstr "Această cheie a fost creată pentru un singur site, așa că site-urile rețelei nu se pot alătura cu ea. Deconectează, apoi conectează din nou rețeaua sau creează o cheie în Settings, Sites pe iminify.com, cu „This is a multisite network” bifat."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site of the network joins by itself the first time it needs Iminify, with a key of its own, and starts with the main site's settings. Each counts as a site of its own on your account. A site disconnected on its own page, or under Settings, Sites on iminify.com, doesn't join again by itself."
 msgstr "Fiecare site al rețelei se alătură automat prima dată când are nevoie de Iminify, cu o cheie proprie, și pornește cu setările site-ului principal. Fiecare se socotește ca site separat în contul tău. Un site deconectat din propria pagină sau din Settings, Sites pe iminify.com nu se mai alătură automat."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site's settings are on its own Settings, Iminify page. The images in themes and other folders are the main site's to optimize, once for the whole network."
 msgstr "Setările fiecărui site sunt în propria pagină Setări, Iminify. Imaginile din teme și din alte dosare sunt optimizate de site-ul principal, o singură dată pentru întreaga rețea."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's settings"
 msgstr "Setările site-ului principal"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's other folders"
 msgstr "Celelalte dosare ale site-ului principal"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "How a network connects"
 msgstr "Cum se conectează o rețea"
 
-#: assets/build/settings.js:16
 #: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "Join the network"
 msgstr "Alătură-te rețelei"
 
 #. translators: %s: the network's name.
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 #, js-format
 msgid "%s is connected to Iminify. This site can join it with a key of its own, and counts as a site of its own on the account."
 msgstr "Rețeaua %s este conectată la Iminify. Acest site i se poate alătura cu o cheie proprie și se socotește ca site separat în cont."
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In WordPress’s rewrite rules:"
 msgstr "În regulile de rescriere ale WordPress:"
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In <file />:"
 msgstr "În <file />:"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:18
+#: assets/build/settings.js:19
 #, js-format
 msgid "Take %s’s rule out of WordPress’s rewrite rules? Every other rule stays."
 msgstr "Scoți regula adăugată de %s din regulile de rescriere ale WordPress? Toate celelalte reguli rămân."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:19
+#: assets/build/settings.js:20
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is. Nginx keeps them until it is reloaded, so reload it afterwards."
 msgstr "Elimini din acest fișier liniile adăugate de %s? Restul conținutului rămâne așa cum este. Nginx le păstrează până când este reîncărcat, așa că reîncarcă-l după aceea."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:20
+#: assets/build/settings.js:21
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is."
 msgstr "Elimini din acest fișier liniile adăugate de %s? Restul conținutului rămâne așa cum este."
 
 #. translators: %s: the first line of another plugin's block, such as "# BEGIN EWWWIO".
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 #, js-format
 msgid "<file /> holds the line %s, but the block it starts has no end of its own, or runs across another block, so the plugin leaves the file alone. Remove the block’s lines by hand."
 msgstr "<file /> conține linia %s, dar blocul pe care îl începe nu are un final propriu sau se întinde peste alt bloc, așa că modulul nu modifică fișierul. Elimină manual liniile blocului."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand, then reload Nginx."
 msgstr "Modulul nu poate scrie în <file />. Elimină manual aceste linii din el, apoi reîncarcă Nginx."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand."
 msgstr "Modulul nu poate scrie în <file />. Elimină manual aceste linii din el."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so someone who can manage the network removes them, from the network admin’s Iminify settings."
 msgstr "Toate site-urile rețelei împart aceste linii, așa că le elimină cineva care poate administra rețeaua, din setările Iminify din Administrare rețea."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so a super admin removes them, on this page."
 msgstr "Toate site-urile rețelei împart aceste linii, așa că le elimină un super-administrator, pe această pagină."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:22
+#: assets/build/settings.js:23
 #, js-format
 msgid "%s’s rewrite rule"
 msgstr "Regula de rescriere adăugată de %s"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 #, js-format
 msgid "%s’s rules"
 msgstr "Regulile adăugate de %s"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Rules another optimizer left"
 msgstr "Reguli lăsate de alt optimizator"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "The rules another optimizer left are gone."
 msgstr "Regulile lăsate de alt optimizator au fost eliminate."
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "An image optimizer you had before left these rules behind when it was switched off. Iminify never removes another plugin’s rules by itself."
 msgstr "Un optimizator de imagini pe care l-ai folosit înainte a lăsat în urmă aceste reguli când a fost dezactivat. Iminify nu elimină niciodată singur regulile altui modul."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:24
+#: assets/build/settings.js:25
 #, js-format
 msgid "%d image is being optimized."
 msgid_plural "%d images are being optimized."
@@ -3453,7 +3449,7 @@ msgstr[1] "%d imagini se optimizează."
 msgstr[2] "%d de imagini se optimizează."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:25
+#: assets/build/settings.js:26
 #, js-format
 msgid "%d image is waiting for the next batch."
 msgid_plural "%d images are waiting for the next batch."
@@ -3462,7 +3458,7 @@ msgstr[1] "%d imagini așteaptă următorul lot."
 msgstr[2] "%d de imagini așteaptă următorul lot."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:26
+#: assets/build/settings.js:27
 #, js-format
 msgid "%d image is waiting for the site to be connected. It goes out by itself once it is."
 msgid_plural "%d images are waiting for the site to be connected. They go out by themselves once it is."
@@ -3471,323 +3467,323 @@ msgstr[1] "%d imagini așteaptă ca site-ul să fie conectat. Pleacă automat du
 msgstr[2] "%d de imagini așteaptă ca site-ul să fie conectat. Pleacă automat după conectare."
 
 #. translators: %s: the date and time the next batch opens.
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 #, js-format
 msgid "The next batch opens on %s. New uploads go first, by themselves."
 msgstr "Următorul lot se deschide la %s. Încărcările noi trec primele, automat."
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Queue"
 msgstr "Coadă"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "The server is low on disk space, so Iminify has stopped optimizing images here. Free some up, then optimize the images marked \"Not optimized\"."
 msgstr "Serverul are puțin spațiu pe disc, așa că Iminify a oprit optimizarea imaginilor aici. Eliberează spațiu, apoi optimizează imaginile marcate „Neoptimizate”."
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Your server answered with an error once the rules were in, so the plugin took them out again and your images load as before. Ask your host whether .htaccess files may set rewrite rules and file types, or choose picture tags."
 msgstr "Serverul tău a răspuns cu o eroare după ce regulile au fost adăugate, așa că modulul le-a scos din nou, iar imaginile tale se încarcă la fel ca înainte. Întreabă-ți furnizorul de găzduire dacă fișierele .htaccess pot seta reguli de rescriere și tipuri de fișiere sau alege etichetele picture."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:28
+#: assets/build/settings.js:29
 #, js-format
 msgid "Your server sends the WebP and AVIF copies. Checked %s."
 msgstr "Serverul tău livrează copiile WebP și AVIF. Verificat la %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:30
+#: assets/build/settings.js:31
 #, js-format
 msgid "Your server still sends the originals: something answers for images before these rules are read, often Nginx in front of Apache. Add the Nginx lines below to its configuration, or choose picture tags. Checked %s."
 msgstr "Serverul tău livrează încă originalele: ceva răspunde pentru imagini înainte ca aceste reguli să fie citite, adesea Nginx aflat în fața lui Apache. Adaugă liniile Nginx de mai jos în configurația lui sau alege etichetele picture. Verificat la %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:32
+#: assets/build/settings.js:33
 #, js-format
 msgid "Your server still sends the originals. Add the lines below to its configuration and reload Nginx, then save again. Checked %s."
 msgstr "Serverul tău livrează încă originalele. Adaugă liniile de mai jos în configurația lui și reîncarcă Nginx, apoi salvează din nou. Verificat la %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:34
+#: assets/build/settings.js:35
 #, js-format
 msgid "Cloudflare answered with the original, so a visitor may never get a copy through these rules. Choose picture tags, which work behind Cloudflare. Checked %s."
 msgstr "Cloudflare a răspuns cu originalul, așa că un vizitator s-ar putea să nu primească niciodată o copie prin aceste reguli. Alege etichetele picture, care funcționează în spatele Cloudflare. Verificat la %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 #, js-format
 msgid "The plugin couldn't ask your site for an image to see whether the rules work, which happens when a site can't reach its own address. Open one of your images with a browser's developer tools: its type should read image/avif or image/webp. Tried %s."
 msgstr "Modulul nu a putut cere site-ului tău o imagine pentru a vedea dacă regulile funcționează, ceea ce se întâmplă când un site nu își poate accesa propria adresă. Deschide una dintre imaginile tale cu instrumentele pentru dezvoltatori ale unui browser: tipul ei ar trebui să fie image/avif sau image/webp. Încercat la %s."
 
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 msgid "The rules are in <file />."
 msgstr "Regulile sunt în <file />."
 
 #. translators: <file /> is the file's path, <begin /> and <end /> the first and last lines of the plugin's block in it (such as "# BEGIN Iminify"), <closing /> the line </IfModule>.
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> holds the line <begin /> without its <end /> line, so the plugin leaves the file alone. Put the line <end /> back after the block’s last <closing />, or delete every line of the block, then save again."
 msgstr "<file /> conține linia <begin /> fără linia ei <end />, așa că modulul nu modifică fișierul. Pune înapoi linia <end /> după ultimul <closing /> al blocului sau șterge toate liniile blocului, apoi salvează din nou."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your uploads folder isn't inside the folder that holds the site's .htaccess file, so no rule there can name it. Choose picture tags."
 msgstr "Dosarul tău de încărcări nu se află în dosarul care conține fișierul .htaccess al site-ului, așa că nicio regulă de acolo nu îl poate indica. Alege etichetele picture."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "There’s no <file /> yet. Create it with these lines, then save again."
 msgstr "<file /> nu există încă. Creează-l cu aceste linii, apoi salvează din nou."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> doesn’t turn on rewriting, so the plugin leaves it alone. If your server reads rewrite rules there, paste these lines into it, then save again."
 msgstr "<file /> nu activează rescrierea, așa că modulul nu îl modifică. Dacă serverul tău citește reguli de rescriere de acolo, lipește aceste linii în el, apoi salvează din nou."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines into it, above the rules WordPress gave the network, then save again."
 msgstr "Modulul nu poate scrie în <file />. Lipește aceste linii în el, deasupra regulilor pe care WordPress le-a dat rețelei, apoi salvează din nou."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines at its end, then save again."
 msgstr "Modulul nu poate scrie în <file />. Lipește aceste linii la sfârșitul lui, apoi salvează din nou."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your server reads neither .htaccess files nor Nginx's configuration, so the plugin has no rules to give it. Choose picture tags."
 msgstr "Serverul tău nu citește nici fișiere .htaccess, nici configurația Nginx, așa că modulul nu are reguli pe care să i le dea. Alege etichetele picture."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your site runs on Nginx, which doesn't read .htaccess. Put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "Site-ul tău rulează pe Nginx, care nu citește .htaccess. Pune primele linii la începutul blocului server al site-ului, înainte de orice if sau rewrite, și blocul location deasupra oricărui alt location pentru imagini, apoi reîncarcă Nginx. Copiază în location orice linii expires, Cache-Control sau add_header de care au nevoie imaginile tale, deoarece add_header din el le înlocuiește pe cele din blocul server:"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "For Nginx, put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "Pentru Nginx, pune primele linii la începutul blocului server al site-ului, înainte de orice if sau rewrite, și blocul location deasupra oricărui alt location pentru imagini, apoi reîncarcă Nginx. Copiază în location orice linii expires, Cache-Control sau add_header de care au nevoie imaginile tale, deoarece add_header din el le înlocuiește pe cele din blocul server:"
 
 #. translators: %s: the folders the rules cover, separated by commas.
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 #, js-format
 msgid "They cover: %s."
 msgstr "Acoperă: %s."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They serve any WebP or AVIF copy named after an image beside it, so a copy another optimizer left there is served too until Iminify makes its own. Iminify never deletes another plugin’s copies."
 msgstr "Regulile livrează orice copie WebP sau AVIF aflată lângă o imagine și numită după ea, așa că o copie lăsată acolo de alt optimizator este livrată și ea, până când Iminify o face pe a sa. Iminify nu șterge niciodată copiile altui modul."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Cloudflare answers for your site. It keeps one version of each image whatever the browser reads, so a browser that can't show AVIF could get the AVIF copy. Choose picture tags, which work behind any CDN."
 msgstr "Cloudflare răspunde pentru site-ul tău. Păstrează o singură versiune a fiecărei imagini, indiferent ce citește browserul, așa că un browser care nu poate afișa AVIF ar putea primi copia AVIF. Alege etichetele picture, care funcționează în spatele oricărui CDN."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WP Offload Media serves your images from its bucket, which these rules never reach, so those keep their originals. With its “Remove Local Media” on, the rules serve nothing."
 msgstr "WP Offload Media îți livrează imaginile din bucketul lui, la care aceste reguli nu ajung niciodată, așa că acele imagini își păstrează originalele. Cu opțiunea „Remove Local Media” activată, regulile nu livrează nimic."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also reaches the images in raw HTML, page builders and your theme's own markup, the backgrounds set in the page itself, and the images in the folders you chose, by reading each page as it's sent. A background set in a stylesheet file keeps its original. A page your cache hasn't kept takes a little longer."
 msgstr "Ajunge și la imaginile din HTML brut, din constructoarele de pagini și din markupul propriu al temei, la fundalurile setate chiar în pagină și la imaginile din dosarele alese de tine, citind fiecare pagină pe măsură ce este trimisă. Un fundal setat într-un fișier de stiluri își păstrează originalul. O pagină pe care cache-ul tău nu a păstrat-o durează puțin mai mult."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are, and your server sends the WebP or AVIF copy in place of the image to each browser that reads it. That reaches every image in the uploads folder and the folders you chose, backgrounds in stylesheet files too. Needs rules in your server’s configuration, written for you on Apache, and behind a CDN, one that keeps a version of each image per format."
 msgstr "Paginile tale rămân așa cum sunt, iar serverul tău trimite copia WebP sau AVIF în locul imaginii fiecărui browser care o citește. Asta ajunge la fiecare imagine din dosarul de încărcări și din dosarele alese de tine, inclusiv la fundalurile din fișierele de stiluri. Are nevoie de reguli în configurația serverului tău, scrise pentru tine pe Apache, iar în spatele unui CDN, de unul care păstrează câte o versiune a fiecărei imagini pentru fiecare format."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are: the copies are made, but no page names them."
 msgstr "Paginile tale rămân așa cum sunt: copiile sunt create, dar nicio pagină nu le folosește."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "For the images in your posts and those your theme shows through WordPress. Each page is the same for every visitor, so page caches and CDNs keep working, and a browser that reads neither format gets the original."
 msgstr "Pentru imaginile din articolele tale și cele pe care tema ta le afișează prin WordPress. Fiecare pagină este aceeași pentru toți vizitatorii, așa că cache-urile de pagini și CDN-urile continuă să funcționeze, iar un browser care nu citește niciunul dintre formate primește originalul."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimization"
 msgstr "Optimizare"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "These settings are kept with the site on iminify.com, which applies them to every image the site sends."
 msgstr "Aceste setări sunt păstrate împreună cu site-ul pe iminify.com, care le aplică fiecărei imagini trimise de site."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Send each image to Iminify as it is uploaded."
 msgstr "Trimite fiecare imagine la Iminify pe măsură ce este încărcată."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A WebP copy of every size, served to browsers that read it. A copy larger than its image isn't kept."
 msgstr "O copie WebP a fiecărei dimensiuni, livrată browserelor care o citesc. O copie mai mare decât imaginea ei nu este păstrată."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "An AVIF copy of every size too: usually smaller than WebP, and slower to make."
 msgstr "Și o copie AVIF a fiecărei dimensiuni: de obicei mai mică decât WebP și mai lentă de creat."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Any width"
 msgstr "Orice lățime"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Shrinks a wider main image to this width. Leave it empty to keep each image's width."
 msgstr "Micșorează la această lățime o imagine principală mai lată. Lasă câmpul gol pentru a păstra lățimea fiecărei imagini."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Fits the main image under this size. Leave it empty for no limit."
 msgstr "Încadrează imaginea principală sub această mărime. Lasă câmpul gol pentru a nu avea nicio limită."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keeps each image's EXIF data, such as the camera and the place it was taken. Off removes it."
 msgstr "Păstrează datele EXIF ale fiecărei imagini, cum ar fi aparatul foto și locul în care a fost făcută. Când este dezactivată, acestea sunt eliminate."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Describes each image that has no alt text. An alt text you wrote is never replaced. A small copy of the image goes to Anthropic's AI, and each one counts against your AI alt texts for the day."
 msgstr "Descrie fiecare imagine care nu are text alternativ. Un text alternativ scris de tine nu este înlocuit niciodată. O versiune micșorată a imaginii ajunge la AI-ul Anthropic, iar fiecare se scade din textele alternative AI pe care le ai pentru azi."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Language of the alt text"
 msgstr "Limba textului alternativ"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize every size"
 msgstr "Optimizează toate dimensiunile"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Every size WordPress makes of an upload. Turn it off to pick the sizes."
 msgstr "Fiecare dimensiune pe care WordPress o creează dintr-o încărcare. Dezactivează opțiunea pentru a alege dimensiunile."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "On this site"
 msgstr "Pe acest site"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Kept in the uploads folder under iminify-backup, so any image can be restored as it was."
 msgstr "Păstrate în dosarul de încărcări, în iminify-backup, așa că orice imagine poate fi restaurată la starea de dinainte."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WebP and AVIF on your pages"
 msgstr "WebP și AVIF în paginile tale"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them with picture tags"
 msgstr "Livrează-le cu etichete picture"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them on the whole page"
 msgstr "Livrează-le în toată pagina"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them through server rules"
 msgstr "Livrează-le prin reguli de server"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Don't change the pages"
 msgstr "Nu modifica paginile"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Add the width, height and alt text images lack"
 msgstr "Adaugă lățimea, înălțimea și textul alternativ care lipsesc imaginilor"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Where a page’s markup leaves them out of an image from your media library, the plugin adds its width and height, so the page doesn’t jump as it loads, and the alt text it has in the library, as each page is sent. An alt text left empty on purpose stays empty."
 msgstr "Acolo unde markupul unei pagini le omite pentru o imagine din biblioteca Media, modulul îi adaugă lățimea și înălțimea, ca pagina să nu sară în timp ce se încarcă, și textul alternativ pe care îl are în bibliotecă, pe măsură ce fiecare pagină este trimisă. Un text alternativ lăsat gol intenționat rămâne gol."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "When you delete the plugin"
 msgstr "Când ștergi modulul"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the WebP and AVIF copies"
 msgstr "Șterge și copiile WebP și AVIF"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A page your cache kept with picture tags would show a broken image until the cache is cleared."
 msgstr "O pagină păstrată în cache cu etichete picture ar afișa o imagine stricată până când cache-ul este golit."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the backups"
 msgstr "Șterge și copiile de siguranță"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They're the only originals of the images Iminify optimized, so those images can't be restored afterwards. With the copies deleted too, installing the plugin again would optimize those images a second time."
 msgstr "Sunt singurele originale ale imaginilor optimizate de Iminify, așa că acele imagini nu mai pot fi restaurate după aceea. Dacă sunt șterse și copiile, reinstalarea modulului ar optimiza acele imagini a doua oară."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Save changes"
 msgstr "Salvează modificările"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Unsaved changes"
 msgstr "Modificări nesalvate"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Needs attention"
 msgstr "Necesită atenție"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is connected."
 msgstr "Rețeaua este conectată."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is connected."
 msgstr "Site-ul este conectat."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect the network to try again."
 msgstr "Conexiunea nu a fost aprobată la timp sau a fost refuzată. Apasă Conectează rețeaua pentru a încerca din nou."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect to try again."
 msgstr "Conexiunea nu a fost aprobată la timp sau a fost refuzată. Apasă Conectează pentru a încerca din nou."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "Rețeaua este deconectată aici, dar cheia ei nu a putut fi oprită pe Iminify. Deconecteaz-o și în Settings, Sites pe iminify.com."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "Site-ul este deconectat aici, dar cheia lui nu a putut fi oprită pe Iminify. Deconectează-l și în Settings, Sites pe iminify.com."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site joined the network."
 msgstr "Site-ul s-a alăturat rețelei."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Move the connection here"
 msgstr "Mută conexiunea aici"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connect this copy as its own site"
 msgstr "Conectează această copie ca site separat"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 #, js-format
 msgid "This site now uses %s’s settings."
 msgstr "Acest site folosește acum setările din %s."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed. Reload Nginx so it stops serving them."
 msgstr "Liniile au fost eliminate. Reîncarcă Nginx ca să nu le mai livreze."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed."
 msgstr "Liniile au fost eliminate."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Settings saved."
 msgstr "Am salvat setările."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The images waiting are on their way."
 msgstr "Imaginile care așteptau sunt pe drum."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Your account's images for the day are still used up."
 msgstr "Imaginile contului tău pentru azi sunt în continuare epuizate."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads on its sites aren't optimized. Connect it again to carry on."
 msgstr "Iminify a deconectat rețeaua, așa că încărcările noi de pe site-urile ei nu sunt optimizate. Conecteaz-o din nou pentru a continua."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads aren't optimized. A super admin connects it again in the network admin."
 msgstr "Iminify a deconectat rețeaua, așa că încărcările noi nu sunt optimizate. Un super-administrator o conectează din nou din Administrare rețea."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Join the network again, or connect the site on its own, to carry on."
 msgstr "Iminify a deconectat acest site, așa că încărcările noi nu sunt optimizate. Alătură-te din nou rețelei sau conectează site-ul separat pentru a continua."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Connect it again to carry on."
 msgstr "Iminify a deconectat acest site, așa că încărcările noi nu sunt optimizate. Conectează-l din nou pentru a continua."
 
@@ -3795,3 +3791,9 @@ msgstr "Iminify a deconectat acest site, așa că încărcările noi nu sunt opt
 #: iminify-image-optimizer.php
 msgid "https://www.iminify.com/wordpress-plugin"
 msgstr "https://www.iminify.com/wordpress-plugin"
+
+#. translators: 1: a setting's value now, 2: the value it takes instead.
+#: assets/build/settings.js:10
+#, js-format
+msgid "%1$s becomes %2$s"
+msgstr "%1$s devine %2$s"

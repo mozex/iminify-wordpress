@@ -437,7 +437,7 @@ msgstr "Αντίγραφα"
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
 #: assets/build/bulk.js:25
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "Σύνταξη εναλλακτικού κειμένου με AI"
 
@@ -555,7 +555,7 @@ msgstr "Άνοιγμα ρυθμίσεων Iminify"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connected"
 msgstr "Συνδεδεμένο"
 
@@ -563,7 +563,7 @@ msgstr "Συνδεδεμένο"
 #: assets/build/audit.js:2
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Not connected"
 msgstr "Μη συνδεδεμένο"
 
@@ -634,52 +634,52 @@ msgid "Those settings changed since they were shown. Look at them again before u
 msgstr "Αυτές οι ρυθμίσεις άλλαξαν από τη στιγμή που εμφανίστηκαν. Ελέγξτε τις ξανά πριν τις χρησιμοποιήσετε."
 
 #: includes/admin/class-settings-import.php:208
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize new uploads"
 msgstr "Βελτιστοποίηση νέων μεταφορτώσεων"
 
 #: includes/admin/class-settings-import.php:210
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Compression level"
 msgstr "Επίπεδο συμπίεσης"
 
 #: includes/admin/class-settings-import.php:212
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make WebP copies"
 msgstr "Δημιουργία αντιγράφων WebP"
 
 #: includes/admin/class-settings-import.php:214
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Make AVIF copies"
 msgstr "Δημιουργία αντιγράφων AVIF"
 
 #: includes/admin/class-settings-import.php:216
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Maximum width, in pixels"
 msgstr "Μέγιστο πλάτος, σε pixels"
 
 #: includes/admin/class-settings-import.php:218
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Size limit, in KB"
 msgstr "Όριο μεγέθους αρχείου, σε KB"
 
 #: includes/admin/class-settings-import.php:220
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep metadata"
 msgstr "Διατήρηση μεταδεδομένων"
 
 #: includes/admin/class-settings-import.php:222
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Sizes to optimize"
 msgstr "Μεγέθη προς βελτιστοποίηση"
 
 #: includes/admin/class-settings-import.php:224
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keep a backup of each original"
 msgstr "Διατήρηση αντιγράφου ασφαλείας κάθε πρωτοτύπου"
 
 #: includes/admin/class-settings-import.php:242
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "No limit"
 msgstr "Χωρίς όριο"
 
@@ -1919,7 +1919,7 @@ msgstr "Φόρτωση…"
 #: assets/build/bulk.js:2
 #: assets/build/folders.js:1
 #: assets/build/settings.js:2
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Try again"
 msgstr "Δοκιμάστε ξανά"
 
@@ -2220,7 +2220,7 @@ msgstr "Αντιγραφή"
 #: assets/build/media.js:1
 #: assets/build/settings.js:1
 #: assets/build/settings.js:9
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -2477,7 +2477,7 @@ msgstr[0] "Δεν ήταν δυνατή η επαναφορά %d εικόνας.
 msgstr[1] "Δεν ήταν δυνατή η επαναφορά %d εικόνων. Τα πλαίσιά τους στη βιβλιοθήκη πολυμέσων εξηγούν τον λόγο."
 
 #: assets/build/bulk.js:13
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Start now"
 msgstr "Έναρξη τώρα"
 
@@ -2852,7 +2852,7 @@ msgid "Choose your theme or any folder in wp-content, and Iminify optimizes the 
 msgstr "Επιλέξτε το θέμα σας ή οποιονδήποτε φάκελο στο wp-content, και το Iminify βελτιστοποιεί τις εικόνες του εκεί όπου βρίσκονται, κρατώντας αντίγραφο ασφαλείας για καθεμία."
 
 #: assets/build/folders.js:1
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Remove"
 msgstr "Αφαίρεση"
 
@@ -2992,7 +2992,7 @@ msgstr "Να αποσυνδεθεί αυτός ο ιστότοπος από το
 
 #: assets/build/settings.js:2
 #: assets/build/settings.js:9
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
@@ -3117,7 +3117,7 @@ msgid "How connecting works"
 msgstr "Πώς λειτουργεί η σύνδεση"
 
 #: assets/build/settings.js:9
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Waiting for your approval"
 msgstr "Αναμονή για την έγκρισή σας"
 
@@ -3201,197 +3201,193 @@ msgstr "Κλειδί ιστότοπου"
 msgid "Connect with this key"
 msgstr "Σύνδεση με αυτό το κλειδί"
 
-#: assets/build/settings.js:9
-msgid "becomes"
-msgstr "γίνεται"
-
-#: assets/build/settings.js:9
+#: assets/build/settings.js:10
 msgid "no change"
 msgstr "χωρίς αλλαγή"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:10
+#: assets/build/settings.js:11
 #, js-format
 msgid "%s’s settings"
 msgstr "Ρυθμίσεις του %s"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:11
+#: assets/build/settings.js:12
 #, js-format
 msgid "Iminify found %s’s settings on this site. It can set this site’s settings to match them, as far as Iminify has the same settings: the compression level, the maximum width, metadata, WebP and AVIF copies, the sizes and backups. You see what changes before anything does."
 msgstr "Το Iminify βρήκε ρυθμίσεις του %s σε αυτόν τον ιστότοπο. Μπορεί να προσαρμόσει τις ρυθμίσεις αυτού του ιστότοπου ώστε να ταιριάζουν με αυτές, στον βαθμό που το Iminify έχει τις ίδιες ρυθμίσεις: το επίπεδο συμπίεσης, το μέγιστο πλάτος, τα μεταδεδομένα, τα αντίγραφα WebP και AVIF, τα μεγέθη και τα αντίγραφα ασφαλείας. Βλέπετε τι αλλάζει πριν αλλάξει οτιδήποτε."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 #, js-format
 msgid "Use %s’s settings"
 msgstr "Χρήση των ρυθμίσεων του %s"
 
-#: assets/build/settings.js:12
+#: assets/build/settings.js:13
 msgid "No thanks"
 msgstr "Όχι, ευχαριστώ"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:13
+#: assets/build/settings.js:14
 #, js-format
 msgid "This site already uses what %s’s settings match."
 msgstr "Αυτός ο ιστότοπος χρησιμοποιεί ήδη ό,τι αντιστοιχεί στις ρυθμίσεις του %s."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:14
+#: assets/build/settings.js:15
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them, and using them replaces the changes you haven’t saved in the settings below."
 msgstr "Με βάση τις ρυθμίσεις του %s, το Iminify θα όριζε τα εξής. Τίποτα δεν αλλάζει μέχρι να τα χρησιμοποιήσετε, και η χρήση τους αντικαθιστά τις αλλαγές που δεν έχετε αποθηκεύσει στις παρακάτω ρυθμίσεις."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:15
+#: assets/build/settings.js:16
 #, js-format
 msgid "From %s’s settings, Iminify would set these. Nothing changes until you use them."
 msgstr "Με βάση τις ρυθμίσεις του %s, το Iminify θα όριζε τα εξής. Τίποτα δεν αλλάζει μέχρι να τα χρησιμοποιήσετε."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 #, js-format
 msgid "None of %s’s settings has a match in Iminify, so this site keeps its own."
 msgstr "Καμία από τις ρυθμίσεις του %s δεν έχει αντιστοιχία στο Iminify, οπότε αυτός ο ιστότοπος κρατά τις δικές του."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Use these settings"
 msgstr "Χρήση αυτών των ρυθμίσεων"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "OK"
 msgstr "Εντάξει"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Open the network's Iminify settings"
 msgstr "Άνοιγμα των ρυθμίσεων Iminify του δικτύου"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's connection"
 msgstr "Η σύνδεση του δικτύου"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify. A super admin connects and disconnects the network in the network admin."
 msgstr "Αυτός είναι ο κύριος ιστότοπος του δικτύου, οπότε χρησιμοποιεί τη σύνδεση του δικτύου με το Iminify. Ένας υπερδιαχειριστής συνδέει και αποσυνδέει το δίκτυο από τη διαχείριση δικτύου."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This is the network's main site, so it uses the network's connection to Iminify, which isn't made yet. A super admin connects the network in the network admin, and every site joins it by itself."
 msgstr "Αυτός είναι ο κύριος ιστότοπος του δικτύου, οπότε χρησιμοποιεί τη σύνδεση του δικτύου με το Iminify, η οποία δεν έχει γίνει ακόμη. Ένας υπερδιαχειριστής συνδέει το δίκτυο από τη διαχείριση δικτύου, και κάθε ιστότοπος εντάσσεται αυτόματα."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The network's sites"
 msgstr "Οι ιστότοποι του δικτύου"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "This key was made for a single site, so the network's sites can't join with it. Disconnect, then connect the network again, or make a key under Settings, Sites on iminify.com with This is a multisite network ticked."
 msgstr "Αυτό το κλειδί δημιουργήθηκε για μεμονωμένο ιστότοπο, οπότε οι ιστότοποι του δικτύου δεν μπορούν να ενταχθούν με αυτό. Αποσυνδέστε και συνδέστε ξανά το δίκτυο ή δημιουργήστε ένα κλειδί στην ενότητα Settings, Sites του iminify.com με επιλεγμένο το «This is a multisite network»."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site of the network joins by itself the first time it needs Iminify, with a key of its own, and starts with the main site's settings. Each counts as a site of its own on your account. A site disconnected on its own page, or under Settings, Sites on iminify.com, doesn't join again by itself."
 msgstr "Κάθε ιστότοπος του δικτύου εντάσσεται αυτόματα την πρώτη φορά που χρειάζεται το Iminify, με δικό του κλειδί, και ξεκινά με τις ρυθμίσεις του κύριου ιστότοπου. Καθένας μετράει ως ξεχωριστός ιστότοπος στον λογαριασμό σας. Ένας ιστότοπος που αποσυνδέθηκε από τη δική του σελίδα ή από την ενότητα Settings, Sites του iminify.com δεν εντάσσεται ξανά αυτόματα."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "Each site's settings are on its own Settings, Iminify page. The images in themes and other folders are the main site's to optimize, once for the whole network."
 msgstr "Οι ρυθμίσεις κάθε ιστότοπου βρίσκονται στη δική του σελίδα Ρυθμίσεις, Iminify. Τις εικόνες στα θέματα και σε άλλους φακέλους τις βελτιστοποιεί ο κύριος ιστότοπος, μία φορά για όλο το δίκτυο."
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's settings"
 msgstr "Οι ρυθμίσεις του κύριου ιστότοπου"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "The main site's other folders"
 msgstr "Οι άλλοι φάκελοι του κύριου ιστότοπου"
 
-#: assets/build/settings.js:16
+#: assets/build/settings.js:17
 msgid "How a network connects"
 msgstr "Πώς συνδέεται ένα δίκτυο"
 
-#: assets/build/settings.js:16
 #: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "Join the network"
 msgstr "Ένταξη στο δίκτυο"
 
 #. translators: %s: the network's name.
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 #, js-format
 msgid "%s is connected to Iminify. This site can join it with a key of its own, and counts as a site of its own on the account."
 msgstr "Το δίκτυο %s είναι συνδεδεμένο με το Iminify. Αυτός ο ιστότοπος μπορεί να ενταχθεί σε αυτό με δικό του κλειδί και μετράει ως ξεχωριστός ιστότοπος στον λογαριασμό."
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In WordPress’s rewrite rules:"
 msgstr "Στους κανόνες επανεγγραφής του WordPress:"
 
-#: assets/build/settings.js:17
+#: assets/build/settings.js:18
 msgid "In <file />:"
 msgstr "Στο <file />:"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:18
+#: assets/build/settings.js:19
 #, js-format
 msgid "Take %s’s rule out of WordPress’s rewrite rules? Every other rule stays."
 msgstr "Να αφαιρεθεί ο κανόνας του %s από τους κανόνες επανεγγραφής του WordPress; Όλοι οι άλλοι κανόνες παραμένουν."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:19
+#: assets/build/settings.js:20
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is. Nginx keeps them until it is reloaded, so reload it afterwards."
 msgstr "Να αφαιρεθούν οι γραμμές του %s από αυτό το αρχείο; Όλα τα υπόλοιπα σε αυτό μένουν ως έχουν. Το Nginx τις κρατά μέχρι να γίνει επαναφόρτωσή του, οπότε επαναφορτώστε το μετά."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:20
+#: assets/build/settings.js:21
 #, js-format
 msgid "Remove %s’s lines from this file? Everything else in it stays as it is."
 msgstr "Να αφαιρεθούν οι γραμμές του %s από αυτό το αρχείο; Όλα τα υπόλοιπα σε αυτό μένουν ως έχουν."
 
 #. translators: %s: the first line of another plugin's block, such as "# BEGIN EWWWIO".
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 #, js-format
 msgid "<file /> holds the line %s, but the block it starts has no end of its own, or runs across another block, so the plugin leaves the file alone. Remove the block’s lines by hand."
 msgstr "Το <file /> περιέχει τη γραμμή %s, αλλά το μπλοκ που ξεκινά δεν έχει δικό του τέλος ή επικαλύπτει άλλο μπλοκ, οπότε το πρόσθετο αφήνει το αρχείο ανέγγιχτο. Αφαιρέστε τις γραμμές του μπλοκ χειροκίνητα."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand, then reload Nginx."
 msgstr "Το πρόσθετο δεν μπορεί να γράψει στο <file />. Αφαιρέστε αυτές τις γραμμές από αυτό χειροκίνητα και μετά επαναφορτώστε το Nginx."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "The plugin can’t write to <file />. Remove these lines from it by hand."
 msgstr "Το πρόσθετο δεν μπορεί να γράψει στο <file />. Αφαιρέστε αυτές τις γραμμές από αυτό χειροκίνητα."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so someone who can manage the network removes them, from the network admin’s Iminify settings."
 msgstr "Όλοι οι ιστότοποι του δικτύου μοιράζονται αυτές τις γραμμές, οπότε τις αφαιρεί κάποιος που μπορεί να διαχειριστεί το δίκτυο, από τις ρυθμίσεις Iminify της διαχείρισης δικτύου."
 
-#: assets/build/settings.js:21
+#: assets/build/settings.js:22
 msgid "Every site of the network shares these lines, so a super admin removes them, on this page."
 msgstr "Όλοι οι ιστότοποι του δικτύου μοιράζονται αυτές τις γραμμές, οπότε τις αφαιρεί ένας υπερδιαχειριστής, σε αυτή τη σελίδα."
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:22
+#: assets/build/settings.js:23
 #, js-format
 msgid "%s’s rewrite rule"
 msgstr "Ο κανόνας επανεγγραφής του %s"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 #, js-format
 msgid "%s’s rules"
 msgstr "Οι κανόνες του %s"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "Rules another optimizer left"
 msgstr "Κανόνες που άφησε άλλο πρόσθετο βελτιστοποίησης"
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "The rules another optimizer left are gone."
 msgstr "Οι κανόνες που άφησε άλλο πρόσθετο βελτιστοποίησης αφαιρέθηκαν."
 
-#: assets/build/settings.js:23
+#: assets/build/settings.js:24
 msgid "An image optimizer you had before left these rules behind when it was switched off. Iminify never removes another plugin’s rules by itself."
 msgstr "Ένα πρόσθετο βελτιστοποίησης εικόνων που είχατε παλιότερα άφησε αυτούς τους κανόνες όταν απενεργοποιήθηκε. Το Iminify δεν αφαιρεί ποτέ από μόνο του τους κανόνες άλλου πρόσθετου."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:24
+#: assets/build/settings.js:25
 #, js-format
 msgid "%d image is being optimized."
 msgid_plural "%d images are being optimized."
@@ -3399,7 +3395,7 @@ msgstr[0] "%d εικόνα βελτιστοποιείται."
 msgstr[1] "%d εικόνες βελτιστοποιούνται."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:25
+#: assets/build/settings.js:26
 #, js-format
 msgid "%d image is waiting for the next batch."
 msgid_plural "%d images are waiting for the next batch."
@@ -3407,7 +3403,7 @@ msgstr[0] "%d εικόνα περιμένει την επόμενη παρτίδ
 msgstr[1] "%d εικόνες περιμένουν την επόμενη παρτίδα."
 
 #. translators: %d: how many images.
-#: assets/build/settings.js:26
+#: assets/build/settings.js:27
 #, js-format
 msgid "%d image is waiting for the site to be connected. It goes out by itself once it is."
 msgid_plural "%d images are waiting for the site to be connected. They go out by themselves once it is."
@@ -3415,323 +3411,323 @@ msgstr[0] "%d εικόνα περιμένει να συνδεθεί ο ιστό�
 msgstr[1] "%d εικόνες περιμένουν να συνδεθεί ο ιστότοπος. Θα σταλούν αυτόματα μόλις συνδεθεί."
 
 #. translators: %s: the date and time the next batch opens.
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 #, js-format
 msgid "The next batch opens on %s. New uploads go first, by themselves."
 msgstr "Η επόμενη παρτίδα ανοίγει στις %s. Οι νέες μεταφορτώσεις στέλνονται πρώτες, αυτόματα."
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Queue"
 msgstr "Ουρά"
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "The server is low on disk space, so Iminify has stopped optimizing images here. Free some up, then optimize the images marked \"Not optimized\"."
 msgstr "Ο διακομιστής έχει λίγο ελεύθερο χώρο στον δίσκο, οπότε το Iminify σταμάτησε να βελτιστοποιεί εικόνες εδώ. Ελευθερώστε χώρο και μετά βελτιστοποιήστε τις εικόνες με την ένδειξη «Δεν βελτιστοποιήθηκε»."
 
-#: assets/build/settings.js:27
+#: assets/build/settings.js:28
 msgid "Your server answered with an error once the rules were in, so the plugin took them out again and your images load as before. Ask your host whether .htaccess files may set rewrite rules and file types, or choose picture tags."
 msgstr "Ο διακομιστής σας απάντησε με σφάλμα μόλις μπήκαν οι κανόνες, οπότε το πρόσθετο τους αφαίρεσε ξανά και οι εικόνες σας φορτώνουν όπως πριν. Ρωτήστε τον πάροχο φιλοξενίας αν τα αρχεία .htaccess επιτρέπεται να ορίζουν κανόνες επανεγγραφής και τύπους αρχείων ή επιλέξτε τις ετικέτες picture."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:28
+#: assets/build/settings.js:29
 #, js-format
 msgid "Your server sends the WebP and AVIF copies. Checked %s."
 msgstr "Ο διακομιστής σας στέλνει τα αντίγραφα WebP και AVIF. Ελέγχθηκε στις %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:30
+#: assets/build/settings.js:31
 #, js-format
 msgid "Your server still sends the originals: something answers for images before these rules are read, often Nginx in front of Apache. Add the Nginx lines below to its configuration, or choose picture tags. Checked %s."
 msgstr "Ο διακομιστής σας στέλνει ακόμη τα πρωτότυπα: κάτι απαντά για τις εικόνες πριν διαβαστούν αυτοί οι κανόνες, συχνά το Nginx μπροστά από τον Apache. Προσθέστε τις παρακάτω γραμμές Nginx στη διαμόρφωσή του ή επιλέξτε τις ετικέτες picture. Ελέγχθηκε στις %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:32
+#: assets/build/settings.js:33
 #, js-format
 msgid "Your server still sends the originals. Add the lines below to its configuration and reload Nginx, then save again. Checked %s."
 msgstr "Ο διακομιστής σας στέλνει ακόμη τα πρωτότυπα. Προσθέστε τις παρακάτω γραμμές στη διαμόρφωσή του και επαναφορτώστε το Nginx, έπειτα αποθηκεύστε ξανά. Ελέγχθηκε στις %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:34
+#: assets/build/settings.js:35
 #, js-format
 msgid "Cloudflare answered with the original, so a visitor may never get a copy through these rules. Choose picture tags, which work behind Cloudflare. Checked %s."
 msgstr "Το Cloudflare απάντησε με το πρωτότυπο, οπότε ένας επισκέπτης μπορεί να μη λάβει ποτέ αντίγραφο μέσω αυτών των κανόνων. Επιλέξτε τις ετικέτες picture, που λειτουργούν πίσω από το Cloudflare. Ελέγχθηκε στις %s."
 
 #. translators: %s: the date and time of the last check.
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 #, js-format
 msgid "The plugin couldn't ask your site for an image to see whether the rules work, which happens when a site can't reach its own address. Open one of your images with a browser's developer tools: its type should read image/avif or image/webp. Tried %s."
 msgstr "Το πρόσθετο δεν μπόρεσε να ζητήσει μια εικόνα από τον ιστότοπό σας για να ελέγξει αν οι κανόνες λειτουργούν, κάτι που συμβαίνει όταν ένας ιστότοπος δεν μπορεί να φτάσει στη δική του διεύθυνση. Ανοίξτε μία από τις εικόνες σας με τα εργαλεία προγραμματιστή ενός προγράμματος περιήγησης: ο τύπος της πρέπει να είναι image/avif ή image/webp. Δοκιμάστηκε στις %s."
 
-#: assets/build/settings.js:35
+#: assets/build/settings.js:36
 msgid "The rules are in <file />."
 msgstr "Οι κανόνες βρίσκονται στο <file />."
 
 #. translators: <file /> is the file's path, <begin /> and <end /> the first and last lines of the plugin's block in it (such as "# BEGIN Iminify"), <closing /> the line </IfModule>.
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> holds the line <begin /> without its <end /> line, so the plugin leaves the file alone. Put the line <end /> back after the block’s last <closing />, or delete every line of the block, then save again."
 msgstr "Το <file /> περιέχει τη γραμμή <begin /> χωρίς τη γραμμή <end />, οπότε το πρόσθετο αφήνει το αρχείο ανέγγιχτο. Βάλτε ξανά τη γραμμή <end /> μετά την τελευταία <closing /> του μπλοκ ή διαγράψτε όλες τις γραμμές του μπλοκ, και μετά αποθηκεύστε ξανά."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your uploads folder isn't inside the folder that holds the site's .htaccess file, so no rule there can name it. Choose picture tags."
 msgstr "Ο φάκελος μεταφορτώσεών σας δεν βρίσκεται μέσα στον φάκελο που περιέχει το αρχείο .htaccess του ιστότοπου, οπότε κανένας κανόνας εκεί δεν μπορεί να τον ονομάσει. Επιλέξτε τις ετικέτες picture."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "There’s no <file /> yet. Create it with these lines, then save again."
 msgstr "Δεν υπάρχει ακόμη <file />. Δημιουργήστε το με αυτές τις γραμμές και μετά αποθηκεύστε ξανά."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "<file /> doesn’t turn on rewriting, so the plugin leaves it alone. If your server reads rewrite rules there, paste these lines into it, then save again."
 msgstr "Το <file /> δεν ενεργοποιεί την επανεγγραφή, οπότε το πρόσθετο το αφήνει ανέγγιχτο. Αν ο διακομιστής σας διαβάζει κανόνες επανεγγραφής εκεί, επικολλήστε αυτές τις γραμμές σε αυτό και μετά αποθηκεύστε ξανά."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines into it, above the rules WordPress gave the network, then save again."
 msgstr "Το πρόσθετο δεν μπορεί να γράψει στο <file />. Επικολλήστε αυτές τις γραμμές σε αυτό, πάνω από τους κανόνες που έδωσε το WordPress για το δίκτυο, και μετά αποθηκεύστε ξανά."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "The plugin can’t write to <file />. Paste these lines at its end, then save again."
 msgstr "Το πρόσθετο δεν μπορεί να γράψει στο <file />. Επικολλήστε αυτές τις γραμμές στο τέλος του και μετά αποθηκεύστε ξανά."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your server reads neither .htaccess files nor Nginx's configuration, so the plugin has no rules to give it. Choose picture tags."
 msgstr "Ο διακομιστής σας δεν διαβάζει ούτε αρχεία .htaccess ούτε τη διαμόρφωση του Nginx, οπότε το πρόσθετο δεν έχει κανόνες να του δώσει. Επιλέξτε τις ετικέτες picture."
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "Your site runs on Nginx, which doesn't read .htaccess. Put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "Ο ιστότοπός σας τρέχει σε Nginx, που δεν διαβάζει το .htaccess. Βάλτε τις πρώτες γραμμές στην αρχή του server block του ιστότοπου, πριν από οποιοδήποτε if ή rewrite, και το location πάνω από κάθε άλλο location για εικόνες, και μετά επαναφορτώστε το Nginx. Αντιγράψτε μέσα στο location όποιες γραμμές expires, Cache-Control ή add_header χρειάζονται οι εικόνες σας, αφού το δικό του add_header αντικαθιστά εκείνο του server block:"
 
-#: assets/build/settings.js:36
+#: assets/build/settings.js:37
 msgid "For Nginx, put the first lines at the top of the site's server block, before any if or rewrite, and the location above any other location for images, then reload Nginx. Copy into the location any expires, Cache-Control or add_header lines your images need, since its add_header replaces the server block's:"
 msgstr "Για το Nginx, βάλτε τις πρώτες γραμμές στην αρχή του server block του ιστότοπου, πριν από οποιοδήποτε if ή rewrite, και το location πάνω από κάθε άλλο location για εικόνες, και μετά επαναφορτώστε το Nginx. Αντιγράψτε μέσα στο location όποιες γραμμές expires, Cache-Control ή add_header χρειάζονται οι εικόνες σας, αφού το δικό του add_header αντικαθιστά εκείνο του server block:"
 
 #. translators: %s: the folders the rules cover, separated by commas.
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 #, js-format
 msgid "They cover: %s."
 msgstr "Καλύπτουν: %s."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They serve any WebP or AVIF copy named after an image beside it, so a copy another optimizer left there is served too until Iminify makes its own. Iminify never deletes another plugin’s copies."
 msgstr "Σερβίρουν οποιοδήποτε αντίγραφο WebP ή AVIF έχει το όνομα μιας εικόνας και βρίσκεται δίπλα της, οπότε σερβίρεται και ένα αντίγραφο που άφησε εκεί άλλο πρόσθετο βελτιστοποίησης, μέχρι το Iminify να δημιουργήσει το δικό του. Το Iminify δεν διαγράφει ποτέ τα αντίγραφα άλλου πρόσθετου."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Cloudflare answers for your site. It keeps one version of each image whatever the browser reads, so a browser that can't show AVIF could get the AVIF copy. Choose picture tags, which work behind any CDN."
 msgstr "Το Cloudflare απαντά για τον ιστότοπό σας. Κρατά μία εκδοχή κάθε εικόνας ανεξάρτητα από το τι διαβάζει το πρόγραμμα περιήγησης, οπότε ένα πρόγραμμα περιήγησης που δεν μπορεί να εμφανίσει AVIF μπορεί να λάβει το αντίγραφο AVIF. Επιλέξτε τις ετικέτες picture, που λειτουργούν πίσω από οποιοδήποτε CDN."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WP Offload Media serves your images from its bucket, which these rules never reach, so those keep their originals. With its “Remove Local Media” on, the rules serve nothing."
 msgstr "Το WP Offload Media σερβίρει τις εικόνες σας από το bucket του, στο οποίο αυτοί οι κανόνες δεν φτάνουν ποτέ, οπότε εκείνες κρατούν τα πρωτότυπά τους. Με ενεργοποιημένο το «Remove Local Media» του, οι κανόνες δεν σερβίρουν τίποτα."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also reaches the images in raw HTML, page builders and your theme's own markup, the backgrounds set in the page itself, and the images in the folders you chose, by reading each page as it's sent. A background set in a stylesheet file keeps its original. A page your cache hasn't kept takes a little longer."
 msgstr "Καλύπτει επίσης τις εικόνες σε κώδικα HTML, σε page builders και στη σήμανση του ίδιου του θέματός σας, τα φόντα που ορίζονται μέσα στη σελίδα και τις εικόνες στους φακέλους που επιλέξατε, διαβάζοντας κάθε σελίδα καθώς στέλνεται. Ένα φόντο που ορίζεται σε αρχείο stylesheet κρατά το πρωτότυπό του. Μια σελίδα που δεν έχει κρατήσει η προσωρινή μνήμη σας αργεί λίγο περισσότερο."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are, and your server sends the WebP or AVIF copy in place of the image to each browser that reads it. That reaches every image in the uploads folder and the folders you chose, backgrounds in stylesheet files too. Needs rules in your server’s configuration, written for you on Apache, and behind a CDN, one that keeps a version of each image per format."
 msgstr "Οι σελίδες σας μένουν ως έχουν, και ο διακομιστής σας στέλνει το αντίγραφο WebP ή AVIF στη θέση της εικόνας σε κάθε πρόγραμμα περιήγησης που το διαβάζει. Αυτό καλύπτει κάθε εικόνα στον φάκελο μεταφορτώσεων και στους φακέλους που επιλέξατε, ακόμη και φόντα σε αρχεία stylesheet. Χρειάζεται κανόνες στη διαμόρφωση του διακομιστή σας, που γράφονται για εσάς στον Apache, και, πίσω από CDN, ένα CDN που κρατά μία εκδοχή κάθε εικόνας ανά μορφή."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Your pages stay as they are: the copies are made, but no page names them."
 msgstr "Οι σελίδες σας μένουν ως έχουν: τα αντίγραφα δημιουργούνται, αλλά καμία σελίδα δεν τα χρησιμοποιεί."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "For the images in your posts and those your theme shows through WordPress. Each page is the same for every visitor, so page caches and CDNs keep working, and a browser that reads neither format gets the original."
 msgstr "Για τις εικόνες στα άρθρα σας και όσες εμφανίζει το θέμα σας μέσω του WordPress. Κάθε σελίδα είναι ίδια για κάθε επισκέπτη, οπότε οι προσωρινές μνήμες σελίδων και τα CDN συνεχίζουν να λειτουργούν, και ένα πρόγραμμα περιήγησης που δεν διαβάζει καμία από τις δύο μορφές λαμβάνει το πρωτότυπο."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimization"
 msgstr "Βελτιστοποίηση"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "These settings are kept with the site on iminify.com, which applies them to every image the site sends."
 msgstr "Αυτές οι ρυθμίσεις φυλάσσονται μαζί με τον ιστότοπο στο iminify.com, το οποίο τις εφαρμόζει σε κάθε εικόνα που στέλνει ο ιστότοπος."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Send each image to Iminify as it is uploaded."
 msgstr "Κάθε εικόνα στέλνεται στο Iminify μόλις μεταφορτωθεί."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A WebP copy of every size, served to browsers that read it. A copy larger than its image isn't kept."
 msgstr "Ένα αντίγραφο WebP κάθε μεγέθους, που σερβίρεται στα προγράμματα περιήγησης που το διαβάζουν. Ένα αντίγραφο μεγαλύτερο από την εικόνα του δεν διατηρείται."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "An AVIF copy of every size too: usually smaller than WebP, and slower to make."
 msgstr "Και ένα αντίγραφο AVIF κάθε μεγέθους: συνήθως μικρότερο από το WebP και πιο αργό στη δημιουργία."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Any width"
 msgstr "Οποιοδήποτε πλάτος"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Shrinks a wider main image to this width. Leave it empty to keep each image's width."
 msgstr "Σμικρύνει μια πλατύτερη κύρια εικόνα σε αυτό το πλάτος. Αφήστε το κενό για να διατηρηθεί το πλάτος κάθε εικόνας."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Fits the main image under this size. Leave it empty for no limit."
 msgstr "Κάνει την κύρια εικόνα να χωρά κάτω από αυτό το μέγεθος αρχείου. Αφήστε το κενό για να μην υπάρχει όριο."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Keeps each image's EXIF data, such as the camera and the place it was taken. Off removes it."
 msgstr "Διατηρεί τα δεδομένα EXIF κάθε εικόνας, όπως την κάμερα και τον τόπο λήψης. Όταν είναι ανενεργό, αφαιρούνται."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Describes each image that has no alt text. An alt text you wrote is never replaced. A small copy of the image goes to Anthropic's AI, and each one counts against your AI alt texts for the day."
 msgstr "Περιγράφει κάθε εικόνα που δεν έχει εναλλακτικό κείμενο. Ένα εναλλακτικό κείμενο που γράψατε εσείς δεν αντικαθίσταται ποτέ. Ένα μικρό αντίγραφο της εικόνας στέλνεται στο μοντέλο AI της Anthropic, και καθένα μετράει στα ημερήσια εναλλακτικά κείμενα AI σας."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Language of the alt text"
 msgstr "Γλώσσα του εναλλακτικού κειμένου"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Optimize every size"
 msgstr "Βελτιστοποίηση όλων των μεγεθών"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Every size WordPress makes of an upload. Turn it off to pick the sizes."
 msgstr "Κάθε μέγεθος που δημιουργεί το WordPress από μια μεταφόρτωση. Απενεργοποιήστε το για να επιλέξετε μεγέθη."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "On this site"
 msgstr "Σε αυτόν τον ιστότοπο"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Kept in the uploads folder under iminify-backup, so any image can be restored as it was."
 msgstr "Διατηρούνται στον φάκελο μεταφορτώσεων, στο iminify-backup, ώστε να μπορεί να γίνει επαναφορά κάθε εικόνας όπως ήταν."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "WebP and AVIF on your pages"
 msgstr "WebP και AVIF στις σελίδες σας"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them with picture tags"
 msgstr "Σερβίρισμα με ετικέτες picture"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them on the whole page"
 msgstr "Σερβίρισμα σε ολόκληρη τη σελίδα"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Serve them through server rules"
 msgstr "Σερβίρισμα μέσω κανόνων διακομιστή"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Don't change the pages"
 msgstr "Χωρίς αλλαγές στις σελίδες"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Add the width, height and alt text images lack"
 msgstr "Προσθήκη του πλάτους, του ύψους και του εναλλακτικού κειμένου που λείπουν από τις εικόνες"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Where a page’s markup leaves them out of an image from your media library, the plugin adds its width and height, so the page doesn’t jump as it loads, and the alt text it has in the library, as each page is sent. An alt text left empty on purpose stays empty."
 msgstr "Όπου η σήμανση μιας σελίδας τα παραλείπει από μια εικόνα της βιβλιοθήκης πολυμέσων σας, το πρόσθετο προσθέτει το πλάτος και το ύψος της, ώστε η σελίδα να μη μετακινείται κατά τη φόρτωση, καθώς και το εναλλακτικό κείμενο που έχει στη βιβλιοθήκη, καθώς στέλνεται κάθε σελίδα. Ένα εναλλακτικό κείμενο που αφέθηκε σκόπιμα κενό μένει κενό."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "When you delete the plugin"
 msgstr "Όταν διαγράψετε το πρόσθετο"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the WebP and AVIF copies"
 msgstr "Διαγραφή και των αντιγράφων WebP και AVIF"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "A page your cache kept with picture tags would show a broken image until the cache is cleared."
 msgstr "Μια σελίδα που κράτησε η προσωρινή μνήμη σας με ετικέτες picture θα έδειχνε σπασμένη εικόνα μέχρι να καθαριστεί η προσωρινή μνήμη."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Also delete the backups"
 msgstr "Διαγραφή και των αντιγράφων ασφαλείας"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "They're the only originals of the images Iminify optimized, so those images can't be restored afterwards. With the copies deleted too, installing the plugin again would optimize those images a second time."
 msgstr "Είναι τα μόνα πρωτότυπα των εικόνων που βελτιστοποίησε το Iminify, οπότε δεν θα μπορεί να γίνει επαναφορά αυτών των εικόνων αργότερα. Αν διαγραφούν και τα αντίγραφα, μια νέα εγκατάσταση του πρόσθετου θα βελτιστοποιούσε αυτές τις εικόνες δεύτερη φορά."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Save changes"
 msgstr "Αποθήκευση αλλαγών"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Unsaved changes"
 msgstr "Μη αποθηκευμένες αλλαγές"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Needs attention"
 msgstr "Χρειάζεται προσοχή"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is connected."
 msgstr "Το δίκτυο συνδέθηκε."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is connected."
 msgstr "Ο ιστότοπος συνδέθηκε."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect the network to try again."
 msgstr "Η σύνδεση δεν εγκρίθηκε εγκαίρως ή απορρίφθηκε. Πατήστε «Σύνδεση δικτύου» για να δοκιμάσετε ξανά."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The connection wasn't approved in time, or was turned down. Press Connect to try again."
 msgstr "Η σύνδεση δεν εγκρίθηκε εγκαίρως ή απορρίφθηκε. Πατήστε «Σύνδεση» για να δοκιμάσετε ξανά."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The network is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "Το δίκτυο αποσυνδέθηκε εδώ, αλλά το κλειδί του δεν ήταν δυνατό να απενεργοποιηθεί στο Iminify. Αποσυνδέστε το και στην ενότητα Settings, Sites του iminify.com."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site is disconnected here, but its key couldn't be stopped on Iminify. Disconnect it under Settings, Sites on iminify.com too."
 msgstr "Ο ιστότοπος αποσυνδέθηκε εδώ, αλλά το κλειδί του δεν ήταν δυνατό να απενεργοποιηθεί στο Iminify. Αποσυνδέστε τον και στην ενότητα Settings, Sites του iminify.com."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "The site joined the network."
 msgstr "Ο ιστότοπος εντάχθηκε στο δίκτυο."
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Move the connection here"
 msgstr "Μεταφορά της σύνδεσης εδώ"
 
-#: assets/build/settings.js:37
+#: assets/build/settings.js:38
 msgid "Connect this copy as its own site"
 msgstr "Σύνδεση αυτού του κλώνου ως ξεχωριστού ιστότοπου"
 
 #. translators: %s: another image optimizer's name.
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 #, js-format
 msgid "This site now uses %s’s settings."
 msgstr "Αυτός ο ιστότοπος χρησιμοποιεί πλέον τις ρυθμίσεις του %s."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed. Reload Nginx so it stops serving them."
 msgstr "Οι γραμμές αφαιρέθηκαν. Επαναφορτώστε το Nginx ώστε να σταματήσει να τις σερβίρει."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The lines are removed."
 msgstr "Οι γραμμές αφαιρέθηκαν."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Settings saved."
 msgstr "Οι ρυθμίσεις αποθηκεύτηκαν."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "The images waiting are on their way."
 msgstr "Οι εικόνες σε αναμονή είναι καθ' οδόν."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Your account's images for the day are still used up."
 msgstr "Οι ημερήσιες εικόνες του λογαριασμού σας εξακολουθούν να είναι εξαντλημένες."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads on its sites aren't optimized. Connect it again to carry on."
 msgstr "Το Iminify αποσύνδεσε το δίκτυο, οπότε οι νέες μεταφορτώσεις στους ιστότοπούς του δεν βελτιστοποιούνται. Συνδέστε το ξανά για να συνεχίσετε."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected the network, so new uploads aren't optimized. A super admin connects it again in the network admin."
 msgstr "Το Iminify αποσύνδεσε το δίκτυο, οπότε οι νέες μεταφορτώσεις δεν βελτιστοποιούνται. Ένας υπερδιαχειριστής το συνδέει ξανά από τη διαχείριση δικτύου."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Join the network again, or connect the site on its own, to carry on."
 msgstr "Το Iminify αποσύνδεσε αυτόν τον ιστότοπο, οπότε οι νέες μεταφορτώσεις δεν βελτιστοποιούνται. Εντάξτε τον ξανά στο δίκτυο ή συνδέστε τον ιστότοπο ξεχωριστά για να συνεχίσετε."
 
-#: assets/build/settings.js:38
+#: assets/build/settings.js:39
 msgid "Iminify disconnected this site, so new uploads aren't optimized. Connect it again to carry on."
 msgstr "Το Iminify αποσύνδεσε αυτόν τον ιστότοπο, οπότε οι νέες μεταφορτώσεις δεν βελτιστοποιούνται. Συνδέστε τον ξανά για να συνεχίσετε."
 
@@ -3739,3 +3735,9 @@ msgstr "Το Iminify αποσύνδεσε αυτόν τον ιστότοπο, ο
 #: iminify-image-optimizer.php
 msgid "https://www.iminify.com/wordpress-plugin"
 msgstr "https://www.iminify.com/wordpress-plugin"
+
+#. translators: 1: a setting's value now, 2: the value it takes instead.
+#: assets/build/settings.js:10
+#, js-format
+msgid "%1$s becomes %2$s"
+msgstr "Από %1$s σε %2$s"
