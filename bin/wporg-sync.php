@@ -49,6 +49,13 @@ const IMINIFY_WPORG_STATES = array( 'waiting', 'changesrequested', 'fuzzy', 'rej
 const IMINIFY_WPORG_ANSWER = array( 'changesrequested', 'fuzzy' );
 
 /**
+ * A line ending, named byte by byte: `\R` also matches the byte 0x85 and the
+ * form feed, and 0x85 is the second byte of many UTF-8 letters (Arabic and
+ * Persian م, Russian х, Polish ą), which would cut their lines in two.
+ */
+const IMINIFY_WPORG_EOL = '(?:\r\n|\n|\r)';
+
+/**
  * A text split by a pattern, as a list.
  *
  * @param string $pattern The separator's pattern.
@@ -71,7 +78,7 @@ function iminify_wporg_split( string $pattern, string $text ): array {
 function iminify_wporg_parse( string $po ): array {
 	$entries = array();
 
-	foreach ( iminify_wporg_split( '/\R\R+/', trim( $po ) ) as $block ) {
+	foreach ( iminify_wporg_split( '/' . IMINIFY_WPORG_EOL . '{2,}/', trim( $po ) ) as $block ) {
 		$entry = iminify_wporg_entry( $block );
 
 		if ( null !== $entry && '' !== $entry['singular'] ) {
@@ -93,7 +100,7 @@ function iminify_wporg_entry( string $block ): ?array {
 	$fields  = array();
 	$current = null;
 
-	foreach ( iminify_wporg_split( '/\R/', $block ) as $line ) {
+	foreach ( iminify_wporg_split( '/' . IMINIFY_WPORG_EOL . '/', $block ) as $line ) {
 		if ( preg_match( '/^(msgctxt|msgid_plural|msgid|msgstr(?:\[\d+\])?) "(.*)"$/', $line, $match ) ) {
 			$current            = $match[1];
 			$fields[ $current ] = $match[2];
@@ -326,7 +333,7 @@ function iminify_wporg_with( string $block, array $translations, bool $plural, s
 	$lines = array();
 	$open  = false;
 
-	foreach ( iminify_wporg_split( '/\R/', $block ) as $line ) {
+	foreach ( iminify_wporg_split( '/' . IMINIFY_WPORG_EOL . '/', $block ) as $line ) {
 		if ( 0 === strpos( $line, 'msgstr' ) ) {
 			$open = true;
 			continue;
@@ -418,7 +425,7 @@ function iminify_wporg_plural_forms( string $po ): string {
  * @throws RuntimeException When the body is no .po file.
  */
 function iminify_wporg_export( string $body, string $url ): string {
-	if ( 1 !== preg_match( '/^msgid ""\R+msgstr ""\R+"/m', substr( $body, 0, 2000 ) ) ) {
+	if ( 1 !== preg_match( '/^msgid ""' . IMINIFY_WPORG_EOL . '+msgstr ""' . IMINIFY_WPORG_EOL . '+"/m', substr( $body, 0, 2000 ) ) ) {
 		$text = (string) preg_replace( '/\s+/', ' ', (string) preg_replace( '/<[^>]*>/', ' ', $body ) );
 
 		throw new RuntimeException( 'translate.wordpress.org answered something other than a .po file for ' . $url . ': ' . substr( trim( $text ), 0, 160 ) );

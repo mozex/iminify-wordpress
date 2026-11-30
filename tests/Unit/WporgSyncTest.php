@@ -204,6 +204,19 @@ class WporgSyncTest extends TestCase {
 		);
 	}
 
+	public function test_a_letter_holding_the_byte_0x85_stays_on_its_line(): void {
+		/* م is the bytes D9 85, and Russian х is D1 85: neither may end a line. */
+		$entries = iminify_wporg_parse( "msgid \"\"\nmsgstr \"\"\n\nmsgid \"Now\"\nmsgstr \"من\"\n\nmsgid \"Bad\"\nmsgstr \"Плохо\"" );
+
+		$this->assertSame( array( 'من' ), $entries[0]['translations'] );
+		$this->assertSame( array( 'Плохо' ), $entries[1]['translations'] );
+		$held = array(
+			'originals' => array( "\4Now\4" => true ),
+			'states'    => array(),
+		);
+		$this->assertCount( 1, iminify_wporg_push( "msgid \"Now\"\nmsgstr \"من\"", $held ) );
+	}
+
 	public function test_a_listed_translation_is_written_as_the_export_writes_it(): void {
 		$entries = iminify_wporg_rows(
 			array(
