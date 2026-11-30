@@ -4,7 +4,7 @@ Tags: image optimization, compress images, optimize images, webp, avif
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,10 @@ Ask in the [support forum](https://wordpress.org/support/plugin/iminify-image-op
 7. More settings: a size limit in KB, AI alt text in the language you pick, backups, and how the copies reach your pages.
 
 == Changelog ==
+
+= 1.0.1 =
+* When you switch from another optimizer, a screen reader reads each proposed change as one sentence ("Smart becomes Lossless"), so every language can put the words in its own order.
+* Dutch, Spanish, Swedish and Turkish translations now use the wording their wordpress.org translation teams approved.
 
 = 1.0.0 =
 * First release: optimizing on upload and in bulk, WebP and AVIF copies served through picture tags, backups and restore, Page Audit, AI alt text, other folders, WP-CLI, multisite networks, switching from ten other image optimizers, and translations into 28 languages.
