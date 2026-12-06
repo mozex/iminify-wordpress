@@ -160,6 +160,32 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->assertEqualsWithDelta( $until, $this->scheduled( Optimizer::OPTIMIZE_HOOK, array( $gone, Optimizer::MANUAL ) ), 1 );
 		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $gone, Optimizer::MANUAL ), Optimizer::GROUP );
 
+		/* An image whose group is already open is collected now, queued or run, since the hold stops only new groups. */
+		$open = $this->fresh();
+		Records::update(
+			$open,
+			array(
+				'status' => Records::WAITING,
+				'group'  => array(
+					'id'         => 'open-group',
+					'generation' => Records::get( $open )['generation'],
+				),
+			)
+		);
+		Optimizer::queue( $open, Optimizer::MANUAL, 0 );
+		$at = $this->scheduled( Optimizer::OPTIMIZE_HOOK, array( $open, Optimizer::MANUAL ) );
+		$this->assertGreaterThan( 0, $at );
+		$this->assertLessThanOrEqual( time() + 1, $at );
+		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $open, Optimizer::MANUAL ), Optimizer::GROUP );
+
+		Optimizer::optimize( $open, Optimizer::MANUAL );
+
+		$at = $this->scheduled( Optimizer::CHECK_HOOK, array( $open ) );
+		$this->assertGreaterThan( 0, $at );
+		$this->assertLessThanOrEqual( time() + 1, $at );
+		$this->assertFalse( Optimizer::pending( Optimizer::OPTIMIZE_HOOK, array( $open, Optimizer::MANUAL ) ) );
+		as_unschedule_all_actions( Optimizer::CHECK_HOOK, array( $open ), Optimizer::GROUP );
+
 		/* Another image's send asks the service nothing while it holds, and waits for its end as its own. */
 		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $second, Optimizer::MANUAL ), Optimizer::GROUP );
 		Optimizer::optimize( $second, Optimizer::MANUAL );

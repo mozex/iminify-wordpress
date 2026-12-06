@@ -565,15 +565,13 @@ class Cli {
 				$shown = $now;
 			}
 
-			/* The bar stands still while images the run didn't send fill its window, so the shell says what it waits behind: once when it starts, then at most every few minutes while the count moves. */
+			/* The bar stands still while images the run didn't send fill its window, so the shell says what it waits behind: at once, then at most every few minutes while the count moves. */
 			$behind = Bulk::ahead( $run );
 
-			if ( $behind > 0 && ( 0 === $ahead || ( $behind !== $ahead && time() - $told >= self::AHEAD_EVERY ) ) ) {
+			if ( $behind > 0 && $behind !== $ahead && ( 0 === $told || time() - $told >= self::AHEAD_EVERY ) ) {
 				$this->say_ahead( $behind );
 				$ahead = $behind;
 				$told  = time();
-			} elseif ( 0 === $behind ) {
-				$ahead = 0;
 			}
 
 			$images  = Records::count_with_status( array( Records::QUEUED, Records::WAITING ) ) + Table::count_anywhere( array( Records::QUEUED, Records::WAITING ) );

@@ -152,8 +152,14 @@ class Optimizer {
 			)
 		);
 
-		/* While the service's queue is full the send would only wait for the hold's end once it runs, a row of its own each time. */
-		as_schedule_single_action( max( time() + $delay, (int) Send_Hold::until() ), self::OPTIMIZE_HOOK, $args, self::GROUP, false, $priority );
+		/* While the service's queue is full a new send would only wait for the hold's end once it runs, a row of its own each time; a group already open is collected at once. */
+		$at = time() + $delay;
+
+		if ( null === Records::get( $attachment )['group'] ) {
+			$at = max( $at, (int) Send_Hold::until() );
+		}
+
+		as_schedule_single_action( $at, self::OPTIMIZE_HOOK, $args, self::GROUP, false, $priority );
 	}
 
 	/**
@@ -513,12 +519,13 @@ class Optimizer {
 
 		/*
 		 * A queue the service just said is full asks nothing of it: the image waits for the hold's end, as it would have
-		 * after its own refusal. Asked before anything is read or written, since Action Scheduler's own runners start every
-		 * held send, and who shares the image's files, asked below, reads the post meta by value, which has no index.
+		 * after its own refusal. Asked before anything else is read or written, since Action Scheduler's own runners start
+		 * every held send, and who shares the image's files, asked below, reads the post meta by value, which has no index.
+		 * An image whose group is already open goes on to be collected, which the hold never stops.
 		 */
 		$held = Send_Hold::until();
 
-		if ( null !== $held ) {
+		if ( null !== $held && null === Records::get( $attachment )['group'] ) {
 			if ( ! self::pending( self::OPTIMIZE_HOOK, array( $attachment, $trigger ) ) ) {
 				as_schedule_single_action( $held, self::OPTIMIZE_HOOK, array( $attachment, $trigger ), self::GROUP, false, self::priority( $attachment ) );
 			}
@@ -588,7 +595,7 @@ class Optimizer {
 			return;
 		}
 
-		/* Nor does a hold another request set since the one asked above. */
+		/* Nor does an image whose old group was dropped above. */
 		$held = Send_Hold::until();
 
 		if ( null !== $held ) {
@@ -1216,8 +1223,8 @@ class Optimizer {
 				self::waits_for_batch( $attachment );
 				return;
 			case Refusal::WAIT:
-				/* A bulk group the service turned away for the work already waiting there holds the bulk run back too. */
-				if ( $refusal['throttled'] && self::BULK === Records::get( $attachment )['trigger'] ) {
+				/* A group the service turned away for the work already waiting there holds a bulk run back too, whoever sent it: the run's window can fill that queue, and halving it makes room for an upload. */
+				if ( $refusal['throttled'] ) {
 					Bulk::throttled( $refusal['seconds'] );
 				}
 
@@ -1481,6 +1488,22 @@ class Optimizer {
 	 */
 	public static function trigger( $trigger ): string {
 		return in_array( $trigger, self::TRIGGERS, true ) ? (string) $trigger : self::AUTOMATIC;
+	}
+
+	/**
+	 * Whether a step of the attachment's is waiting or running now: a run under
+	 * way is no longer pending, so `has_run()` alone would read it as lost.
+	 *
+	 * @param int $attachment The attachment's id.
+	 */
+	public static function has_step( int $attachment ): bool {
+		foreach ( self::TRIGGERS as $trigger ) {
+			if ( as_has_scheduled_action( self::OPTIMIZE_HOOK, array( $attachment, $trigger ), self::GROUP ) ) {
+				return true;
+			}
+		}
+
+		return as_has_scheduled_action( self::CHECK_HOOK, array( $attachment ), self::GROUP );
 	}
 
 	/**

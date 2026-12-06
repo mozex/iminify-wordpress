@@ -679,7 +679,8 @@ class Bulk {
 
 		$run = self::run();
 
-		if ( null === $run || self::RUNNING !== $run['status'] || $run['hold'] > time() ) {
+		/* A run that sends no groups (a restore, alt texts) has no window, and its hold means something else. */
+		if ( null === $run || self::RUNNING !== $run['status'] || $run['hold'] > time() || in_array( $run['action'], array( self::RESTORE, self::ALT_TEXT ), true ) ) {
 			return;
 		}
 
@@ -1495,8 +1496,8 @@ class Bulk {
 	/**
 	 * Queues again an image left queued or waiting with no run for a long while:
 	 * its run died with its request (a fatal error, a time limit), and the run
-	 * would wait for it forever. One whose record moved lately may have a run
-	 * under way, which isn't pending, so it is left.
+	 * would wait for it forever. One with a step waiting or running is left, and
+	 * so is one whose record moved lately, which may be about to get one.
 	 *
 	 * @param bool $files Whether the run takes the chosen folders' files.
 	 */
@@ -1505,7 +1506,7 @@ class Bulk {
 			foreach ( Table::anywhere( array( Records::QUEUED, Records::WAITING ), self::PAGE_SIZE ) as $id ) {
 				$row = Table::get( $id );
 
-				if ( null === $row || $row['updated'] > time() - self::STALL_SECONDS || Folder_Optimizer::has_run( $id ) ) {
+				if ( null === $row || $row['updated'] > time() - self::STALL_SECONDS || Folder_Optimizer::has_step( $id ) ) {
 					continue;
 				}
 
@@ -1518,7 +1519,7 @@ class Bulk {
 		foreach ( Records::with_status( array( Records::QUEUED, Records::WAITING ), self::PAGE_SIZE ) as $id ) {
 			$record = Records::get( $id );
 
-			if ( $record['updated'] > time() - self::STALL_SECONDS || Optimizer::has_run( $id ) ) {
+			if ( $record['updated'] > time() - self::STALL_SECONDS || Optimizer::has_step( $id ) ) {
 				continue;
 			}
 

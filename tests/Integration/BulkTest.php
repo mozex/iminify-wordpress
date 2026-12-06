@@ -227,6 +227,11 @@ class BulkTest extends WP_UnitTestCase {
 		$this->age( $slow );
 		as_schedule_single_action( time() + 60, Optimizer::CHECK_HOOK, array( $slow ), Optimizer::GROUP );
 
+		/* So is one whose check another runner is running right now, which is no longer pending. */
+		$running = $this->fresh( Records::WAITING );
+		$this->age( $running );
+		ActionScheduler::store()->log_execution( as_schedule_single_action( time() - 5, Optimizer::CHECK_HOOK, array( $running ), Optimizer::GROUP ) );
+
 		$mine = $this->fresh();
 		Bulk::start( Bulk::OPTIMIZE, Bulk::BACKGROUND );
 
@@ -238,6 +243,8 @@ class BulkTest extends WP_UnitTestCase {
 
 		$this->assertFalse( Optimizer::pending( Optimizer::OPTIMIZE_HOOK, array( $slow, Optimizer::AUTOMATIC ) ) );
 		$this->assertSame( Records::WAITING, Records::get( $slow )['status'] );
+		$this->assertFalse( Optimizer::pending( Optimizer::OPTIMIZE_HOOK, array( $running, Optimizer::AUTOMATIC ) ) );
+		$this->assertSame( Records::WAITING, Records::get( $running )['status'] );
 		$this->assertFalse( Optimizer::has_run( $mine ) );
 
 		/* Healed once a while: another image stuck since waits for the next time. */
@@ -310,9 +317,10 @@ class BulkTest extends WP_UnitTestCase {
 		Optimizer::optimize( $ids[1], Optimizer::BULK );
 		$this->assertSame( $held['window'], Bulk::run()['window'] );
 
-		/* An upload turned away the same way never holds the bulk run. */
+		/* An upload turned away the same way holds the bulk run back too, since the run's window can fill that queue: halving it makes room for the upload. */
 		Send_Hold::forget();
 		update_option( Bulk::OPTION, array_merge( (array) get_option( Bulk::OPTION ), array( 'hold' => 0 ) ) );
+		$before = Bulk::run()['window'];
 		$this->site( array( 'optimize_on_upload' => true ) );
 		Site_Record::fetch();
 		$upload = $this->fresh();
@@ -322,11 +330,26 @@ class BulkTest extends WP_UnitTestCase {
 
 		$this->assertCount( $opened + 1, $this->api->calls( 'POST', 'groups' ) );
 		$this->assertSame( 'rate_limited', Records::get( $upload )['error']['code'] );
+		$this->assertEqualsWithDelta( time() + 30, Bulk::run()['hold'], 2 );
+		$this->assertSame( max( $per, intdiv( $before, 2 ) ), Bulk::run()['window'] );
+
+		/* A run that sends no groups is never held by it: an alt text run's hold means its day is spent. */
+		update_option(
+			Bulk::OPTION,
+			array_merge(
+				(array) get_option( Bulk::OPTION ),
+				array(
+					'hold'   => 0,
+					'action' => Bulk::ALT_TEXT,
+				)
+			)
+		);
+		Bulk::throttled( 30 );
 		$this->assertSame( 0, Bulk::run()['hold'] );
+		update_option( Bulk::OPTION, array_merge( (array) get_option( Bulk::OPTION ), array( 'action' => Bulk::OPTIMIZE ) ) );
 
 		/* The window grows back only once everything in it was taken, and by one image a look. */
 		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK );
-		$window = Bulk::run()['window'];
 		update_option( Bulk::OPTION, array_merge( (array) get_option( Bulk::OPTION ), array( 'window' => $per ) ) );
 		Bulk::step();
 		$this->assertSame( $per, Bulk::run()['window'] );
@@ -339,7 +362,7 @@ class BulkTest extends WP_UnitTestCase {
 		Bulk::step();
 
 		$this->assertSame( 2 * $per, Bulk::run()['window'] );
-		$this->assertLessThanOrEqual( $window, Bulk::run()['window'] );
+		$this->assertLessThanOrEqual( max( Bulk::MAX_FILES, $per ), Bulk::run()['window'] );
 	}
 
 	public function test_stop_takes_back_what_the_run_queued_without_a_group_and_lets_an_open_group_finish(): void {

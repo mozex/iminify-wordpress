@@ -87,8 +87,15 @@ class Optimizer {
 			)
 		);
 
-		/* While the service's queue is full the send would only wait for the hold's end once it runs, a row of its own each time. */
-		as_schedule_single_action( max( time() + $delay, (int) Send_Hold::until() ), self::OPTIMIZE_HOOK, $args, Media_Optimizer::GROUP, false, self::priority( $trigger ) );
+		/* While the service's queue is full a new send would only wait for the hold's end once it runs, a row of its own each time; a group already open is collected at once. */
+		$row = Table::get( $id );
+		$at  = time() + $delay;
+
+		if ( null === $row || null === $row['group'] ) {
+			$at = max( $at, (int) Send_Hold::until() );
+		}
+
+		as_schedule_single_action( $at, self::OPTIMIZE_HOOK, $args, Media_Optimizer::GROUP, false, self::priority( $trigger ) );
 	}
 
 	/**
@@ -221,10 +228,10 @@ class Optimizer {
 			return;
 		}
 
-		/* A queue the service just said is full asks nothing of it: the file waits for the hold's end, as it would have after its own refusal, asked before anything reads the file or writes its row. */
+		/* A queue the service just said is full asks nothing of it: the file waits for the hold's end, as it would have after its own refusal, asked before anything reads the file or writes its row. A file whose group is already open goes on to be collected. */
 		$held = Send_Hold::until();
 
-		if ( null !== $held ) {
+		if ( null !== $held && null === $row['group'] ) {
 			if ( ! Media_Optimizer::pending( self::OPTIMIZE_HOOK, array( $id, $trigger ) ) ) {
 				as_schedule_single_action( $held, self::OPTIMIZE_HOOK, array( $id, $trigger ), Media_Optimizer::GROUP, false, self::priority( $trigger ) );
 			}
@@ -274,7 +281,7 @@ class Optimizer {
 			return;
 		}
 
-		/* Nor does a hold another request set since the one asked above. */
+		/* Nor does a file whose old group was dropped above. */
 		$held = Send_Hold::until();
 
 		if ( null !== $held ) {
@@ -795,6 +802,22 @@ class Optimizer {
 	}
 
 	/**
+	 * Whether a step of the file's is waiting or running now: a run under way is
+	 * no longer pending, so `has_run()` alone would read it as lost.
+	 *
+	 * @param int $id The file's row id.
+	 */
+	public static function has_step( int $id ): bool {
+		foreach ( array( Media_Optimizer::MANUAL, Media_Optimizer::BULK ) as $trigger ) {
+			if ( as_has_scheduled_action( self::OPTIMIZE_HOOK, array( $id, $trigger ), Media_Optimizer::GROUP ) ) {
+				return true;
+			}
+		}
+
+		return as_has_scheduled_action( self::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP );
+	}
+
+	/**
 	 * Whether a file has a run waiting, whatever asked for it.
 	 *
 	 * @param int $id The file's row id.
@@ -829,8 +852,8 @@ class Optimizer {
 				self::waits_for_batch( $id );
 				return;
 			case Refusal::WAIT:
-				/* A bulk group the service turned away for the work already waiting there holds the bulk run back too. */
-				if ( $refusal['throttled'] && null !== $row && Media_Optimizer::BULK === $row['trigger'] ) {
+				/* A group the service turned away for the work already waiting there holds a bulk run back too, whoever sent it: the run's window can fill that queue, and halving it makes room for another send. */
+				if ( $refusal['throttled'] ) {
 					Bulk::throttled( $refusal['seconds'] );
 				}
 
