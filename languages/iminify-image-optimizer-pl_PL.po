@@ -620,10 +620,10 @@ msgstr "Dołączyć może tylko witryna należąca do sieci, w której wtyczka j
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:143
+#: includes/folders/class-optimizer.php:144
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:290
+#: includes/media/class-optimizer.php:300
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Ta witryna nie jest połączona z Iminify."
@@ -1202,12 +1202,12 @@ msgstr[1] "Zoptymalizowane obrazki w bibliotece: %1$s z %2$s, nieudane: %3$s."
 msgstr[2] "Zoptymalizowane obrazki w bibliotece: %1$s z %2$s, nieudane: %3$s."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:798
+#: includes/class-cli.php:799
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s nie jest załącznikiem."
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:820
 msgid "This account can't run bulk commands."
 msgstr "To konto nie może uruchamiać poleceń masowych."
 
@@ -1496,7 +1496,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Niezoptymalizowany: na serwerze brakuje miejsca na dysku. Zwolnij trochę miejsca, a potem zoptymalizuj ten obrazek."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:350
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Niewysłany: PHP na tym serwerze nie obsługuje plików zip. Poproś dostawcę hostingu o włączenie rozszerzenia PHP zip."
 
@@ -1730,30 +1730,30 @@ msgstr "Ten katalog już jest na liście, wewnątrz %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Lista zawiera już maksymalną liczbę katalogów. Usuń jeden albo wybierz katalog, który zawiera kilka z nich."
 
-#: includes/folders/class-optimizer.php:151
-#: includes/media/class-optimizer.php:298
+#: includes/folders/class-optimizer.php:152
+#: includes/media/class-optimizer.php:308
 msgid "Update the Iminify plugin first."
 msgstr "Najpierw zaktualizuj wtyczkę Iminify."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:161
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:162
+#: includes/media/class-optimizer.php:318
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Dzienny limit obrazków na twoim koncie został wykorzystany. Następna pula będzie dostępna: %s."
 
-#: includes/folders/class-optimizer.php:169
-#: includes/media/class-optimizer.php:320
-#: includes/media/class-optimizer.php:335
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:345
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Na serwerze brakuje miejsca na dysku. Zwolnij trochę miejsca, a potem zoptymalizuj ten obrazek."
 
-#: includes/folders/class-optimizer.php:176
-#: includes/media/class-optimizer.php:316
+#: includes/folders/class-optimizer.php:177
+#: includes/media/class-optimizer.php:326
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Nie zachowano oryginału tego obrazka, więc nie można go ponownie zoptymalizować."
 
-#: includes/folders/class-optimizer.php:182
+#: includes/folders/class-optimizer.php:183
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Ten obrazek jest za duży do wysłania: przekracza rozmiar pliku dozwolony w twoim planie lub możliwości pamięci tego serwera."
 
@@ -1777,51 +1777,51 @@ msgstr "Iminify nadal przegląda twoje katalogi. Zacznij ponownie, gdy skończy.
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Na serwerze brakuje miejsca na dysku. Zwolnij trochę miejsca, a potem zacznij ponownie."
 
-#: includes/media/class-bulk.php:1228
+#: includes/media/class-bulk.php:1242
 msgid "Choose a folder first."
 msgstr "Najpierw wybierz katalog."
 
-#: includes/media/class-bulk.php:1233
+#: includes/media/class-bulk.php:1247
 msgid "No optimized file is left to restore in your folders."
 msgstr "W twoich katalogach nie ma już zoptymalizowanych plików do przywrócenia."
 
-#: includes/media/class-bulk.php:1235
+#: includes/media/class-bulk.php:1249
 msgid "No file in your folders failed."
 msgstr "W twoich katalogach nie ma plików zakończonych błędem."
 
-#: includes/media/class-bulk.php:1237
+#: includes/media/class-bulk.php:1251
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Każdy plik w twoich katalogach jest już zoptymalizowany lub w drodze."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1256
 msgid "No optimized image is left to restore."
 msgstr "Nie ma już zoptymalizowanych obrazków do przywrócenia."
 
-#: includes/media/class-bulk.php:1246
+#: includes/media/class-bulk.php:1260
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Żaden obrazek zoptymalizowany przez inną wtyczkę nie ma zachowanego oryginału, z którego można by go ponownie zoptymalizować."
 
-#: includes/media/class-bulk.php:1250
+#: includes/media/class-bulk.php:1264
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Każdy obrazek ma już tekst alternatywny albo jego tekst jest w drodze."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Żadnemu zoptymalizowanemu obrazkowi nie brakuje niczego, czego twoja witryna teraz wymaga."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "Every image is already optimized or on its way."
 msgstr "Każdy obrazek jest już zoptymalizowany lub w drodze."
 
-#: includes/media/class-optimizer.php:219
+#: includes/media/class-optimizer.php:229
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Ten obrazek zmienił się od czasu optymalizacji przez Iminify, więc zamiast tego zoptymalizuj go ponownie."
 
-#: includes/media/class-optimizer.php:223
+#: includes/media/class-optimizer.php:233
 msgid "This image lacks nothing your site asks for now."
 msgstr "Temu obrazkowi nie brakuje niczego, czego twoja witryna teraz wymaga."
 
-#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:340
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Oryginał tego obrazka jest za duży do wysłania: przekracza rozmiar pliku dozwolony w twoim planie lub możliwości pamięci tego serwera."
 

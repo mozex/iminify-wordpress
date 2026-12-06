@@ -617,10 +617,10 @@ msgstr "Bu ağa yalnızca eklentinin etkin olduğu ağın bir sitesi katılabili
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:143
+#: includes/folders/class-optimizer.php:144
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:290
+#: includes/media/class-optimizer.php:300
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Bu site Iminify’a bağlı değil."
@@ -1178,12 +1178,12 @@ msgstr[0] "Kitaplıktaki %2$s görselden %1$s tanesi optimize edildi, %3$s tanes
 msgstr[1] "Kitaplıktaki %2$s görselden %1$s tanesi optimize edildi, %3$s tanesi başarısız oldu."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:798
+#: includes/class-cli.php:799
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s bir ek dosya değil."
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:820
 msgid "This account can't run bulk commands."
 msgstr "Bu hesap toplu komutları çalıştıramaz."
 
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Optimize edilmedi: sunucuda disk alanı azaldı. Biraz yer açın, ardından bu görseli optimize edin."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:350
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Gönderilmedi: bu sunucudaki PHP zip dosyalarını açamıyor. Barındırma sağlayıcınızdan PHP zip uzantısını açmasını isteyin."
 
@@ -1706,30 +1706,30 @@ msgstr "Bu klasör zaten listede yer alan %s klasörünün içinde."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Liste alabileceği kadar klasör içeriyor. Birini kaldırın ya da bunlardan birkaçını içeren klasörü seçin."
 
-#: includes/folders/class-optimizer.php:151
-#: includes/media/class-optimizer.php:298
+#: includes/folders/class-optimizer.php:152
+#: includes/media/class-optimizer.php:308
 msgid "Update the Iminify plugin first."
 msgstr "Önce Iminify eklentisini güncelleyin."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:161
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:162
+#: includes/media/class-optimizer.php:318
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Hesabınızın bugünkü görsel hakkı bitti. Sonraki grup şu tarihte açılacak: %s."
 
-#: includes/folders/class-optimizer.php:169
-#: includes/media/class-optimizer.php:320
-#: includes/media/class-optimizer.php:335
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:345
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Sunucuda disk alanı azaldı. Biraz yer açın, ardından bu görseli optimize edin."
 
-#: includes/folders/class-optimizer.php:176
-#: includes/media/class-optimizer.php:316
+#: includes/folders/class-optimizer.php:177
+#: includes/media/class-optimizer.php:326
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Bu görselin özgün hâli saklanmadığı için yeniden optimize edilemez."
 
-#: includes/folders/class-optimizer.php:182
+#: includes/folders/class-optimizer.php:183
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Bu görsel gönderilemeyecek kadar büyük: planınızın izin verdiği dosya boyutunu ya da bu sunucunun belleğinin kaldırabileceğini aşıyor."
 
@@ -1753,51 +1753,51 @@ msgstr "Iminify klasörlerinizde hâlâ arama yapıyor. Arama bitince yeniden ba
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Sunucuda disk alanı azaldı. Biraz yer açın, ardından yeniden başlatın."
 
-#: includes/media/class-bulk.php:1228
+#: includes/media/class-bulk.php:1242
 msgid "Choose a folder first."
 msgstr "Önce bir klasör seçin."
 
-#: includes/media/class-bulk.php:1233
+#: includes/media/class-bulk.php:1247
 msgid "No optimized file is left to restore in your folders."
 msgstr "Klasörlerinizde geri yüklenecek optimize edilmiş dosya kalmadı."
 
-#: includes/media/class-bulk.php:1235
+#: includes/media/class-bulk.php:1249
 msgid "No file in your folders failed."
 msgstr "Klasörlerinizde başarısız olan dosya yok."
 
-#: includes/media/class-bulk.php:1237
+#: includes/media/class-bulk.php:1251
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Klasörlerinizdeki tüm dosyalar zaten optimize edilmiş ya da yolda."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1256
 msgid "No optimized image is left to restore."
 msgstr "Geri yüklenecek optimize edilmiş görsel kalmadı."
 
-#: includes/media/class-bulk.php:1246
+#: includes/media/class-bulk.php:1260
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Başka eklentilerin optimize ettiği görsellerin hiçbirinde, yeniden optimize etmek için kaynak alınacak özgün hâl kalmadı."
 
-#: includes/media/class-bulk.php:1250
+#: includes/media/class-bulk.php:1264
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Tüm görsellerin zaten alternatif metni var ya da metinleri yolda."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Optimize edilmiş görsellerin hiçbirinde, sitenizin şu an istediği bir eksik yok."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "Every image is already optimized or on its way."
 msgstr "Tüm görseller zaten optimize edilmiş ya da yolda."
 
-#: includes/media/class-optimizer.php:219
+#: includes/media/class-optimizer.php:229
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Bu görsel, Iminify optimize ettiğinden beri değişti; bunun yerine onu yeniden optimize edin."
 
-#: includes/media/class-optimizer.php:223
+#: includes/media/class-optimizer.php:233
 msgid "This image lacks nothing your site asks for now."
 msgstr "Bu görselde, sitenizin şu an istediği hiçbir eksik yok."
 
-#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:340
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Bu görselin özgün hâli gönderilemeyecek kadar büyük: planınızın izin verdiği dosya boyutunu ya da bu sunucunun belleğinin kaldırabileceğini aşıyor."
 
@@ -1811,7 +1811,7 @@ msgstr "Image Optimizer by Elementor eklentisini etkisizleştirin ya da Elemento
 
 #: includes/switching/class-elementor.php:194
 msgid "Image Optimizer by Elementor converted this image, giving it a new address that your posts now link to, and kept its original beside it. Its own Restore puts the original back, with its address, while that plugin is installed; Iminify doesn't rewrite your posts, so it doesn't restore this image."
-msgstr "Image Optimizer by Elementor bu görseli dönüştürdü, yazılarınızın artık bağlantı verdiği yeni bir adres atadı ve özgün hâlini yanında tuttu. Bu eklenti kurulu olduğu sürece kendi Restore seçeneği adresiyle birlikte özgün hâlini geri getirir; Iminify yazılarınızı yeniden yazmadığından bu görseli geri yüklemez."
+msgstr "Image Optimizer by Elementor bu görseli dönüştürdü, yazılarınızın artık bağlantı verdiği yeni bir adres atadı ve özgün hâlini yanında tuttu. Bu eklenti kurulu olduğu sürece kendi Geri yükle seçeneği adresiyle birlikte özgün hâlini geri getirir; Iminify yazılarınızı yeniden yazmadığından bu görseli geri yüklemez."
 
 #: includes/switching/class-ewww.php:53
 msgid "Deactivate EWWW Image Optimizer."

@@ -620,10 +620,10 @@ msgstr "Doar un site dintr-o rețea pentru care modulul este activ se poate ală
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:143
+#: includes/folders/class-optimizer.php:144
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:290
+#: includes/media/class-optimizer.php:300
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Acest site nu este conectat la Iminify."
@@ -1202,12 +1202,12 @@ msgstr[1] "Biblioteca are %2$s imagini; optimizate: %1$s, eșuate: %3$s."
 msgstr[2] "Biblioteca are %2$s de imagini; optimizate: %1$s, eșuate: %3$s."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:798
+#: includes/class-cli.php:799
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s nu este un atașament."
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:820
 msgid "This account can't run bulk commands."
 msgstr "Acest cont nu poate rula comenzi în masă."
 
@@ -1496,7 +1496,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Neoptimizată: serverul are puțin spațiu pe disc. Eliberează spațiu, apoi optimizează această imagine."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:350
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Netrimisă: PHP-ul acestui server nu poate deschide fișiere zip. Cere-i furnizorului de găzduire să activeze extensia zip a PHP."
 
@@ -1730,30 +1730,30 @@ msgstr "Acel dosar este deja în listă, în %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Lista conține numărul maxim de dosare. Elimină unul sau alege dosarul care le conține pe mai multe dintre ele."
 
-#: includes/folders/class-optimizer.php:151
-#: includes/media/class-optimizer.php:298
+#: includes/folders/class-optimizer.php:152
+#: includes/media/class-optimizer.php:308
 msgid "Update the Iminify plugin first."
 msgstr "Actualizează mai întâi modulul Iminify."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:161
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:162
+#: includes/media/class-optimizer.php:318
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Imaginile contului tău pentru azi s-au epuizat. Următorul lot se deschide la %s."
 
-#: includes/folders/class-optimizer.php:169
-#: includes/media/class-optimizer.php:320
-#: includes/media/class-optimizer.php:335
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:345
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Serverul are puțin spațiu pe disc. Eliberează spațiu, apoi optimizează această imagine."
 
-#: includes/folders/class-optimizer.php:176
-#: includes/media/class-optimizer.php:316
+#: includes/folders/class-optimizer.php:177
+#: includes/media/class-optimizer.php:326
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Originalul acestei imagini nu a fost păstrat, așa că nu poate fi optimizată din nou."
 
-#: includes/folders/class-optimizer.php:182
+#: includes/folders/class-optimizer.php:183
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Această imagine este prea mare pentru a fi trimisă: depășește mărimea de fișier permisă de planul tău sau memoria acestui server."
 
@@ -1777,51 +1777,51 @@ msgstr "Iminify încă îți parcurge dosarele. Pornește din nou după ce termi
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Serverul are puțin spațiu pe disc. Eliberează spațiu, apoi pornește din nou."
 
-#: includes/media/class-bulk.php:1228
+#: includes/media/class-bulk.php:1242
 msgid "Choose a folder first."
 msgstr "Alege mai întâi un dosar."
 
-#: includes/media/class-bulk.php:1233
+#: includes/media/class-bulk.php:1247
 msgid "No optimized file is left to restore in your folders."
 msgstr "În dosarele tale nu a mai rămas niciun fișier optimizat de restaurat."
 
-#: includes/media/class-bulk.php:1235
+#: includes/media/class-bulk.php:1249
 msgid "No file in your folders failed."
 msgstr "Niciun fișier din dosarele tale nu a eșuat."
 
-#: includes/media/class-bulk.php:1237
+#: includes/media/class-bulk.php:1251
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Fiecare fișier din dosarele tale este deja optimizat sau pe drum."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1256
 msgid "No optimized image is left to restore."
 msgstr "Nu a mai rămas nicio imagine optimizată de restaurat."
 
-#: includes/media/class-bulk.php:1246
+#: includes/media/class-bulk.php:1260
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Nicio imagine optimizată de alt modul nu mai are un original din care să fie optimizată din nou."
 
-#: includes/media/class-bulk.php:1250
+#: includes/media/class-bulk.php:1264
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Fiecare imagine are deja text alternativ sau textul ei este pe drum."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Nicio imagine optimizată nu duce lipsă de ceva ce cere acum site-ul tău."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "Every image is already optimized or on its way."
 msgstr "Fiecare imagine este deja optimizată sau pe drum."
 
-#: includes/media/class-optimizer.php:219
+#: includes/media/class-optimizer.php:229
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Această imagine s-a schimbat de când a optimizat-o Iminify, așa că optimizeaz-o din nou în schimb."
 
-#: includes/media/class-optimizer.php:223
+#: includes/media/class-optimizer.php:233
 msgid "This image lacks nothing your site asks for now."
 msgstr "Acestei imagini nu îi lipsește nimic din ce cere acum site-ul tău."
 
-#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:340
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Originalul acestei imagini este prea mare pentru a fi trimis: depășește mărimea de fișier permisă de planul tău sau memoria acestui server."
 

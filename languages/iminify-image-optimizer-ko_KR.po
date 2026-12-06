@@ -614,10 +614,10 @@ msgstr "플러그인이 활성화된 네트워크의 사이트만 네트워크�
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:143
+#: includes/folders/class-optimizer.php:144
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:290
+#: includes/media/class-optimizer.php:300
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "이 사이트는 Iminify에 연결되어 있지 않습니다."
@@ -1154,12 +1154,12 @@ msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
 msgstr[0] "라이브러리의 이미지 %2$s개 중 %1$s개가 최적화되었고, %3$s개는 실패했습니다."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:798
+#: includes/class-cli.php:799
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "첨부파일이 아닙니다: %s"
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:820
 msgid "This account can't run bulk commands."
 msgstr "이 계정으로는 일괄 명령을 실행할 수 없습니다."
 
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "최적화 안 됨: 서버의 디스크 공간이 부족합니다. 공간을 확보한 뒤 이 이미지를 최적화하세요."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:350
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "전송 안 됨: 이 서버의 PHP가 zip 파일을 열 수 없습니다. 호스팅 업체에 PHP zip 확장을 켜 달라고 요청하세요."
 
@@ -1682,30 +1682,30 @@ msgstr "그 폴더는 목록에 있는 %s 안에 이미 포함되어 있습니�
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "목록에 더 이상 폴더를 추가할 수 없습니다. 폴더 하나를 제거하거나, 여러 폴더를 포함하는 상위 폴더를 선택하세요."
 
-#: includes/folders/class-optimizer.php:151
-#: includes/media/class-optimizer.php:298
+#: includes/folders/class-optimizer.php:152
+#: includes/media/class-optimizer.php:308
 msgid "Update the Iminify plugin first."
 msgstr "먼저 Iminify 플러그인을 업데이트하세요."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:161
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:162
+#: includes/media/class-optimizer.php:318
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "계정의 오늘 이미지 한도를 모두 사용했습니다. 다음 할당량은 %s에 제공됩니다."
 
-#: includes/folders/class-optimizer.php:169
-#: includes/media/class-optimizer.php:320
-#: includes/media/class-optimizer.php:335
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:345
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "서버의 디스크 공간이 부족합니다. 공간을 확보한 뒤 이 이미지를 최적화하세요."
 
-#: includes/folders/class-optimizer.php:176
-#: includes/media/class-optimizer.php:316
+#: includes/folders/class-optimizer.php:177
+#: includes/media/class-optimizer.php:326
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "이 이미지의 원본이 보관되지 않아 다시 최적화할 수 없습니다."
 
-#: includes/folders/class-optimizer.php:182
+#: includes/folders/class-optimizer.php:183
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "이 이미지는 너무 커서 보낼 수 없습니다. 요금제의 파일 용량을 넘거나 이 서버의 메모리로 감당할 수 없습니다."
 
@@ -1729,51 +1729,51 @@ msgstr "Iminify가 아직 폴더를 살펴보는 중입니다. 완료된 뒤 다
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "서버의 디스크 공간이 부족합니다. 공간을 확보한 뒤 다시 시작하세요."
 
-#: includes/media/class-bulk.php:1228
+#: includes/media/class-bulk.php:1242
 msgid "Choose a folder first."
 msgstr "먼저 폴더를 선택하세요."
 
-#: includes/media/class-bulk.php:1233
+#: includes/media/class-bulk.php:1247
 msgid "No optimized file is left to restore in your folders."
 msgstr "폴더에 복원할 최적화된 파일이 남아 있지 않습니다."
 
-#: includes/media/class-bulk.php:1235
+#: includes/media/class-bulk.php:1249
 msgid "No file in your folders failed."
 msgstr "폴더에 실패한 파일이 없습니다."
 
-#: includes/media/class-bulk.php:1237
+#: includes/media/class-bulk.php:1251
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "폴더의 모든 파일이 이미 최적화되었거나 처리 중입니다."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1256
 msgid "No optimized image is left to restore."
 msgstr "복원할 최적화된 이미지가 남아 있지 않습니다."
 
-#: includes/media/class-bulk.php:1246
+#: includes/media/class-bulk.php:1260
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "다른 플러그인이 최적화한 이미지 중 다시 최적화할 원본이 남아 있는 이미지가 없습니다."
 
-#: includes/media/class-bulk.php:1250
+#: includes/media/class-bulk.php:1264
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "모든 이미지에 이미 대체 텍스트가 있거나 대체 텍스트를 작성하는 중입니다."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "현재 사이트에서 요구하는 항목이 누락된 최적화 이미지가 없습니다."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "Every image is already optimized or on its way."
 msgstr "모든 이미지가 이미 최적화되었거나 처리 중입니다."
 
-#: includes/media/class-optimizer.php:219
+#: includes/media/class-optimizer.php:229
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Iminify가 최적화한 뒤 이 이미지가 변경되었으므로, 대신 다시 최적화하세요."
 
-#: includes/media/class-optimizer.php:223
+#: includes/media/class-optimizer.php:233
 msgid "This image lacks nothing your site asks for now."
 msgstr "이 이미지에는 현재 사이트에서 요구하는 항목이 모두 있습니다."
 
-#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:340
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "이 이미지의 원본은 너무 커서 보낼 수 없습니다. 요금제의 파일 용량을 넘거나 이 서버의 메모리로 감당할 수 없습니다."
 

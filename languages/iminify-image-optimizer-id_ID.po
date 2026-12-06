@@ -617,10 +617,10 @@ msgstr "Hanya situs dalam jaringan yang mengaktifkan plugin ini yang dapat berga
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:143
+#: includes/folders/class-optimizer.php:144
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:290
+#: includes/media/class-optimizer.php:300
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Situs ini tidak terhubung ke Iminify."
@@ -1178,12 +1178,12 @@ msgstr[0] "Pustaka: %1$s dari %2$s gambar dioptimalkan, %3$s gagal."
 msgstr[1] "Pustaka: %1$s dari %2$s gambar dioptimalkan, %3$s gagal."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:798
+#: includes/class-cli.php:799
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s bukan lampiran."
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:820
 msgid "This account can't run bulk commands."
 msgstr "Akun ini tidak dapat menjalankan perintah massal."
 
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Belum dioptimalkan: ruang disk server hampir habis. Kosongkan sebagian, lalu optimalkan gambar ini."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:350
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Tidak dikirim: PHP di server ini tidak dapat membuka berkas zip. Minta penyedia hosting Anda mengaktifkan ekstensi zip PHP."
 
@@ -1706,30 +1706,30 @@ msgstr "Folder itu sudah ada dalam daftar, di dalam %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Daftar sudah berisi folder sebanyak yang dapat ditampungnya. Hapus satu, atau pilih folder yang menampung beberapa di antaranya."
 
-#: includes/folders/class-optimizer.php:151
-#: includes/media/class-optimizer.php:298
+#: includes/folders/class-optimizer.php:152
+#: includes/media/class-optimizer.php:308
 msgid "Update the Iminify plugin first."
 msgstr "Perbarui plugin Iminify terlebih dahulu."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:161
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:162
+#: includes/media/class-optimizer.php:318
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Kuota gambar harian akun Anda sudah habis. Jatah berikutnya dibuka pada %s."
 
-#: includes/folders/class-optimizer.php:169
-#: includes/media/class-optimizer.php:320
-#: includes/media/class-optimizer.php:335
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:345
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Ruang disk server hampir habis. Kosongkan sebagian, lalu optimalkan gambar ini."
 
-#: includes/folders/class-optimizer.php:176
-#: includes/media/class-optimizer.php:316
+#: includes/folders/class-optimizer.php:177
+#: includes/media/class-optimizer.php:326
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Versi asli gambar ini tidak disimpan, jadi gambar tidak dapat dioptimalkan lagi."
 
-#: includes/folders/class-optimizer.php:182
+#: includes/folders/class-optimizer.php:183
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Gambar ini terlalu besar untuk dikirim: melebihi ukuran berkas maksimum paket Anda, atau lebih dari yang dapat ditampung memori server ini."
 
@@ -1753,51 +1753,51 @@ msgstr "Iminify masih memeriksa folder Anda. Mulai lagi setelah selesai."
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Ruang disk server hampir habis. Kosongkan sebagian, lalu mulai lagi."
 
-#: includes/media/class-bulk.php:1228
+#: includes/media/class-bulk.php:1242
 msgid "Choose a folder first."
 msgstr "Pilih folder terlebih dahulu."
 
-#: includes/media/class-bulk.php:1233
+#: includes/media/class-bulk.php:1247
 msgid "No optimized file is left to restore in your folders."
 msgstr "Tidak ada lagi berkas yang dioptimalkan untuk dikembalikan di folder Anda."
 
-#: includes/media/class-bulk.php:1235
+#: includes/media/class-bulk.php:1249
 msgid "No file in your folders failed."
 msgstr "Tidak ada berkas di folder Anda yang gagal."
 
-#: includes/media/class-bulk.php:1237
+#: includes/media/class-bulk.php:1251
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Setiap berkas di folder Anda sudah dioptimalkan atau sedang diproses."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1256
 msgid "No optimized image is left to restore."
 msgstr "Tidak ada lagi gambar yang dioptimalkan untuk dikembalikan."
 
-#: includes/media/class-bulk.php:1246
+#: includes/media/class-bulk.php:1260
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Tidak ada gambar hasil plugin lain yang masih memiliki versi asli untuk dioptimalkan lagi."
 
-#: includes/media/class-bulk.php:1250
+#: includes/media/class-bulk.php:1264
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Setiap gambar sudah memiliki teks alt, atau teksnya sedang ditulis."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Semua gambar yang dioptimalkan sudah memiliki semua yang kini diminta situs Anda."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "Every image is already optimized or on its way."
 msgstr "Setiap gambar sudah dioptimalkan atau sedang diproses."
 
-#: includes/media/class-optimizer.php:219
+#: includes/media/class-optimizer.php:229
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Gambar ini sudah berubah sejak dioptimalkan Iminify, jadi optimalkan lagi saja."
 
-#: includes/media/class-optimizer.php:223
+#: includes/media/class-optimizer.php:233
 msgid "This image lacks nothing your site asks for now."
 msgstr "Gambar ini sudah memiliki semua yang kini diminta situs Anda."
 
-#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:340
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Versi asli gambar ini terlalu besar untuk dikirim: melebihi ukuran berkas maksimum paket Anda, atau lebih dari yang dapat ditampung memori server ini."
 

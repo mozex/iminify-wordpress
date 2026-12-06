@@ -614,10 +614,10 @@ msgstr "Chỉ trang web thuộc một mạng mà plugin được kích hoạt m�
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:143
+#: includes/folders/class-optimizer.php:144
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:290
+#: includes/media/class-optimizer.php:300
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Trang web này chưa được kết nối với Iminify."
@@ -1154,12 +1154,12 @@ msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
 msgstr[0] "Thư viện: đã tối ưu hóa %1$s trên %2$s ảnh, %3$s không thành công."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:798
+#: includes/class-cli.php:799
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s không phải là tệp đính kèm."
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:820
 msgid "This account can't run bulk commands."
 msgstr "Tài khoản này không thể chạy lệnh hàng loạt."
 
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Chưa tối ưu hóa: máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi tối ưu hóa ảnh này."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:350
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Chưa gửi: PHP trên máy chủ này không mở được tệp zip. Hãy nhờ nhà cung cấp hosting bật extension zip của PHP."
 
@@ -1682,30 +1682,30 @@ msgstr "Thư mục đó đã có trong danh sách, nằm bên trong %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Danh sách đã chứa số thư mục tối đa. Hãy xóa bớt một thư mục, hoặc chọn thư mục chứa nhiều thư mục trong số đó."
 
-#: includes/folders/class-optimizer.php:151
-#: includes/media/class-optimizer.php:298
+#: includes/folders/class-optimizer.php:152
+#: includes/media/class-optimizer.php:308
 msgid "Update the Iminify plugin first."
 msgstr "Hãy cập nhật plugin Iminify trước."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:161
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:162
+#: includes/media/class-optimizer.php:318
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Tài khoản của bạn đã dùng hết số ảnh trong ngày. Đợt tiếp theo mở vào %s."
 
-#: includes/folders/class-optimizer.php:169
-#: includes/media/class-optimizer.php:320
-#: includes/media/class-optimizer.php:335
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:345
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi tối ưu hóa ảnh này."
 
-#: includes/folders/class-optimizer.php:176
-#: includes/media/class-optimizer.php:316
+#: includes/folders/class-optimizer.php:177
+#: includes/media/class-optimizer.php:326
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Không có bản gốc nào của ảnh này được giữ lại, nên không thể tối ưu hóa lại."
 
-#: includes/folders/class-optimizer.php:182
+#: includes/folders/class-optimizer.php:183
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Ảnh này quá lớn để gửi: vượt quá dung lượng tệp mà gói của bạn cho phép, hoặc vượt quá bộ nhớ mà máy chủ này có thể xử lý."
 
@@ -1729,51 +1729,51 @@ msgstr "Iminify vẫn đang rà soát các thư mục của bạn. Hãy bắt đ
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi bắt đầu lại."
 
-#: includes/media/class-bulk.php:1228
+#: includes/media/class-bulk.php:1242
 msgid "Choose a folder first."
 msgstr "Hãy chọn một thư mục trước."
 
-#: includes/media/class-bulk.php:1233
+#: includes/media/class-bulk.php:1247
 msgid "No optimized file is left to restore in your folders."
 msgstr "Không còn tệp đã tối ưu hóa nào trong thư mục của bạn để khôi phục."
 
-#: includes/media/class-bulk.php:1235
+#: includes/media/class-bulk.php:1249
 msgid "No file in your folders failed."
 msgstr "Không có tệp nào trong thư mục của bạn xử lý không thành công."
 
-#: includes/media/class-bulk.php:1237
+#: includes/media/class-bulk.php:1251
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Mọi tệp trong thư mục của bạn đã được tối ưu hóa hoặc đang được xử lý."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1256
 msgid "No optimized image is left to restore."
 msgstr "Không còn ảnh đã tối ưu hóa nào để khôi phục."
 
-#: includes/media/class-bulk.php:1246
+#: includes/media/class-bulk.php:1260
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Không có ảnh nào do plugin khác tối ưu hóa còn bản gốc để tối ưu hóa lại."
 
-#: includes/media/class-bulk.php:1250
+#: includes/media/class-bulk.php:1264
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Mọi ảnh đều đã có văn bản thay thế, hoặc văn bản đang được viết."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Không có ảnh đã tối ưu hóa nào thiếu thứ mà trang web của bạn hiện yêu cầu."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "Every image is already optimized or on its way."
 msgstr "Mọi ảnh đều đã được tối ưu hóa hoặc đang được xử lý."
 
-#: includes/media/class-optimizer.php:219
+#: includes/media/class-optimizer.php:229
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Ảnh này đã thay đổi kể từ khi Iminify tối ưu hóa, nên hãy tối ưu hóa lại ảnh."
 
-#: includes/media/class-optimizer.php:223
+#: includes/media/class-optimizer.php:233
 msgid "This image lacks nothing your site asks for now."
 msgstr "Ảnh này không thiếu thứ gì mà trang web của bạn hiện yêu cầu."
 
-#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:340
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Bản gốc của ảnh này quá lớn để gửi: vượt quá dung lượng tệp mà gói của bạn cho phép, hoặc vượt quá bộ nhớ mà máy chủ này có thể xử lý."
 

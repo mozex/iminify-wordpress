@@ -617,10 +617,10 @@ msgstr "A hálózathoz csak olyan webhely csatlakozhat, amelynek a hálózatán 
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:143
+#: includes/folders/class-optimizer.php:144
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:290
+#: includes/media/class-optimizer.php:300
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Ez a webhely nincs összekapcsolva az Iminify-jal."
@@ -1178,12 +1178,12 @@ msgstr[0] "A médiatárban %2$s képből %1$s optimalizálva, %3$s sikertelen."
 msgstr[1] "A médiatárban %2$s képből %1$s optimalizálva, %3$s sikertelen."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:798
+#: includes/class-cli.php:799
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s nem csatolmány."
 
-#: includes/class-cli.php:819
+#: includes/class-cli.php:820
 msgid "This account can't run bulk commands."
 msgstr "Ez a fiók nem futtathat tömeges parancsokat."
 
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Nincs optimalizálva: a szerveren kevés a szabad lemezterület. Szabadítsunk fel helyet, majd optimalizáljuk ezt a képet."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:350
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Nincs elküldve: a szerver PHP-ja nem tud zip fájlokat megnyitni. Kérjük meg a tárhelyszolgáltatót, hogy kapcsolja be a PHP zip kiterjesztését."
 
@@ -1706,30 +1706,30 @@ msgstr "Ez a mappa már szerepel a listában, ezen belül: %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "A lista már annyi mappát tartalmaz, amennyit csak lehet. Távolítsunk el egyet, vagy válasszuk azt a mappát, amely többet is magában foglal közülük."
 
-#: includes/folders/class-optimizer.php:151
-#: includes/media/class-optimizer.php:298
+#: includes/folders/class-optimizer.php:152
+#: includes/media/class-optimizer.php:308
 msgid "Update the Iminify plugin first."
 msgstr "Előbb frissítsük az Iminify bővítményt."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:161
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:162
+#: includes/media/class-optimizer.php:318
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Elfogytak a fiók mára jutó képei. A következő keret ekkor nyílik meg: %s."
 
-#: includes/folders/class-optimizer.php:169
-#: includes/media/class-optimizer.php:320
-#: includes/media/class-optimizer.php:335
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:345
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "A szerveren kevés a szabad lemezterület. Szabadítsunk fel helyet, majd optimalizáljuk ezt a képet."
 
-#: includes/folders/class-optimizer.php:176
-#: includes/media/class-optimizer.php:316
+#: includes/folders/class-optimizer.php:177
+#: includes/media/class-optimizer.php:326
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Ennek a képnek nem maradt meg az eredetije, ezért nem lehet újraoptimalizálni."
 
-#: includes/folders/class-optimizer.php:182
+#: includes/folders/class-optimizer.php:183
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Ez a kép túl nagy az elküldéshez: nagyobb a csomagunkban megengedett fájlméretnél, vagy a szerver memóriája nem bírja el."
 
@@ -1753,51 +1753,51 @@ msgstr "Az Iminify még átnézi a mappákat. Ha végzett, indítsuk újra."
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "A szerveren kevés a szabad lemezterület. Szabadítsunk fel helyet, majd indítsuk újra."
 
-#: includes/media/class-bulk.php:1228
+#: includes/media/class-bulk.php:1242
 msgid "Choose a folder first."
 msgstr "Előbb válasszunk egy mappát."
 
-#: includes/media/class-bulk.php:1233
+#: includes/media/class-bulk.php:1247
 msgid "No optimized file is left to restore in your folders."
 msgstr "A mappákban nem maradt visszaállítható optimalizált fájl."
 
-#: includes/media/class-bulk.php:1235
+#: includes/media/class-bulk.php:1249
 msgid "No file in your folders failed."
 msgstr "A mappákban egyetlen fájl optimalizálása sem volt sikertelen."
 
-#: includes/media/class-bulk.php:1237
+#: includes/media/class-bulk.php:1251
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "A mappák minden fájlja már optimalizálva van vagy úton van."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1256
 msgid "No optimized image is left to restore."
 msgstr "Nem maradt visszaállítható optimalizált kép."
 
-#: includes/media/class-bulk.php:1246
+#: includes/media/class-bulk.php:1260
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "A más bővítmények által optimalizált képek egyikének sem maradt meg az eredetije, amelyből újraoptimalizálni lehetne."
 
-#: includes/media/class-bulk.php:1250
+#: includes/media/class-bulk.php:1264
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Már minden képnek van alternatív szövege, vagy a szövege úton van."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Egyetlen optimalizált képből sem hiányzik semmi abból, amit a webhely most megkövetel."
 
-#: includes/media/class-bulk.php:1253
+#: includes/media/class-bulk.php:1267
 msgid "Every image is already optimized or on its way."
 msgstr "Minden kép már optimalizálva van vagy úton van."
 
-#: includes/media/class-optimizer.php:219
+#: includes/media/class-optimizer.php:229
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Ez a kép megváltozott, mióta az Iminify optimalizálta, ezért inkább optimalizáljuk újra."
 
-#: includes/media/class-optimizer.php:223
+#: includes/media/class-optimizer.php:233
 msgid "This image lacks nothing your site asks for now."
 msgstr "Ebből a képből semmi sem hiányzik abból, amit a webhely most megkövetel."
 
-#: includes/media/class-optimizer.php:330
+#: includes/media/class-optimizer.php:340
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "A kép eredetije túl nagy az elküldéshez: nagyobb a csomagunkban megengedett fájlméretnél, vagy a szerver memóriája nem bírja el."
 
