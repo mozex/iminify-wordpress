@@ -1735,16 +1735,41 @@ class Bulk {
 		while ( microtime( true ) < $deadline ) {
 			$now  = self::run_due( $deadline, self::runner_hooks(), 'Iminify runner' );
 			$ran += $now;
-			$next = self::next_due( Send_Hold::claimable( self::runner_hooks() ) );
+			$next = self::next_runnable();
 
 			if ( null === $next || $next >= $deadline || ( 0 === $now && $next <= time() ) ) {
 				break;
 			}
 
 			usleep( (int) ( max( 0.2, $next - microtime( true ) ) * 1000000 ) );
+
+			/* Another request may have set a hold or changed a record while this one slept. */
+			if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_runtime' ) ) {
+				wp_cache_flush_runtime();
+			}
 		}
 
 		return $ran;
+	}
+
+	/**
+	 * When the plugin's own runner next has a step to take, as a timestamp, or
+	 * null for none: the next due step it may claim, or, while a send waits for a
+	 * full queue's hold, the hold's end, whichever comes first.
+	 */
+	public static function next_runnable(): ?int {
+		$hooks     = self::runner_hooks();
+		$claimable = Send_Hold::claimable( $hooks );
+		$next      = self::next_due( $claimable );
+		$until     = Send_Hold::until();
+		$held      = null === $until ? null : self::next_due( array_values( array_diff( $hooks, $claimable ) ) );
+
+		if ( null !== $until && null !== $held ) {
+			$at   = max( $until, $held );
+			$next = null === $next ? $at : min( $next, $at );
+		}
+
+		return $next;
 	}
 
 	/**

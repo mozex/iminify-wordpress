@@ -581,7 +581,7 @@ class OptimizerTest extends WP_UnitTestCase {
 		$this->assertTrue( Records::get( $id )['group']['sent'] );
 		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
 
-		/* Three of its four files made 10 s after it opened: looked at again when the last should be done at that pace. */
+		/* Three of its four files made after a wait in Iminify's queue: it is making them now, so it is looked at again in a few seconds, whatever the wait. */
 		$answer            = Api_Stub::fixture( 'group' )['data'];
 		$answer['status']  = 'in_progress';
 		$answer['outputs'] = array_slice( $answer['outputs'], 0, 4 );
@@ -591,9 +591,26 @@ class OptimizerTest extends WP_UnitTestCase {
 		}
 
 		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
-		$this->check_after( $id, 10 );
+		$this->check_after( $id, 42 );
 
-		$this->assertEqualsWithDelta( time() + 4, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* Every file read as made while the group isn't finished (a status this version doesn't know, say): the looks ease off rather than come every few seconds. */
+		foreach ( array_keys( $answer['outputs'] ) as $index ) {
+			$answer['outputs'][ $index ]['status'] = 0 === $index ? 'waiting_for_something_new' : 'completed';
+		}
+
+		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
+		$this->check_after( $id, 12 );
+
+		$this->assertEqualsWithDelta( time() + 12, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* So is a group whose files have all ended while it still reads unfinished. */
+		$answer['outputs'][0]['status'] = 'failed';
+		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
+		$this->check_after( $id, 30 );
+
+		$this->assertEqualsWithDelta( time() + 15, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
 
 		/* None made a minute on, Iminify busy with other work: the looks ease off as they always did. */
 		foreach ( array_keys( $answer['outputs'] ) as $index ) {

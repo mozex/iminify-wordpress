@@ -60,6 +60,15 @@ class Runner {
 	const LOCK_SECONDS = self::BUDGET + Client::TRANSFER_TIMEOUT + MINUTE_IN_SECONDS;
 
 	/**
+	 * How soon a step must be due for a finished turn to start the next runner,
+	 * which waits for it. Short on purpose: the runner holds one of the site's
+	 * PHP workers while it waits, so it chains only while looks come seconds
+	 * apart, and a run whose steps are spread out (a busy service, a hold) falls
+	 * back to the next cron run.
+	 */
+	const WAIT = 10;
+
+	/**
 	 * Hooks the runner in.
 	 */
 	public static function register(): void {
@@ -157,9 +166,9 @@ class Runner {
 			}
 		}
 
-		/* A turn that ran something hands on while a step is due within the next turn, which waits for it, so a run with its page closed never falls back to the next cron run between looks a few seconds apart. */
+		/* A turn that ran something hands on while a step is due within WAIT, so a run whose looks are seconds apart never falls back to the next cron run between them. */
 		if ( $ran > 0 ) {
-			self::start( self::BUDGET );
+			self::start( self::WAIT );
 		}
 
 		wp_die( '', '', array( 'response' => 200 ) );
@@ -183,7 +192,7 @@ class Runner {
 	 * @param int $within Seconds ahead a step may be due.
 	 */
 	public static function due( int $within = 0 ): bool {
-		$next = Bulk::next_due( Send_Hold::claimable( Bulk::runner_hooks() ) );
+		$next = Bulk::next_runnable();
 
 		return null !== $next && $next <= time() + $within;
 	}

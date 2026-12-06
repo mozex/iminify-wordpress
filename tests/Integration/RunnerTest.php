@@ -295,9 +295,9 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->assertSame( 'pending', ActionScheduler::store()->get_status( $again ) );
 	}
 
-	public function test_the_runner_waits_for_a_step_due_within_its_turn_and_hands_on_to_the_next_for_one_due_after_it(): void {
+	public function test_the_runner_waits_for_a_step_due_within_its_turn_and_hands_on_to_the_next_for_one_due_soon_after_it(): void {
 		$now   = as_schedule_single_action( time() - 5, Queue::RESUME_HOOK, array( 0 ), Optimizer::GROUP );
-		$soon  = as_schedule_single_action( time() + 2, Queue::RESUME_HOOK, array( 1 ), Optimizer::GROUP );
+		$soon  = as_schedule_single_action( time() + Runner::BUDGET - Runner::WAIT + 1, Queue::RESUME_HOOK, array( 1 ), Optimizer::GROUP );
 		$after = as_schedule_single_action( time() + Runner::BUDGET + 1, Queue::RESUME_HOOK, array( 2 ), Optimizer::GROUP );
 		Runner::dispatch();
 		$_POST['token'] = $this->posts[0]['args']['body']['token'];
@@ -308,11 +308,25 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->assertSame( 'complete', ActionScheduler::store()->get_status( $now ) );
 		$this->assertSame( 'complete', ActionScheduler::store()->get_status( $soon ) );
 
-		/* One due just after the turn starts the next runner, which waits for it. */
+		/* One due within a few seconds of the turn's end starts the next runner, which waits for it. */
 		$this->assertSame( 'pending', ActionScheduler::store()->get_status( $after ) );
 		$this->assertCount( 2, $this->posts );
 		$this->assertFalse( Runner::due() );
-		$this->assertTrue( Runner::due( Runner::BUDGET ) );
+		$this->assertTrue( Runner::due( Runner::WAIT ) );
+	}
+
+	public function test_a_send_held_for_a_full_queue_is_due_for_the_runner_when_the_hold_ends(): void {
+		as_schedule_single_action( time() - 5, Optimizer::OPTIMIZE_HOOK, array( $this->fresh(), Optimizer::BULK ), Optimizer::GROUP );
+		Send_Hold::extend( 3 );
+
+		$this->assertFalse( Runner::due() );
+		$this->assertTrue( Runner::due( 4 ) );
+		$this->assertSame( Send_Hold::until(), Bulk::next_runnable() );
+
+		/* With no send waiting, the hold's end is nothing to wake for. */
+		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK );
+
+		$this->assertNull( Bulk::next_runnable() );
 	}
 
 	public function test_a_request_that_found_only_held_sends_sends_no_other(): void {

@@ -101,30 +101,37 @@ class Optimizer {
 
 	/**
 	 * Seconds until the next look at a library image's group still being made.
-	 * While Iminify has made some of its files, the next look comes when the rest
-	 * should be done at the pace so far, never sooner than 3 s; while it has made
-	 * none (it is busy with other work), the looks ease from 10 s to a minute as
-	 * the group waits, as they always did. So a group made in seconds is collected
-	 * within seconds, and one waiting behind others costs no more looks, each of
-	 * which the account's requests a minute count.
+	 * While Iminify is making its files (some ended, the rest queued or being
+	 * made), the next look comes in `FIRST_CHECK`, since the rest follow within
+	 * seconds; otherwise (none made yet while Iminify works on others, or a
+	 * status this version doesn't know) the looks ease from 10 s to a minute as
+	 * the group waits, as they always did, each a request the account's requests
+	 * a minute count. The pace isn't read from the time since the group opened,
+	 * which holds its wait in Iminify's queue.
 	 *
 	 * @param int                  $opened When the group opened.
 	 * @param array<string, mixed> $answer The group as the service answered it.
 	 */
 	public static function next_check( int $opened, array $answer ): int {
-		$elapsed = max( 1, time() - $opened );
 		$outputs = isset( $answer['outputs'] ) && is_array( $answer['outputs'] ) ? $answer['outputs'] : array();
-		$made    = 0;
+		$ended   = 0;
+		$going   = 0;
 
 		foreach ( $outputs as $output ) {
-			if ( is_array( $output ) && ! in_array( (string) ( $output['status'] ?? '' ), array( 'queued', 'optimizing' ), true ) ) {
-				++$made;
+			$status = is_array( $output ) ? (string) ( $output['status'] ?? '' ) : '';
+
+			if ( in_array( $status, array( 'completed', 'failed', 'already-optimized', 'cancelled' ), true ) ) {
+				++$ended;
+			} elseif ( in_array( $status, array( 'queued', 'optimizing' ), true ) ) {
+				++$going;
 			}
 		}
 
-		$seconds = $made > 0 ? max( 3, $elapsed * ( count( $outputs ) - $made ) / $made ) : 10 + $elapsed / 6;
+		if ( $ended > 0 && $going > 0 && count( $outputs ) === $ended + $going ) {
+			return self::FIRST_CHECK;
+		}
 
-		return (int) ceil( min( MINUTE_IN_SECONDS, $seconds ) );
+		return (int) min( MINUTE_IN_SECONDS, 10 + max( 0, time() - $opened ) / 6 );
 	}
 
 	/**
