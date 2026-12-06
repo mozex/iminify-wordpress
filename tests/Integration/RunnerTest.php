@@ -8,6 +8,7 @@
 namespace Iminify\WordPress\Tests\Integration;
 
 use ActionScheduler;
+use ActionScheduler_QueueRunner;
 use Iminify\WordPress\Lifecycle;
 use Iminify\WordPress\Media\Bulk;
 use Iminify\WordPress\Media\Optimizer;
@@ -15,10 +16,13 @@ use Iminify\WordPress\Media\Queue;
 use Iminify\WordPress\Media\Records;
 use Iminify\WordPress\Media\Runner;
 use Iminify\WordPress\Media\Send_Hold;
+use Iminify\WordPress\Option_Lock;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Site_Record;
 use Iminify\WordPress\Tests\Support\Api_Stub;
+use ReflectionMethod;
 use WPDieException;
+use WP_Error;
 use WP_UnitTestCase;
 
 /**
@@ -47,6 +51,13 @@ class RunnerTest extends WP_UnitTestCase {
 	 */
 	protected $posts = array();
 
+	/**
+	 * Whether Action Scheduler's async runner was hooked when the test began, to put back what a request unhooked.
+	 *
+	 * @var bool
+	 */
+	protected $async_hooked = false;
+
 	public function set_up(): void {
 		parent::set_up();
 		$this->api = ( new Api_Stub() )->start();
@@ -62,12 +73,17 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->api->on( 'POST', 'groups', 201, Api_Stub::fixture( 'group-open' ) );
 		$this->api->on( 'POST', 'groups/' . self::GROUP . '/source', 202, Api_Stub::fixture( 'group-open' ) );
 		as_unschedule_all_actions( '', array(), Optimizer::GROUP );
-		$this->posts = array();
+		$this->posts        = array();
+		$this->async_hooked = false !== $this->dispatches_async();
 		add_filter( 'pre_http_request', array( $this, 'capture' ), 5, 3 );
 	}
 
 	public function tear_down(): void {
 		remove_filter( 'pre_http_request', array( $this, 'capture' ), 5 );
+
+		if ( $this->async_hooked ) {
+			ActionScheduler_QueueRunner::instance()->hook_dispatch_async_request();
+		}
 		$this->api->stop();
 		Send_Hold::forget();
 		Runner::forget();
@@ -93,10 +109,18 @@ class RunnerTest extends WP_UnitTestCase {
 		Optimizer::cancel( $id );
 		$this->assertSame( Optimizer::PRIORITY_COLLECT, $this->priority( Optimizer::DELETE_GROUP_HOOK, array( self::GROUP, 0 ) ) );
 
-		/* A background run's next look too, so it feeds while another plugin's queue is long. */
+		/* A delete the service couldn't take yet tries again at the same priority. */
+		as_unschedule_all_actions( '', array(), Optimizer::GROUP );
+		$this->api->on( 'DELETE', 'groups/' . self::GROUP, 500, array( 'message' => 'Down.' ) );
+		Optimizer::delete_group( self::GROUP, 0 );
+		$this->assertSame( Optimizer::PRIORITY_COLLECT, $this->priority( Optimizer::DELETE_GROUP_HOOK, array( self::GROUP, 1 ) ) );
+
+		/* A background run's next look too, so it feeds while another plugin's queue is long, whether it is the run's own or one brought forward. */
 		as_unschedule_all_actions( '', array(), Optimizer::GROUP );
 		$this->fresh();
 		Bulk::start( Bulk::OPTIMIZE, Bulk::BACKGROUND );
+		$this->assertSame( Optimizer::PRIORITY_COLLECT, $this->priority( Bulk::FEED_HOOK, array() ) );
+		Bulk::wake();
 		$this->assertSame( Optimizer::PRIORITY_COLLECT, $this->priority( Bulk::FEED_HOOK, array() ) );
 
 		/* Claimed by hook, a due check goes before a send due longer: Action Scheduler takes the priority first. */
@@ -143,9 +167,29 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->assertFalse( Runner::due() );
 		$this->assertCount( 1, $this->api->calls( 'POST', 'groups' ) );
 
+		/* The bulk page and the shell wait for the hold's end, not a second at a time on sends they may not take. */
+		$wait = new ReflectionMethod( Bulk::class, 'until_due' );
+		$wait->setAccessible( true );
+		$this->assertEqualsWithDelta( $until - time(), $wait->invoke( null, null ), 1 );
+
 		/* Once it ends, the send is due for every runner again. */
 		Send_Hold::forget();
 		$this->assertTrue( Runner::due() );
+		$this->assertSame( 1, $wait->invoke( null, null ) );
+	}
+
+	public function test_a_shorter_hold_never_cuts_a_longer_one_another_request_set(): void {
+		global $wpdb;
+
+		/* This request read no hold; another then holds for a minute. */
+		$this->assertNull( Send_Hold::until() );
+		$wpdb->query( $wpdb->prepare( "INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'off')", Send_Hold::OPTION, (string) ( time() + 60 ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- another request's write, past this one's cache.
+
+		Send_Hold::extend( 30 );
+		wp_cache_delete( Send_Hold::OPTION, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+
+		$this->assertEqualsWithDelta( time() + 60, Send_Hold::until(), 1 );
 	}
 
 	public function test_the_runner_is_sent_once_while_the_plugins_steps_are_due_with_a_token_and_no_cookies(): void {
@@ -187,10 +231,14 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->handle();
 		$this->assertSame( 'pending', ActionScheduler::store()->get_status( $resume ) );
 		$this->assertTrue( Runner::running() );
+		$this->assertNotFalse( $this->dispatches_async() );
 
 		$_POST['token'] = $token;
 		$this->handle();
 		$this->assertSame( 'complete', ActionScheduler::store()->get_status( $resume ) );
+
+		/* Its end starts no run of every plugin's queue, as an admin-ajax.php request otherwise would. */
+		$this->assertFalse( $this->dispatches_async() );
 		$this->assertSame( 'Iminify runner', $this->last_context( $resume ) );
 		$this->assertFalse( Runner::running() );
 		$this->assertSame( 1, apply_filters( 'action_scheduler_queue_runner_concurrent_batches', 1 ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Action Scheduler's own filter, read as it reads it.
@@ -218,6 +266,71 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->assertFalse( Runner::running() );
 	}
 
+	public function test_a_request_that_ran_nothing_sends_no_other_even_when_a_step_is_due_by_its_end(): void {
+		as_schedule_single_action( time() - 5, Optimizer::OPTIMIZE_HOOK, array( $this->fresh(), Optimizer::BULK ), Optimizer::GROUP );
+		Runner::dispatch();
+		$_POST['token'] = $this->posts[0]['args']['body']['token'];
+
+		/* The hold ends while the request looks: it finds nothing it may take, and leaves the send to the next queue run. */
+		$reads = 0;
+		$ends  = static function () use ( &$reads ) {
+			++$reads;
+
+			return 1 === $reads ? time() + 30 : 0;
+		};
+		add_filter( 'pre_option_' . Send_Hold::OPTION, $ends );
+		$this->handle();
+		remove_filter( 'pre_option_' . Send_Hold::OPTION, $ends );
+
+		$this->assertTrue( Runner::due() );
+		$this->assertCount( 1, $this->posts );
+	}
+
+	public function test_a_runner_whose_lock_ran_out_never_frees_the_one_that_took_it_over(): void {
+		as_schedule_single_action( time() - 5, Queue::RESUME_HOOK, array( 0 ), Optimizer::GROUP );
+		as_schedule_single_action( time() - 5, Queue::RESUME_HOOK, array( 7 ), Optimizer::GROUP );
+		Runner::dispatch();
+		$_POST['token'] = $this->posts[0]['args']['body']['token'];
+
+		/* While it runs, its lock runs out and another runner takes it over. */
+		$taken     = null;
+		$take_over = static function () use ( &$taken ): void {
+			global $wpdb;
+
+			if ( null !== $taken ) {
+				return;
+			}
+
+			$wpdb->update( $wpdb->options, array( 'option_value' => (string) ( time() - 1 ) ), array( 'option_name' => Runner::LOCK_OPTION ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a test lets the lock run out.
+
+			/* Taken a lock's length later than the first, as a takeover always is, so its end differs. */
+			Option_Lock::take( Runner::LOCK_OPTION, 2 * Runner::LOCK_SECONDS );
+			$taken = Option_Lock::held( Runner::LOCK_OPTION );
+		};
+		add_action( 'action_scheduler_before_execute', $take_over );
+		$this->handle();
+		remove_action( 'action_scheduler_before_execute', $take_over );
+
+		$this->assertNotNull( $taken );
+		$this->assertSame( $taken, Option_Lock::held( Runner::LOCK_OPTION ), 'The other runner keeps its lock.' );
+		$this->assertTrue( Runner::running() );
+	}
+
+	public function test_a_request_that_could_not_leave_frees_the_lock(): void {
+		as_schedule_single_action( time() - 5, Queue::RESUME_HOOK, array( 0 ), Optimizer::GROUP );
+		$refuse = static function ( $preempt, array $args, string $url ) {
+			unset( $args );
+
+			return admin_url( 'admin-ajax.php' ) === $url ? new WP_Error( 'http_request_failed', 'No route.' ) : $preempt;
+		};
+		add_filter( 'pre_http_request', $refuse, 1, 3 );
+		Runner::dispatch();
+		remove_filter( 'pre_http_request', $refuse, 1 );
+
+		$this->assertFalse( Runner::running() );
+		$this->assertNull( Option_Lock::held( Runner::TOKEN_OPTION ) );
+	}
+
 	public function test_turning_the_plugin_off_frees_the_runner_and_ends_the_hold(): void {
 		as_schedule_single_action( time() - 5, Queue::RESUME_HOOK, array( 0 ), Optimizer::GROUP );
 		Runner::dispatch();
@@ -239,7 +352,7 @@ class RunnerTest extends WP_UnitTestCase {
 	 * @return mixed
 	 */
 	public function capture( $preempt, array $args, string $url ) {
-		if ( admin_url( 'admin-ajax.php' ) !== $url ) {
+		if ( false !== $preempt || admin_url( 'admin-ajax.php' ) !== $url ) {
 			return $preempt;
 		}
 
@@ -257,6 +370,15 @@ class RunnerTest extends WP_UnitTestCase {
 			),
 			'cookies'  => array(),
 		);
+	}
+
+	/**
+	 * Whether Action Scheduler starts its async runner when this request ends: `has_action()`'s answer.
+	 *
+	 * @return int|false
+	 */
+	protected function dispatches_async() {
+		return has_action( 'shutdown', array( ActionScheduler_QueueRunner::instance(), 'maybe_dispatch_async_request' ) );
 	}
 
 	/**

@@ -39,9 +39,15 @@ class Send_Hold {
 	 * @param int $seconds The wait the service asked for.
 	 */
 	public static function extend( int $seconds ): void {
+		global $wpdb;
+
 		$until = time() + max( 1, $seconds );
 
-		if ( $until > self::stored() ) {
+		/* Read past this request's cache, which can hold an end another request has since moved later. */
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one small row, read as it stands right before it is written.
+		$stored = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::OPTION ) );
+
+		if ( $until > $stored ) {
 			update_option( self::OPTION, $until, false );
 		}
 	}

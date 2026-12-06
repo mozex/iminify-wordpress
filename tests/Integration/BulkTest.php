@@ -703,13 +703,6 @@ class BulkTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Sends a request to one of the bulk routes.
-	 *
-	 * @param string               $method The HTTP method.
-	 * @param string               $path   The path under `/bulk`, with any query.
-	 * @param array<string, mixed> $body   The JSON body.
-	 */
-	/**
 	 * Dates an action's last attempt back.
 	 *
 	 * @param int $action  The action's id.
@@ -721,6 +714,13 @@ class BulkTest extends WP_UnitTestCase {
 		$wpdb->update( $wpdb->prefix . 'actionscheduler_actions', array( 'last_attempt_gmt' => gmdate( 'Y-m-d H:i:s', time() - $seconds ) ), array( 'action_id' => $action ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a test dates an action back.
 	}
 
+	/**
+	 * Sends a request to one of the bulk routes.
+	 *
+	 * @param string               $method The HTTP method.
+	 * @param string               $path   The path under `/bulk`, with any query.
+	 * @param array<string, mixed> $body   The JSON body.
+	 */
 	protected function call( string $method, string $path, array $body = array() ): WP_REST_Response {
 		$parts = explode( '?', $path, 2 );
 		$route = $parts[0];

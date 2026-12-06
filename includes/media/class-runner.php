@@ -7,6 +7,7 @@
 
 namespace Iminify\WordPress\Media;
 
+use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Loopback;
 use Iminify\WordPress\Option_Lock;
 
@@ -52,10 +53,11 @@ class Runner {
 
 	/**
 	 * How long the lock is held at most: a request that never arrives frees it
-	 * then, and one that runs keeps it through its budget and its last step,
-	 * which can be an image's files written back.
+	 * then, and one that runs keeps it through its budget and a last step begun
+	 * just before the budget ran out, which can wait on a transfer to or from
+	 * the service for as long as the client allows one.
 	 */
-	const LOCK_SECONDS = self::BUDGET + 2 * MINUTE_IN_SECONDS;
+	const LOCK_SECONDS = self::BUDGET + Client::TRANSFER_TIMEOUT + MINUTE_IN_SECONDS;
 
 	/**
 	 * Hooks the runner in.
@@ -113,6 +115,9 @@ class Runner {
 			wp_die( '', '', array( 'response' => 403 ) );
 		}
 
+		/* The lock as the dispatch took it: freed below only while it is still this run's, never a later runner's that took over an expired one. */
+		$held = Option_Lock::held( self::LOCK_OPTION );
+
 		/* The request was sent without waiting for its answer, so it goes on after the sender hangs up, for as long as its lock. */
 		ignore_user_abort( true );
 
@@ -120,12 +125,24 @@ class Runner {
 			\ActionScheduler_Compatibility::raise_time_limit( self::LOCK_SECONDS );
 		}
 
+		/*
+		 * An admin-ajax.php request has Action Scheduler start its own async runner
+		 * for every plugin's queue at its end; this one runs only the plugin's steps,
+		 * and starting another plugin's work from here would run it nearly without
+		 * a break for as long as the plugin's steps are due.
+		 */
+		if ( class_exists( 'ActionScheduler_QueueRunner' ) ) {
+			\ActionScheduler_QueueRunner::instance()->unhook_dispatch_async_request();
+		}
+
 		$ran = 0;
 
 		try {
 			$ran = Bulk::drain( microtime( true ) + self::BUDGET );
 		} finally {
-			Option_Lock::release( self::LOCK_OPTION );
+			if ( null !== $held ) {
+				Option_Lock::release( self::LOCK_OPTION, $held );
+			}
 		}
 
 		if ( $ran > 0 ) {
@@ -160,10 +177,7 @@ class Runner {
 	 * Whether a runner holds the lock now.
 	 */
 	public static function running(): bool {
-		global $wpdb;
-
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the lock row is never read through the options API, which would keep a stale copy.
-		$until = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::LOCK_OPTION ) );
+		$until = Option_Lock::held( self::LOCK_OPTION );
 
 		return is_numeric( $until ) && (int) $until > time();
 	}

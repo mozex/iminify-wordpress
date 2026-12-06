@@ -7,6 +7,7 @@
 
 namespace Iminify\WordPress\Tests\Integration;
 
+use ActionScheduler;
 use Iminify\WordPress\Admin\Bulk_State;
 use Iminify\WordPress\Admin\Media_View;
 use Iminify\WordPress\Api\Upload;
@@ -76,6 +77,17 @@ class AltTextTest extends WP_UnitTestCase {
 		$this->assertSame( self::REQUEST, $alt['request'] );
 		$this->assertSame( 'fr', $alt['language'] );
 		$this->assertTrue( Optimizer::pending( Alt_Text::REQUEST_HOOK, array( $id, self::REQUEST ) ) );
+
+		/* Its record is collected ahead of every send, as an image's group is. */
+		$request = as_get_scheduled_actions(
+			array(
+				'hook'   => Alt_Text::REQUEST_HOOK,
+				'args'   => array( $id, self::REQUEST ),
+				'status' => 'pending',
+			),
+			'ids'
+		);
+		$this->assertSame( Optimizer::PRIORITY_COLLECT, ActionScheduler::store()->fetch_action( (string) $request[0] )->get_priority() );
 
 		$this->text_says( array( 'status' => 'pending' ) );
 		Alt_Text::check_request( $id, self::REQUEST );

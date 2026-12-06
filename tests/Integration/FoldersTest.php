@@ -7,6 +7,7 @@
 
 namespace Iminify\WordPress\Tests\Integration;
 
+use ActionScheduler;
 use Iminify\WordPress\Admin\Folders_State;
 use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Cli;
@@ -379,6 +380,7 @@ class FoldersTest extends WP_UnitTestCase {
 		$ids = array_values( $this->ids() );
 		Optimizer::optimize( $ids[0], Media_Optimizer::BULK );
 		$this->assertSame( 'background', json_decode( (string) $this->api->calls( 'POST', 'groups' )[0]['args']['body'], true )['priority'] );
+		$this->assertSame( Media_Optimizer::PRIORITY_COLLECT, $this->priority( Optimizer::CHECK_HOOK, array( $ids[0] ) ), 'Its check goes ahead of every send.' );
 
 		Bulk::stop();
 
@@ -468,7 +470,16 @@ class FoldersTest extends WP_UnitTestCase {
 		$this->assertSame( array( Records::QUEUED, 'rate_limited' ), array( Table::get( $ids[0] )['status'], Table::get( $ids[0] )['error']['code'] ) );
 		$this->assertGreaterThan( time(), Bulk::run()['hold'] );
 		$this->assertSame( 10, Bulk::run()['window'], 'Halved, down to one folder file\'s files, never held at a library image\'s.' );
-		$this->assertNotNull( Send_Hold::until(), 'Every other send holds too.' );
+		$until = Send_Hold::until();
+		$this->assertNotNull( $until, 'Every other send holds too.' );
+
+		/* Another file's send asks the service nothing while it holds, and waits for its end. */
+		$asked = count( $this->api->calls( 'POST', 'groups' ) );
+		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $ids[1], Media_Optimizer::BULK ), Media_Optimizer::GROUP );
+		Optimizer::optimize( $ids[1], Media_Optimizer::BULK );
+
+		$this->assertCount( $asked, $this->api->calls( 'POST', 'groups' ) );
+		$this->assertSame( $until, as_next_scheduled_action( Optimizer::OPTIMIZE_HOOK, array( $ids[1], Media_Optimizer::BULK ), Media_Optimizer::GROUP ) );
 
 		/* The day is spent once the hold has ended: it waits for the next batch. */
 		Send_Hold::forget();
@@ -878,6 +889,27 @@ class FoldersTest extends WP_UnitTestCase {
 	protected function link( string $relative, string $target ): void {
 		symlink( $target, WP_CONTENT_DIR . '/' . $relative );
 		$this->made[] = WP_CONTENT_DIR . '/' . $relative;
+	}
+
+	/**
+	 * The priority of the pending action with this hook and these arguments.
+	 *
+	 * @param string      $hook The hook.
+	 * @param list<mixed> $args Its arguments.
+	 */
+	protected function priority( string $hook, array $args ): int {
+		$ids = as_get_scheduled_actions(
+			array(
+				'hook'   => $hook,
+				'args'   => $args,
+				'status' => 'pending',
+			),
+			'ids'
+		);
+
+		$this->assertCount( 1, $ids );
+
+		return ActionScheduler::store()->fetch_action( (string) $ids[0] )->get_priority();
 	}
 
 	/**

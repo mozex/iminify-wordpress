@@ -45,11 +45,31 @@ class Option_Lock {
 	/**
 	 * Frees the lock.
 	 *
-	 * @param string $name The lock's option name.
+	 * @param string      $name The lock's option name.
+	 * @param string|null $held The lock's value as its holder took it, so a holder whose lock expired and was taken over never frees the new holder's; null frees it whoever holds it.
 	 */
-	public static function release( string $name ): void {
+	public static function release( string $name, ?string $held = null ): void {
 		global $wpdb;
 
-		$wpdb->delete( $wpdb->options, array( 'option_name' => $name ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the lock row is never read through the options API.
+		$where = null === $held ? array( 'option_name' => $name ) : array(
+			'option_name'  => $name,
+			'option_value' => $held,
+		);
+
+		$wpdb->delete( $wpdb->options, $where ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the lock row is never read through the options API.
+	}
+
+	/**
+	 * The lock's value as it stands, or null when nobody holds it.
+	 *
+	 * @param string $name The lock's option name.
+	 */
+	public static function held( string $name ): ?string {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the lock row is never read through the options API, which would keep a stale copy.
+		$value = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $name ) );
+
+		return is_string( $value ) ? $value : null;
 	}
 }
