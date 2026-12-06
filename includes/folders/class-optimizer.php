@@ -64,6 +64,14 @@ class Optimizer {
 	const RESUME_PAGE = 50;
 
 	/**
+	 * Seconds from a file's source arriving to its first check, slower than a
+	 * library image's on purpose: a folders run sends one to three files a group,
+	 * so the compressions a minute the account allows hold it rather than its
+	 * window, and every early look would be one more of its requests a minute.
+	 */
+	const FIRST_CHECK = 15;
+
+	/**
 	 * Queues a file, once: a run already waiting for it covers this one.
 	 *
 	 * @param int    $id      The file's row id.
@@ -465,7 +473,8 @@ class Optimizer {
 		}
 
 		if ( 'finished' !== $status ) {
-			self::later( $id, self::CHECK_HOOK, array( $id ), Media_Optimizer::next_check( (int) ( $group['opened'] ?? time() ) ), false );
+			/* Every 10 s at first, easing to a minute as the group takes longer. */
+			self::later( $id, self::CHECK_HOOK, array( $id ), (int) min( MINUTE_IN_SECONDS, 10 + ( time() - (int) ( $group['opened'] ?? time() ) ) / 6 ), false );
 
 			return;
 		}
@@ -504,7 +513,7 @@ class Optimizer {
 		}
 
 		Table::update( $id, array( 'group' => array_merge( $group, array( 'sent' => ! is_wp_error( $sent ) ) ) ) );
-		self::later( $id, self::CHECK_HOOK, array( $id ), is_wp_error( $sent ) ? 0 : Media_Optimizer::FIRST_CHECK, false );
+		self::later( $id, self::CHECK_HOOK, array( $id ), is_wp_error( $sent ) ? 0 : self::FIRST_CHECK, false );
 	}
 
 	/**

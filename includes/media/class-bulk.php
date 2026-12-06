@@ -1721,13 +1721,30 @@ class Bulk {
 
 	/**
 	 * The plugin's own runner's turn (`Runner`): its due actions and a background
-	 * run's feeder, until the deadline.
+	 * run's feeder, until the deadline. A step due before the deadline (a group's
+	 * next look, seconds away) is waited for here, so a run with its page closed
+	 * collects at the pace its looks are set, not at the next cron run's; a step
+	 * due now that nothing could claim ends the turn, so it never spins.
 	 *
 	 * @param float $deadline When to stop, as microtime.
 	 * @return int How many ran.
 	 */
 	public static function drain( float $deadline ): int {
-		return self::run_due( $deadline, self::runner_hooks(), 'Iminify runner' );
+		$ran = 0;
+
+		while ( microtime( true ) < $deadline ) {
+			$now  = self::run_due( $deadline, self::runner_hooks(), 'Iminify runner' );
+			$ran += $now;
+			$next = self::next_due( Send_Hold::claimable( self::runner_hooks() ) );
+
+			if ( null === $next || $next >= $deadline || ( 0 === $now && $next <= time() ) ) {
+				break;
+			}
+
+			usleep( (int) ( max( 0.2, $next - microtime( true ) ) * 1000000 ) );
+		}
+
+		return $ran;
 	}
 
 	/**

@@ -70,10 +70,22 @@ class Runner {
 	}
 
 	/**
-	 * Starts a runner when one of the plugin's steps is due and none runs.
+	 * Starts a runner when one of the plugin's steps is due and none runs. Action
+	 * Scheduler's hook calls it with no argument, which WordPress passes on as an
+	 * empty string, so the lookahead lives in `start()`.
 	 */
 	public static function dispatch(): void {
-		if ( ! self::due() || ! Option_Lock::take( self::LOCK_OPTION, self::LOCK_SECONDS ) ) {
+		self::start( 0 );
+	}
+
+	/**
+	 * Starts a runner when one of the plugin's steps it may take is due within
+	 * these seconds and none runs.
+	 *
+	 * @param int $within Seconds ahead a step may be due.
+	 */
+	protected static function start( int $within ): void {
+		if ( ! self::due( $within ) || ! Option_Lock::take( self::LOCK_OPTION, self::LOCK_SECONDS ) ) {
 			return;
 		}
 
@@ -145,8 +157,9 @@ class Runner {
 			}
 		}
 
+		/* A turn that ran something hands on while a step is due within the next turn, which waits for it, so a run with its page closed never falls back to the next cron run between looks a few seconds apart. */
 		if ( $ran > 0 ) {
-			self::dispatch();
+			self::start( self::BUDGET );
 		}
 
 		wp_die( '', '', array( 'response' => 200 ) );
@@ -164,13 +177,15 @@ class Runner {
 	}
 
 	/**
-	 * Whether a step the runner may take now is due: past its date, held by no
-	 * runner, and not a send the service's full queue holds back.
+	 * Whether a step the runner may take is due, now or within these seconds:
+	 * held by no runner, and not a send the service's full queue holds back.
+	 *
+	 * @param int $within Seconds ahead a step may be due.
 	 */
-	public static function due(): bool {
+	public static function due( int $within = 0 ): bool {
 		$next = Bulk::next_due( Send_Hold::claimable( Bulk::runner_hooks() ) );
 
-		return null !== $next && $next <= time();
+		return null !== $next && $next <= time() + $within;
 	}
 
 	/**

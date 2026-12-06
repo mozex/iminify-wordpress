@@ -100,15 +100,31 @@ class Optimizer {
 	const FIRST_CHECK = 5;
 
 	/**
-	 * Seconds until the next look at a group still being made, both pipelines':
-	 * soon while it is young, easing to a minute as it takes longer, so a group
-	 * finished in seconds is collected within seconds and one waiting behind
-	 * others costs a look a minute.
+	 * Seconds until the next look at a library image's group still being made.
+	 * While Iminify has made some of its files, the next look comes when the rest
+	 * should be done at the pace so far, never sooner than 3 s; while it has made
+	 * none (it is busy with other work), the looks ease from 10 s to a minute as
+	 * the group waits, as they always did. So a group made in seconds is collected
+	 * within seconds, and one waiting behind others costs no more looks, each of
+	 * which the account's requests a minute count.
 	 *
-	 * @param int $opened When the group opened.
+	 * @param int                  $opened When the group opened.
+	 * @param array<string, mixed> $answer The group as the service answered it.
 	 */
-	public static function next_check( int $opened ): int {
-		return (int) min( MINUTE_IN_SECONDS, self::FIRST_CHECK + max( 0, time() - $opened ) / 6 );
+	public static function next_check( int $opened, array $answer ): int {
+		$elapsed = max( 1, time() - $opened );
+		$outputs = isset( $answer['outputs'] ) && is_array( $answer['outputs'] ) ? $answer['outputs'] : array();
+		$made    = 0;
+
+		foreach ( $outputs as $output ) {
+			if ( is_array( $output ) && ! in_array( (string) ( $output['status'] ?? '' ), array( 'queued', 'optimizing' ), true ) ) {
+				++$made;
+			}
+		}
+
+		$seconds = $made > 0 ? max( 3, $elapsed * ( count( $outputs ) - $made ) / $made ) : 10 + $elapsed / 6;
+
+		return (int) ceil( min( MINUTE_IN_SECONDS, $seconds ) );
 	}
 
 	/**
@@ -1004,7 +1020,7 @@ class Optimizer {
 		}
 
 		if ( 'finished' !== $status ) {
-			self::later( $attachment, self::CHECK_HOOK, array( $attachment ), self::next_check( (int) ( $group['opened'] ?? time() ) ), false );
+			self::later( $attachment, self::CHECK_HOOK, array( $attachment ), self::next_check( (int) ( $group['opened'] ?? time() ), $answer ), false );
 
 			return;
 		}

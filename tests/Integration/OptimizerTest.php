@@ -581,24 +581,47 @@ class OptimizerTest extends WP_UnitTestCase {
 		$this->assertTrue( Records::get( $id )['group']['sent'] );
 		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
 
-		/* Still being made a minute after it opened: looked at again a few seconds on, never ten or more. */
-		$answer           = Api_Stub::fixture( 'group' )['data'];
-		$answer['status'] = 'in_progress';
+		/* Three of its four files made 10 s after it opened: looked at again when the last should be done at that pace. */
+		$answer            = Api_Stub::fixture( 'group' )['data'];
+		$answer['status']  = 'in_progress';
+		$answer['outputs'] = array_slice( $answer['outputs'], 0, 4 );
+
+		foreach ( array_keys( $answer['outputs'] ) as $index ) {
+			$answer['outputs'][ $index ]['status'] = $index < 3 ? 'completed' : 'optimizing';
+		}
+
 		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
-		Records::update( $id, array( 'group' => array_merge( Records::get( $id )['group'], array( 'opened' => time() - 60 ) ) ) );
-		as_unschedule_all_actions( Optimizer::CHECK_HOOK );
+		$this->check_after( $id, 10 );
 
-		Optimizer::check( $id );
+		$this->assertEqualsWithDelta( time() + 4, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
 
-		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK + 10, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+		/* None made a minute on, Iminify busy with other work: the looks ease off as they always did. */
+		foreach ( array_keys( $answer['outputs'] ) as $index ) {
+			$answer['outputs'][ $index ]['status'] = 'queued';
+		}
 
-		/* One that has waited an hour behind others is looked at once a minute. */
-		Records::update( $id, array( 'group' => array_merge( Records::get( $id )['group'], array( 'opened' => time() - HOUR_IN_SECONDS ) ) ) );
-		as_unschedule_all_actions( Optimizer::CHECK_HOOK );
+		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
+		$this->check_after( $id, 60 );
 
-		Optimizer::check( $id );
+		$this->assertEqualsWithDelta( time() + 20, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* One that has waited an hour is looked at once a minute, however far along. */
+		$this->check_after( $id, HOUR_IN_SECONDS );
 
 		$this->assertEqualsWithDelta( time() + MINUTE_IN_SECONDS, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+	}
+
+	/**
+	 * Checks the image's group as if it opened that many seconds ago.
+	 *
+	 * @param int $id      The attachment's id.
+	 * @param int $seconds Since the group opened.
+	 */
+	protected function check_after( int $id, int $seconds ): void {
+		Records::update( $id, array( 'group' => array_merge( Records::get( $id )['group'], array( 'opened' => time() - $seconds ) ) ) );
+		as_unschedule_all_actions( Optimizer::CHECK_HOOK );
+
+		Optimizer::check( $id );
 	}
 
 	public function test_a_backup_of_a_file_replaced_in_place_is_moved_aside_and_the_new_original_kept(): void {
