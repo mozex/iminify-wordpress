@@ -49,7 +49,13 @@ class Send_Hold {
 
 		if ( $until > $stored ) {
 			update_option( self::OPTION, $until, false );
+
+			return;
 		}
+
+		/* The longer hold another request set is this request's too from now, or its next send would ask the service again. */
+		wp_cache_delete( self::OPTION, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
 	}
 
 	/**

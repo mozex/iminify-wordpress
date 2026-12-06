@@ -748,16 +748,17 @@ function Run( { state, busy, onPause, onResume, onStop, onMode, onStartNow } ) {
 						formatNumber( queue.alt_texts )
 					)
 				: '';
-	} else if ( 'running' === run.status && ! restore && queue.working > 0 ) {
+	} else if ( 'running' === run.status && ! restore && queue.with > 0 ) {
+		/* Only what Iminify holds: an image queued here waits to be sent. */
 		withIminify = sprintf(
 			/* translators: %s: how many images. */
 			_n(
 				'%s image with Iminify now',
 				'%s images with Iminify now',
-				queue.working,
+				queue.with,
 				'iminify-image-optimizer'
 			),
-			formatNumber( queue.working )
+			formatNumber( queue.with )
 		);
 	}
 
@@ -1105,6 +1106,34 @@ function runStatus( run, queue ) {
 				),
 				run.held
 			),
+		];
+	}
+
+	/* Images the run didn't send fill its window, so its count stands still until they finish: the page says what it waits behind, the count falling as they do. */
+	if ( run.ahead > 0 ) {
+		return [
+			'clock',
+			'page' === run.mode
+				? sprintf(
+						/* translators: %s: how many images. */
+						_n(
+							'Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes.',
+							'Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish.',
+							run.ahead,
+							'iminify-image-optimizer'
+						),
+						formatNumber( run.ahead )
+					)
+				: sprintf(
+						/* translators: %s: how many images. */
+						_n(
+							'Waiting for %s image already on its way to Iminify. The run sends its own as it finishes.',
+							'Waiting for %s images already on their way to Iminify. The run sends its own as they finish.',
+							run.ahead,
+							'iminify-image-optimizer'
+						),
+						formatNumber( run.ahead )
+					),
 		];
 	}
 

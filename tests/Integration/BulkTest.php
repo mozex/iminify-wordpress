@@ -158,6 +158,102 @@ class BulkTest extends WP_UnitTestCase {
 		$this->assertSame( 0, Bulk::counts()['not_optimized'] );
 	}
 
+	public function test_a_run_counts_the_images_it_never_sent_that_fill_its_window_and_only_while_they_hold_it_back(): void {
+		Site_Record::fetch();
+		$window = intdiv( Bulk::START_FILES, Bulk::files_per_image() );
+		$theirs = array();
+
+		/* A regeneration's images on their way, more than the run's window holds. */
+		for ( $i = 0; $i < $window + 2; $i++ ) {
+			$theirs[] = $this->fresh();
+			Optimizer::queue( end( $theirs ), Optimizer::AUTOMATIC, 0 );
+		}
+
+		$mine = $this->fresh();
+		$run  = Bulk::start( Bulk::OPTIMIZE, Bulk::BACKGROUND );
+
+		$this->assertIsArray( $run );
+		$this->assertSame( array( 0, 1 ), array( $run['sent'], $run['total'] ) );
+		$this->assertSame( $window + 2, Bulk::ahead( Bulk::run() ) );
+		$this->assertSame( $window + 2, Bulk_State::build()['run']['ahead'] );
+		$this->assertSame( 0, Bulk_State::build()['queue']['with'], 'None of them reached Iminify yet.' );
+
+		/* Waiting on anything else, the run says that instead. */
+		Pause::begin( time() + HOUR_IN_SECONDS, Pause::FROM_REFUSAL, 'free' );
+		$this->assertSame( 0, Bulk::ahead( Bulk::run() ) );
+		Pause::lift();
+
+		Records::update( $theirs[0], array( 'status' => Records::PARKED ) );
+		$this->assertSame( 0, Bulk::ahead( Bulk::run() ) );
+		Records::update( $theirs[0], array( 'status' => Records::QUEUED ) );
+
+		Plugin::keys()->forget();
+		$this->assertSame( 0, Bulk::ahead( Bulk::run() ) );
+		Plugin::keys()->save( self::KEY );
+
+		/* An image with a group open on Iminify is with it; one queued here is not yet. */
+		Records::update( $theirs[1], array( 'status' => Records::WAITING ) );
+		$this->assertSame( 1, Bulk_State::build()['queue']['with'] );
+		$this->assertSame( $window + 2, Bulk::ahead( Bulk::run() ) );
+
+		/* Once fewer than the window are left the run has room, sends its own, and waits behind nothing. */
+		foreach ( array_slice( $theirs, 1 ) as $id ) {
+			Records::update( $id, array( 'status' => Records::OPTIMIZED ) );
+		}
+
+		$this->assertSame( 0, Bulk::ahead( Bulk::run() ) );
+
+		as_unschedule_all_actions( Bulk::FEED_HOOK );
+		Bulk::feed();
+
+		$this->assertSame( 1, Bulk::run()['sent'] );
+		$this->assertTrue( Optimizer::pending( Optimizer::OPTIMIZE_HOOK, array( $mine, Optimizer::BULK ) ) );
+		$this->assertSame( 0, Bulk::ahead( Bulk::run() ), 'Nothing is left for it to send.' );
+	}
+
+	public function test_an_image_left_on_its_way_with_no_step_is_queued_again_while_the_window_is_full(): void {
+		Site_Record::fetch();
+		$window = intdiv( Bulk::START_FILES, Bulk::files_per_image() );
+		$stuck  = array();
+
+		/* Their steps died with their requests long ago: nothing will ever move them, and they fill the window. */
+		for ( $i = 0; $i < $window; $i++ ) {
+			$stuck[] = $this->fresh( Records::QUEUED );
+			$this->age( end( $stuck ) );
+		}
+
+		/* One waiting for a slow group with its check still to come is left as it is. */
+		$slow = $this->fresh( Records::WAITING );
+		$this->age( $slow );
+		as_schedule_single_action( time() + 60, Optimizer::CHECK_HOOK, array( $slow ), Optimizer::GROUP );
+
+		$mine = $this->fresh();
+		Bulk::start( Bulk::OPTIMIZE, Bulk::BACKGROUND );
+
+		$this->assertSame( 0, Bulk::run()['sent'] );
+
+		foreach ( $stuck as $id ) {
+			$this->assertTrue( Optimizer::has_run( $id ), (string) $id );
+		}
+
+		$this->assertFalse( Optimizer::pending( Optimizer::OPTIMIZE_HOOK, array( $slow, Optimizer::AUTOMATIC ) ) );
+		$this->assertSame( Records::WAITING, Records::get( $slow )['status'] );
+		$this->assertFalse( Optimizer::has_run( $mine ) );
+
+		/* Healed once a while: another image stuck since waits for the next time. */
+		$later = $this->fresh( Records::QUEUED );
+		$this->age( $later );
+		as_unschedule_all_actions( Bulk::FEED_HOOK );
+		Bulk::feed();
+
+		$this->assertFalse( Optimizer::has_run( $later ) );
+
+		update_option( Bulk::OPTION, array_merge( (array) get_option( Bulk::OPTION ), array( 'healed' => time() - Bulk::STALL_SECONDS ) ), false );
+		Bulk::feed();
+
+		$this->assertTrue( Optimizer::has_run( $later ) );
+	}
+
 	public function test_a_bulk_image_paused_by_a_spent_day_comes_back_as_bulk_and_goes_with_the_upload_switch_off(): void {
 		$id = $this->fresh();
 		Bulk::start( Bulk::OPTIMIZE, Bulk::PAGE );
@@ -591,6 +687,17 @@ class BulkTest extends WP_UnitTestCase {
 		}
 
 		return $id;
+	}
+
+	/**
+	 * Makes an image's record look untouched for longer than a run waits on one.
+	 *
+	 * @param int $id The image.
+	 */
+	protected function age( int $id ): void {
+		$record            = (array) get_post_meta( $id, Records::META, true );
+		$record['updated'] = time() - Bulk::STALL_SECONDS - 60;
+		update_post_meta( $id, Records::META, $record );
 	}
 
 	/**

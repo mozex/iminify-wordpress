@@ -58,6 +58,15 @@ namespace {
 		}
 
 		/**
+		 * Prints a line.
+		 *
+		 * @param string $message The line.
+		 */
+		public static function log( string $message ): void {
+			self::$lines[] = array( 'log', $message );
+		}
+
+		/**
 		 * Prints a success.
 		 *
 		 * @param string $message The success.

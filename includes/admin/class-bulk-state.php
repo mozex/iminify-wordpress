@@ -240,6 +240,7 @@ class Bulk_State {
 			'sent'        => $run['sent'],
 			'failed'      => $run['failed'],
 			'passed'      => $run['passed'],
+			'ahead'       => Bulk::ahead( $run ),
 			'held'        => $run['hold'] > time() ? State::date( gmdate( 'c', $run['hold'] ) ) : null,
 			'stalled'     => $stalled,
 			'loopback'    => $stalled ? self::loopback() : null,

@@ -473,6 +473,11 @@ class FoldersTest extends WP_UnitTestCase {
 		$until = Send_Hold::until();
 		$this->assertNotNull( $until, 'Every other send holds too.' );
 
+		/* A file queued while it holds is scheduled for its end, never run only to wait for it. */
+		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $ids[1], Media_Optimizer::BULK ), Media_Optimizer::GROUP );
+		Optimizer::queue( $ids[1], Media_Optimizer::BULK );
+		$this->assertSame( $until, as_next_scheduled_action( Optimizer::OPTIMIZE_HOOK, array( $ids[1], Media_Optimizer::BULK ), Media_Optimizer::GROUP ) );
+
 		/* Another file's send asks the service nothing while it holds, and waits for its end. */
 		$asked = count( $this->api->calls( 'POST', 'groups' ) );
 		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $ids[1], Media_Optimizer::BULK ), Media_Optimizer::GROUP );

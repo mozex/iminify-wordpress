@@ -51,6 +51,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Cli {
 
 	/**
+	 * How often, at most, a run waiting behind images it didn't send says so again with the count.
+	 */
+	const AHEAD_EVERY = 5 * MINUTE_IN_SECONDS;
+
+	/**
 	 * Hooks the commands into WP-CLI, where it runs.
 	 */
 	public static function register(): void {
@@ -534,6 +539,9 @@ class Cli {
 	 * @param int               $shown What the bar already shows.
 	 */
 	protected function steer( $bar, int $shown ): void {
+		$ahead = 0;
+		$told  = 0;
+
 		while ( true ) {
 			$this->forget();
 
@@ -555,6 +563,17 @@ class Cli {
 			if ( $now > $shown ) {
 				$bar->tick( $now - $shown );
 				$shown = $now;
+			}
+
+			/* The bar stands still while images the run didn't send fill its window, so the shell says what it waits behind: once when it starts, then at most every few minutes while the count moves. */
+			$behind = Bulk::ahead( $run );
+
+			if ( $behind > 0 && ( 0 === $ahead || ( $behind !== $ahead && time() - $told >= self::AHEAD_EVERY ) ) ) {
+				$this->say_ahead( $behind );
+				$ahead = $behind;
+				$told  = time();
+			} elseif ( 0 === $behind ) {
+				$ahead = 0;
 			}
 
 			$images  = Records::count_with_status( array( Records::QUEUED, Records::WAITING ) ) + Table::count_anywhere( array( Records::QUEUED, Records::WAITING ) );
@@ -591,6 +610,27 @@ class Cli {
 	 */
 	protected function look(): int {
 		return Bulk::step();
+	}
+
+	/**
+	 * Says what the run waits behind.
+	 *
+	 * @param int $images How many images on their way it waits for.
+	 */
+	protected function say_ahead( int $images ): void {
+		/* On a line of its own, since the progress bar leaves the cursor at the end of its line. */
+		WP_CLI::log(
+			"\n" . sprintf(
+				/* translators: %s: how many images. */
+				_n(
+					'Waiting for %s image already on its way to Iminify. The run sends its own as it finishes.',
+					'Waiting for %s images already on their way to Iminify. The run sends its own as they finish.',
+					$images,
+					'iminify-image-optimizer'
+				),
+				Translations::number( $images )
+			)
+		);
 	}
 
 	/**
@@ -869,7 +909,7 @@ class Cli {
 		}
 
 		if ( is_array( $state['run'] ) ) {
-			foreach ( array( 'action', 'scope', 'mode', 'status', 'reason', 'sent', 'total', 'failed', 'passed' ) as $key ) {
+			foreach ( array( 'action', 'scope', 'mode', 'status', 'reason', 'sent', 'total', 'failed', 'passed', 'ahead' ) as $key ) {
 				$rows[ 'run_' . $key ] = (string) ( $state['run'][ $key ] ?? '' );
 			}
 

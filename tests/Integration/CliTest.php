@@ -432,6 +432,54 @@ class CliTest extends WP_UnitTestCase {
 		$this->assertFalse( Bulk::driven_from_shell() );
 	}
 
+	public function test_a_run_the_shell_drives_says_what_it_waits_behind_while_its_bar_stands_still(): void {
+		Site_Record::fetch();
+		$window = intdiv( Bulk::START_FILES, Bulk::files_per_image() );
+		$theirs = array();
+
+		/* A regeneration's images with Iminify, more than the run's window holds, their checks not due yet. */
+		for ( $i = 0; $i < $window + 2; $i++ ) {
+			$theirs[] = $this->fresh();
+		}
+
+		$this->fresh();
+
+		foreach ( $theirs as $id ) {
+			Records::update( $id, array( 'status' => Records::WAITING ) );
+			as_schedule_single_action( time() + HOUR_IN_SECONDS, Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP );
+		}
+
+		$rows = array();
+
+		$this->cli->between = function () use ( &$rows, $theirs ): void {
+			$lines         = WP_CLI::$lines;
+			WP_CLI::$lines = array();
+			$this->cli->status( array(), array() );
+
+			foreach ( WP_CLI::$lines as $line ) {
+				$rows[] = $line[1];
+			}
+
+			WP_CLI::$lines = $lines;
+
+			/* Then they finish and the run ends. */
+			Bulk::stop();
+			as_unschedule_all_actions( '', array(), Optimizer::GROUP );
+
+			foreach ( $theirs as $id ) {
+				Records::update( $id, array( 'status' => Records::OPTIMIZED ) );
+			}
+		};
+		$this->cli->optimize( array(), array( 'all' => true ) );
+
+		$said = array_values( array_filter( WP_CLI::$lines, static fn ( array $line ): bool => 'log' === $line[0] ) );
+
+		$this->assertCount( 1, $said );
+		$this->assertSame( "\nWaiting for " . ( $window + 2 ) . ' images already on their way to Iminify. The run sends its own as they finish.', $said[0][1] );
+		$this->assertContains( 'run_ahead=' . ( $window + 2 ), $rows );
+		$this->assertContains( 'run_sent=0', $rows );
+	}
+
 	public function test_run_carries_on_whatever_run_is_going_and_stop_ends_it(): void {
 		$this->fails_with( 'No bulk run is going', fn () => $this->cli->run( array(), array() ) );
 		$this->fails_with( 'No bulk run is going', fn () => $this->cli->stop( array(), array() ) );

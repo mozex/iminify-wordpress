@@ -24,6 +24,8 @@ namespace {
 
 		public static function warning( string $message ): void {}
 
+		public static function log( string $message ): void {}
+
 		public static function success( string $message ): void {}
 
 		/**

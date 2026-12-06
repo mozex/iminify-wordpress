@@ -145,8 +145,22 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->assertEqualsWithDelta( time() + 30, $until, 2 );
 		$this->assertCount( 1, $this->api->calls( 'POST', 'groups' ) );
 
-		/* Another image's send asks the service nothing while it holds, and waits for its end as its own. */
+		/* An image queued while it holds is scheduled for its end, never run only to wait for it. */
 		Optimizer::queue( $second, Optimizer::MANUAL, 0 );
+		$this->assertEqualsWithDelta( $until, $this->scheduled( Optimizer::OPTIMIZE_HOOK, array( $second, Optimizer::MANUAL ) ), 1 );
+
+		/* A held send reads nothing and writes nothing first: an image that stopped being one to send is set aside only once the hold ends. */
+		$gone = $this->fresh();
+		Optimizer::queue( $gone, Optimizer::MANUAL, 0 );
+		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $gone, Optimizer::MANUAL ), Optimizer::GROUP );
+		wp_delete_file( (string) get_attached_file( $gone ) );
+		Optimizer::optimize( $gone, Optimizer::MANUAL );
+
+		$this->assertSame( Records::QUEUED, Records::get( $gone )['status'] );
+		$this->assertEqualsWithDelta( $until, $this->scheduled( Optimizer::OPTIMIZE_HOOK, array( $gone, Optimizer::MANUAL ) ), 1 );
+		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $gone, Optimizer::MANUAL ), Optimizer::GROUP );
+
+		/* Another image's send asks the service nothing while it holds, and waits for its end as its own. */
 		as_unschedule_all_actions( Optimizer::OPTIMIZE_HOOK, array( $second, Optimizer::MANUAL ), Optimizer::GROUP );
 		Optimizer::optimize( $second, Optimizer::MANUAL );
 
@@ -189,9 +203,8 @@ class RunnerTest extends WP_UnitTestCase {
 		$this->assertNull( Send_Hold::until() );
 		$wpdb->query( $wpdb->prepare( "INSERT INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'off')", Send_Hold::OPTION, (string) ( time() + 60 ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- another request's write, past this one's cache.
 
+		/* Nor does this request go on reading the hold it had cached, which would send again within the longer one. */
 		Send_Hold::extend( 30 );
-		wp_cache_delete( Send_Hold::OPTION, 'options' );
-		wp_cache_delete( 'notoptions', 'options' );
 
 		$this->assertEqualsWithDelta( time() + 60, Send_Hold::until(), 1 );
 	}

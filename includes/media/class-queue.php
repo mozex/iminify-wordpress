@@ -159,7 +159,7 @@ class Queue {
 	/**
 	 * What waits, for the settings page, the files in other folders counted with the images.
 	 *
-	 * @return array{working: int, paused: int, parked: int, next_batch: string|null, can_start: bool}
+	 * @return array{working: int, with: int, alt_texts: int, paused: int, parked: int, next_batch: string|null, can_start: bool} `working` counts what is on its way, `with` only what Iminify holds now.
 	 */
 	public static function summary(): array {
 		$pause  = Pause::current();
@@ -167,6 +167,7 @@ class Queue {
 
 		return array(
 			'working'    => Records::count_with_status( array( Records::QUEUED, Records::WAITING ) ) + Table::count_anywhere( array( Records::QUEUED, Records::WAITING ) ),
+			'with'       => Records::count_with_status( array( Records::WAITING ) ) + Table::count_anywhere( array( Records::WAITING ) ),
 			'alt_texts'  => Records::count_waiting_for_alt_text(),
 			'paused'     => $paused,
 			'parked'     => Records::count_with_status( array( Records::PARKED ) ) + Table::count_anywhere( array( Records::PARKED ) ),

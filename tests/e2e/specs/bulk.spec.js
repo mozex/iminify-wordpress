@@ -50,6 +50,19 @@ test( 'A run sends the images not optimized, and stopping it takes back what wai
 	expect( seedJson( 'record', { id: fresh[ 0 ] } ).status ).toBe( 'not_optimized' );
 } );
 
+test( 'A run whose window images it never sent fill says what it waits behind, and how many', async ( { page } ) => {
+	const fresh = seedJson( 'fresh', { count: 9 } );
+	seed( 'queued', { ids: fresh.slice( 0, 8 ) } );
+
+	await page.goto( bulkPage );
+	await page.getByRole( 'button', { name: 'Optimize the library' } ).click();
+
+	await expect( page.locator( '.iminify-count' ) ).toHaveText( /^0\s*\/\s*1\s*image sent to Iminify$/, { timeout: 15_000 } );
+	await expect( page.locator( '.iminify-status' ) ).toHaveText( 'Waiting for 8 images already on their way to Iminify. The run sends its own as they finish.' );
+	/* None of them has reached Iminify yet, so nothing is counted as with it. */
+	await expect( page.getByText( /with Iminify now/ ) ).toHaveCount( 0 );
+} );
+
 test( 'What the optimized images lack is asked for in the page, sent as a run, and comes back as it was on a stop', async ( { page } ) => {
 	seed( 'state', { settings: { avif: true } } );
 	const { id } = seedJson( 'optimized' );

@@ -152,7 +152,8 @@ class Optimizer {
 			)
 		);
 
-		as_schedule_single_action( time() + $delay, self::OPTIMIZE_HOOK, $args, self::GROUP, false, $priority );
+		/* While the service's queue is full the send would only wait for the hold's end once it runs, a row of its own each time. */
+		as_schedule_single_action( max( time() + $delay, (int) Send_Hold::until() ), self::OPTIMIZE_HOOK, $args, self::GROUP, false, $priority );
 	}
 
 	/**
@@ -510,6 +511,21 @@ class Optimizer {
 			return;
 		}
 
+		/*
+		 * A queue the service just said is full asks nothing of it: the image waits for the hold's end, as it would have
+		 * after its own refusal. Asked before anything is read or written, since Action Scheduler's own runners start every
+		 * held send, and who shares the image's files, asked below, reads the post meta by value, which has no index.
+		 */
+		$held = Send_Hold::until();
+
+		if ( null !== $held ) {
+			if ( ! self::pending( self::OPTIMIZE_HOOK, array( $attachment, $trigger ) ) ) {
+				as_schedule_single_action( $held, self::OPTIMIZE_HOOK, array( $attachment, $trigger ), self::GROUP, false, self::priority( $attachment ) );
+			}
+
+			return;
+		}
+
 		/* An image someone asked to optimize again from another optimizer's original is put back from it further down, once nothing that costs nothing refuses it. */
 		$redo = Records::get( $attachment )['redo'];
 
@@ -572,7 +588,7 @@ class Optimizer {
 			return;
 		}
 
-		/* Nor does a queue the service just said is full: the image waits for the hold's end, as it would have after its own refusal. */
+		/* Nor does a hold another request set since the one asked above. */
 		$held = Send_Hold::until();
 
 		if ( null !== $held ) {

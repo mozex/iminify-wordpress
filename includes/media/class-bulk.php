@@ -191,7 +191,7 @@ class Bulk {
 	/**
 	 * The run, or null when there has been none.
 	 *
-	 * @return array{action: string, scope: string, mode: string, status: string, reason: string|null, hold_reason: string|null, rewind: bool, only: list<int>|null, cursor: int, seen: int, total: int, sent: int, failed: int, passed: int, window: int, hold: int, grown: int, started: int, updated: int}|null
+	 * @return array{action: string, scope: string, mode: string, status: string, reason: string|null, hold_reason: string|null, rewind: bool, only: list<int>|null, cursor: int, seen: int, total: int, sent: int, failed: int, passed: int, window: int, hold: int, grown: int, healed: int, started: int, updated: int}|null
 	 */
 	public static function run(): ?array {
 		$run = get_option( self::OPTION );
@@ -218,6 +218,7 @@ class Bulk {
 			'window'      => max( 1, (int) ( $run['window'] ?? self::START_FILES ) ),
 			'hold'        => (int) ( $run['hold'] ?? 0 ),
 			'grown'       => (int) ( $run['grown'] ?? 0 ),
+			'healed'      => (int) ( $run['healed'] ?? 0 ),
 			'started'     => (int) ( $run['started'] ?? 0 ),
 			'updated'     => (int) ( $run['updated'] ?? 0 ),
 		);
@@ -326,6 +327,7 @@ class Bulk {
 				'window'  => self::START_FILES,
 				'hold'    => 0,
 				'grown'   => 0,
+				'healed'  => 0,
 				'started' => time(),
 				'updated' => time(),
 			),
@@ -789,6 +791,62 @@ class Bulk {
 	}
 
 	/**
+	 * How many images the run's window lets be on their way at once.
+	 *
+	 * @param array<string, mixed> $run The run.
+	 */
+	protected static function window( array $run ): int {
+		return max( 1, intdiv( (int) $run['window'], self::files_per_image( (string) $run['scope'] ) ) );
+	}
+
+	/**
+	 * The images and files on their way, both pipelines', which share the window
+	 * since they share the service's queue.
+	 */
+	protected static function on_their_way(): int {
+		return Records::count_with_status( array( Records::QUEUED, Records::WAITING ) ) + Table::count_anywhere( array( Records::QUEUED, Records::WAITING ) );
+	}
+
+	/**
+	 * How many images on their way the run waits behind: those it didn't send
+	 * that fill its window, so it sends nothing of its own until they finish (an
+	 * upload's, a regeneration's, an earlier run's). 0 while it has room, and
+	 * whenever it waits on something else, which `send_some()` checks first.
+	 *
+	 * Nothing records which images on their way are the run's, so the run's own
+	 * are taken as many as it can have out: what it sent, at most the window's
+	 * largest. The count is exact while the run has sent nothing, and below the
+	 * truth by at most that window once it has. The other pipeline's images on
+	 * their way are never the run's.
+	 *
+	 * @param array<string, mixed> $run The run.
+	 */
+	public static function ahead( array $run ): int {
+		if ( self::RUNNING !== $run['status'] || in_array( $run['action'], array( self::RESTORE, self::ALT_TEXT ), true ) || $run['sent'] >= $run['total'] ) {
+			return 0;
+		}
+
+		/* The run waits on these rather than on the images ahead, and the page says so in their own words. */
+		if ( null !== Others::acting() || ! Plugin::connected() || null !== Pause::until() || ! Disk::has_room_for( 0 ) || $run['hold'] > time() || Records::count_with_status( array( Records::PARKED ) ) + Table::count_anywhere( array( Records::PARKED ) ) > 0 ) {
+			return 0;
+		}
+
+		$library = Records::count_with_status( array( Records::QUEUED, Records::WAITING ) );
+		$folders = Table::count_anywhere( array( Records::QUEUED, Records::WAITING ) );
+
+		if ( $library + $folders < self::window( $run ) ) {
+			return 0;
+		}
+
+		$per    = self::files_per_image( (string) $run['scope'] );
+		$own    = min( (int) $run['sent'], max( 1, intdiv( max( self::MAX_FILES, $per ), $per ) ) );
+		$theirs = self::FOLDERS === $run['scope'] ? $library : $folders;
+		$pool   = self::FOLDERS === $run['scope'] ? $folders : $library;
+
+		return $theirs + max( 0, $pool - $own );
+	}
+
+	/**
 	 * The images the bulk page counts.
 	 *
 	 * @return array{images: int, optimized: int, not_optimized: int, waiting: int, failed: int, skipped: int, restored: int, other: int, redo: int, missing_formats: int, missing_sizes: int, alt_text: int}
@@ -1033,13 +1091,12 @@ class Bulk {
 			return 5 * MINUTE_IN_SECONDS;
 		}
 
-		$files   = self::FOLDERS === $run['scope'];
-		$per     = self::files_per_image( $run['scope'] );
-		$working = Records::count_with_status( array( Records::QUEUED, Records::WAITING ) ) + Table::count_anywhere( array( Records::QUEUED, Records::WAITING ) );
-		$room    = max( 1, intdiv( $run['window'], $per ) ) - $working;
+		$files = self::FOLDERS === $run['scope'];
+		$per   = self::files_per_image( $run['scope'] );
+		$room  = self::window( $run ) - self::on_their_way();
 
-		/* The window holds the run back and the service took all of it, so it can hold one image more, once a look. */
 		if ( $room <= 0 ) {
+			/* The window holds the run back and the service took all of it, so it can hold one image more, once a look. */
 			if ( 0 === Records::count_with_status( array( Records::QUEUED ) ) + Table::count_anywhere( array( Records::QUEUED ) ) && time() - $run['grown'] >= self::TICK ) {
 				self::change(
 					array(
@@ -1047,6 +1104,13 @@ class Bulk {
 						'grown'  => time(),
 					)
 				);
+			}
+
+			/* An image whose step died with its request (a fatal error, a time limit, a step cut off) stays on its way for good: it would hold a place in the window and keep it from growing for the rest of the run. */
+			if ( time() - $run['healed'] >= self::STALL_SECONDS ) {
+				self::change( array( 'healed' => time() ) );
+				self::heal( false );
+				self::heal( true );
 			}
 
 			return self::TICK;

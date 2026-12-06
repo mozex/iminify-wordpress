@@ -87,7 +87,8 @@ class Optimizer {
 			)
 		);
 
-		as_schedule_single_action( time() + $delay, self::OPTIMIZE_HOOK, $args, Media_Optimizer::GROUP, false, self::priority( $trigger ) );
+		/* While the service's queue is full the send would only wait for the hold's end once it runs, a row of its own each time. */
+		as_schedule_single_action( max( time() + $delay, (int) Send_Hold::until() ), self::OPTIMIZE_HOOK, $args, Media_Optimizer::GROUP, false, self::priority( $trigger ) );
 	}
 
 	/**
@@ -220,6 +221,17 @@ class Optimizer {
 			return;
 		}
 
+		/* A queue the service just said is full asks nothing of it: the file waits for the hold's end, as it would have after its own refusal, asked before anything reads the file or writes its row. */
+		$held = Send_Hold::until();
+
+		if ( null !== $held ) {
+			if ( ! Media_Optimizer::pending( self::OPTIMIZE_HOOK, array( $id, $trigger ) ) ) {
+				as_schedule_single_action( $held, self::OPTIMIZE_HOOK, array( $id, $trigger ), Media_Optimizer::GROUP, false, self::priority( $trigger ) );
+			}
+
+			return;
+		}
+
 		$why = self::why_not( $id );
 
 		if ( null !== $why ) {
@@ -262,7 +274,7 @@ class Optimizer {
 			return;
 		}
 
-		/* A queue the service just said is full asks nothing of it: the file waits for the hold's end, as it would have after its own refusal. */
+		/* Nor does a hold another request set since the one asked above. */
 		$held = Send_Hold::until();
 
 		if ( null !== $held ) {

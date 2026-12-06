@@ -199,6 +199,14 @@ switch ( $command ) {
 		echo wp_json_encode( Records::get( (int) ( $given['id'] ?? 0 ) ) ) . "\n";
 		break;
 
+	case 'queued':
+		/* Images on their way that no run sent, as an upload's or a regeneration's are. */
+		foreach ( (array) ( $given['ids'] ?? array() ) as $queued ) {
+			Optimizer::queue( (int) $queued, Optimizer::AUTOMATIC, 0 );
+		}
+		echo "queued\n";
+		break;
+
 	case 'paused':
 		Records::wait( (int) $given['id'], Records::PAUSED, Reasons::of( 'daily_limit_reached', 'day_spent' ) );
 		Pause::begin( time() + HOUR_IN_SECONDS, Pause::FROM_REFUSAL, 'free' );
