@@ -89,6 +89,19 @@ class AltTextTest extends WP_UnitTestCase {
 		);
 		$this->assertSame( Optimizer::PRIORITY_COLLECT, ActionScheduler::store()->fetch_action( (string) $request[0] )->get_priority() );
 
+		/* And so is the look the plugin schedules again once it is back on. */
+		as_unschedule_all_actions( Alt_Text::REQUEST_HOOK );
+		Alt_Text::resume( $id );
+		$request = as_get_scheduled_actions(
+			array(
+				'hook'   => Alt_Text::REQUEST_HOOK,
+				'args'   => array( $id, self::REQUEST ),
+				'status' => 'pending',
+			),
+			'ids'
+		);
+		$this->assertSame( Optimizer::PRIORITY_COLLECT, ActionScheduler::store()->fetch_action( (string) $request[0] )->get_priority() );
+
 		$this->text_says( array( 'status' => 'pending' ) );
 		Alt_Text::check_request( $id, self::REQUEST );
 		$this->assertSame( Alt_Text::WAITING, Records::get( $id )['alt']['status'] );

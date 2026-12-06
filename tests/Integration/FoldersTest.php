@@ -684,6 +684,7 @@ class FoldersTest extends WP_UnitTestCase {
 
 		/* The next try finds the file changed under its group, and it goes again from its backup. */
 		Optimizer::check( $id );
+		$this->assertSame( Media_Optimizer::PRIORITY_COLLECT, $this->priority( Media_Optimizer::DELETE_GROUP_HOOK, array( self::GROUP, 0 ) ), 'The old group is deleted ahead of every send.' );
 		Optimizer::optimize( $id, Media_Optimizer::MANUAL );
 		$sent = $this->api->calls( 'POST', 'groups/' . self::GROUP . '/source' );
 

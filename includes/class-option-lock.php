@@ -60,7 +60,7 @@ class Option_Lock {
 	}
 
 	/**
-	 * The lock's value as it stands, or null when nobody holds it.
+	 * The lock row's value as stored (its expiry, past or not), or null when there is no row.
 	 *
 	 * @param string $name The lock's option name.
 	 */
