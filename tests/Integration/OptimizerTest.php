@@ -596,9 +596,15 @@ class OptimizerTest extends WP_UnitTestCase {
 
 		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
 
-		/* On a small allowance the looks spread out so they spend at most half of it: 12 requests a minute leave one look every 10 s for the one group on its way. */
+		/* On a small allowance the looks spread out so they spend at most half of it: 12 requests a minute leave one look every 10 s while one group's check is coming. A record left waiting with no check coming counts for nothing. */
 		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ), array( 'X-RateLimit-Limit' => '12' ) );
-		$this->check_after( $id, 42 );
+		$stale = $this->attachment();
+		Records::update( $stale, array( 'status' => Records::WAITING ) );
+		Records::update( $id, array( 'group' => array_merge( Records::get( $id )['group'], array( 'opened' => time() - 42 ) ) ) );
+		as_unschedule_all_actions( Optimizer::CHECK_HOOK );
+		as_schedule_single_action( time() + 30, Optimizer::CHECK_HOOK, array( $id + 1000 ), Optimizer::GROUP );
+
+		Optimizer::check( $id );
 
 		$this->assertSame( 12, Client::request_limit() );
 		$this->assertEqualsWithDelta( time() + 10, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );

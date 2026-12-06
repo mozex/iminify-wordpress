@@ -11,7 +11,6 @@ use Iminify\WordPress\Admin\State;
 use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Compat\Offload_Media;
-use Iminify\WordPress\Folders\Table;
 use Iminify\WordPress\Local_Settings;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Reasons;
@@ -139,20 +138,26 @@ class Optimizer {
 
 	/**
 	 * The fewest seconds between looks at a library group: `FIRST_CHECK`, or more
-	 * when the groups on their way, both pipelines', would otherwise spend over
-	 * half the requests a minute the account allows (Iminify's own figure, kept
-	 * from its answers), since Iminify makes the files of every group on its way
-	 * in turn and a group can read part made for most of its stay. The opens and
-	 * sends keep the other half.
+	 * when the library's groups being looked at would otherwise spend over half
+	 * the requests a minute the account allows (Iminify's own figure, kept from
+	 * its answers), since Iminify makes the files of every group on its way in
+	 * turn and a group can read part made for most of its stay. The opens and
+	 * sends keep the other half. The groups are counted by their pending or
+	 * running checks in Action Scheduler's own table, whose index makes it cost
+	 * what the groups on their way do, never a read of every image's post meta
+	 * by value, and leaves out a record no check is coming for.
 	 */
 	public static function look_every(): int {
+		global $wpdb;
+
 		$limit = Client::request_limit();
 
 		if ( null === $limit ) {
 			return self::FIRST_CHECK;
 		}
 
-		$groups = Records::count_with_status( array( Records::WAITING ) ) + Table::count_anywhere( array( Records::WAITING ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Action Scheduler's own table, counted by its hook and status index on every look, which no cache would keep current.
+		$groups = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}actionscheduler_actions WHERE hook = %s AND status IN (%s, %s)", self::CHECK_HOOK, 'pending', 'in-progress' ) );
 
 		return max( self::FIRST_CHECK, (int) ceil( MINUTE_IN_SECONDS * $groups / max( 1, $limit / 2 ) ) );
 	}
