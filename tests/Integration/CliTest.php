@@ -386,10 +386,21 @@ class CliTest extends WP_UnitTestCase {
 	public function test_the_page_shows_a_run_the_shell_drives_as_going_on_without_it_until_the_command_ends(): void {
 		$id   = $this->fresh();
 		$seen = array();
+		$rows = array();
 
-		/* The page reads the run between two looks, then the run ends with its one image done. */
-		$this->cli->between = static function () use ( &$seen, $id ): void {
+		/* The page and a script read the run between two looks, then the run ends with its one image done. */
+		$this->cli->between = function () use ( &$seen, &$rows, $id ): void {
 			$seen[] = Bulk_State::build()['run'];
+
+			WP_CLI::$lines = array();
+			$this->cli->status( array(), array() );
+
+			foreach ( WP_CLI::$lines as $line ) {
+				if ( 'row' === $line[0] ) {
+					$rows[] = $line[1];
+				}
+			}
+
 			Bulk::stop();
 			as_unschedule_all_actions( '', array(), Optimizer::GROUP );
 			Records::update(
@@ -406,6 +417,10 @@ class CliTest extends WP_UnitTestCase {
 		$this->assertSame( Bulk::PAGE, Bulk::run()['mode'], 'The run itself stays in the page\'s mode.' );
 		$this->assertSame( Bulk::BACKGROUND, $seen[0]['mode'], 'While the shell drives it, the page only reads it, and says it goes on without the page.' );
 		$this->assertTrue( $seen[0]['shell'] );
+
+		/* A script still reads the run's own mode, and who drives it. */
+		$this->assertContains( 'run_mode=page', $rows );
+		$this->assertContains( 'run_shell=yes', $rows );
 
 		/* The command has ended: a page opened now drives the run itself again. */
 		$this->assertFalse( Bulk::driven_from_shell() );

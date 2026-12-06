@@ -8,6 +8,7 @@
 namespace Iminify\WordPress\Media;
 
 use ActionScheduler;
+use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Compat\Offload_Media;
 use Iminify\WordPress\Folders\Folders;
 use Iminify\WordPress\Folders\Optimizer as Folder_Optimizer;
@@ -173,10 +174,13 @@ class Bulk {
 	const SHELL_OPTION = 'iminify_bulk_shell';
 
 	/**
-	 * How long after the shell's last look a run reads as the shell's: past the
-	 * longest wait between two of its looks (a minute) and one look's work.
+	 * How long after the shell's last mark a run reads as the shell's: the mark
+	 * is written before each look and before each wait, so this outlasts the
+	 * longer of the two, a look's budget with a last step waiting on a transfer
+	 * to the service, and keeps a margin; a command that was killed leaves the
+	 * run to an open page once it has passed.
 	 */
-	const SHELL_SECONDS = 2 * MINUTE_IN_SECONDS;
+	const SHELL_SECONDS = self::PAGE_BUDGET + Client::TRANSFER_TIMEOUT + MINUTE_IN_SECONDS;
 
 	/**
 	 * The actions the bulk page runs itself, claimed by hook: an image's steps and

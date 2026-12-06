@@ -575,6 +575,8 @@ class Cli {
 				break;
 			}
 
+			/* Marked again before the wait too, so a long look and the wait after it never let the mark age out. */
+			Bulk::shell_drives( true );
 			$this->pause( $wait );
 		}
 
@@ -871,6 +873,8 @@ class Cli {
 				$rows[ 'run_' . $key ] = (string) ( $state['run'][ $key ] ?? '' );
 			}
 
+			/* The run's own mode, not the page's way of showing a run the shell drives, so a script can tell the two apart. */
+			$rows['run_mode']    = (string) ( Bulk::run()['mode'] ?? '' );
 			$rows['run_stalled'] = $state['run']['stalled'] ? 'yes' : 'no';
 			$rows['run_shell']   = $state['run']['shell'] ? 'yes' : 'no';
 		}
