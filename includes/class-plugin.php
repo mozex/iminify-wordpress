@@ -29,6 +29,7 @@ use Iminify\WordPress\Delivery\Rules;
 use Iminify\WordPress\Folders\Hooks as Folder_Hooks;
 use Iminify\WordPress\Media\Hooks;
 use Iminify\WordPress\Media\Picture;
+use Iminify\WordPress\Media\Runner;
 use Iminify\WordPress\Switching\Others;
 use Iminify\WordPress\Switching\Settings_Copy;
 
@@ -61,6 +62,7 @@ class Plugin {
 		Woocommerce::register();
 		Upload::register();
 		Loopback::register();
+		Runner::register();
 		Cli::register();
 		Others::register();
 		Settings_Copy::register();

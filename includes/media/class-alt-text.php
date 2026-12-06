@@ -364,7 +364,7 @@ class Alt_Text {
 			self::REQUEST_HOOK => $alt['request'],
 		) as $hook => $id ) {
 			if ( is_string( $id ) && '' !== $id && ! Optimizer::pending( $hook, array( $attachment, $id ) ) ) {
-				as_schedule_single_action( time(), $hook, array( $attachment, $id ), Optimizer::GROUP );
+				as_schedule_single_action( time(), $hook, array( $attachment, $id ), Optimizer::GROUP, false, Optimizer::PRIORITY_COLLECT );
 			}
 		}
 	}
@@ -807,6 +807,6 @@ class Alt_Text {
 	protected static function look_later( int $attachment, string $id, int $elapsed, bool $request ): void {
 		$seconds = (int) ( $elapsed >= 300 ? 5 * MINUTE_IN_SECONDS : min( MINUTE_IN_SECONDS, 10 + $elapsed / 6 ) );
 
-		as_schedule_single_action( time() + $seconds, $request ? self::REQUEST_HOOK : self::CHECK_HOOK, array( $attachment, $id ), Optimizer::GROUP );
+		as_schedule_single_action( time() + $seconds, $request ? self::REQUEST_HOOK : self::CHECK_HOOK, array( $attachment, $id ), Optimizer::GROUP, false, Optimizer::PRIORITY_COLLECT );
 	}
 }

@@ -776,6 +776,7 @@ class Cli {
 		}
 
 		wp_cache_delete( Bulk::OPTION, 'options' );
+		wp_cache_delete( Media\Send_Hold::OPTION, 'options' );
 		wp_cache_delete( 'notoptions', 'options' );
 	}
 

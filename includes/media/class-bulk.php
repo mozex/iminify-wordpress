@@ -523,7 +523,7 @@ class Bulk {
 		}
 
 		if ( self::BACKGROUND === $run['mode'] && ! Optimizer::pending( self::FEED_HOOK, array() ) ) {
-			as_schedule_single_action( time(), self::FEED_HOOK, array(), Optimizer::GROUP );
+			as_schedule_single_action( time(), self::FEED_HOOK, array(), Optimizer::GROUP, false, Optimizer::PRIORITY_COLLECT );
 		}
 	}
 
@@ -555,7 +555,7 @@ class Bulk {
 		}
 
 		if ( ! Optimizer::pending( self::FEED_HOOK, array() ) ) {
-			as_schedule_single_action( time() + $next, self::FEED_HOOK, array(), Optimizer::GROUP );
+			as_schedule_single_action( time() + $next, self::FEED_HOOK, array(), Optimizer::GROUP, false, Optimizer::PRIORITY_COLLECT );
 		}
 	}
 
@@ -573,7 +573,7 @@ class Bulk {
 		}
 
 		as_unschedule_all_actions( self::FEED_HOOK, array(), Optimizer::GROUP );
-		as_schedule_single_action( time(), self::FEED_HOOK, array(), Optimizer::GROUP );
+		as_schedule_single_action( time(), self::FEED_HOOK, array(), Optimizer::GROUP, false, Optimizer::PRIORITY_COLLECT );
 	}
 
 	/**
@@ -708,9 +708,16 @@ class Bulk {
 
 	/**
 	 * Whether a background run's actions have been due for long with nothing
-	 * running them: the host's cron or its loopback requests don't work.
+	 * running them: the host's cron or its loopback requests don't work. The
+	 * page says so of the site's scheduled tasks, so it asks the site's whole
+	 * queue: a long queue keeps some of the plugin's actions late on a site whose
+	 * tasks run (another plugin's work ahead of them, sends waiting for the
+	 * service), and only a queue where nothing of any plugin finished for as long
+	 * is one that doesn't run.
 	 */
 	public static function stalled(): bool {
+		global $wpdb;
+
 		$run = self::run();
 
 		if ( null === $run || self::RUNNING !== $run['status'] || self::BACKGROUND !== $run['mode'] ) {
@@ -728,7 +735,14 @@ class Bulk {
 			'ids'
 		);
 
-		return array() !== $late;
+		if ( array() === $late ) {
+			return false;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Action Scheduler's own table, for whether anything ran lately; read on the bulk page alone.
+		$ran = $wpdb->get_var( $wpdb->prepare( "SELECT action_id FROM {$wpdb->prefix}actionscheduler_actions WHERE status IN (%s, %s) AND last_attempt_gmt >= %s LIMIT 1", 'complete', 'failed', gmdate( 'Y-m-d H:i:s', time() - self::STALL_SECONDS ) ) );
+
+		return null === $ran;
 	}
 
 	/**
@@ -1553,33 +1567,79 @@ class Bulk {
 	 * @param int|null $next The seconds until the next look, or null for none.
 	 */
 	protected static function until_due( ?int $next ): int {
-		global $wpdb;
-
 		$waits = null === $next ? array() : array( $next );
-		$in    = implode( ', ', array_fill( 0, count( self::PAGE_HOOKS ), '%s' ) );
+		$hooks = Send_Hold::claimable( self::PAGE_HOOKS );
+		$due   = self::next_due( $hooks );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Action Scheduler's own table, for when the plugin's next action is due; one placeholder per hook, built above.
-		$due = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(scheduled_date_gmt) FROM {$wpdb->prefix}actionscheduler_actions WHERE status = %s AND hook IN ({$in})", array_merge( array( 'pending' ), self::PAGE_HOOKS ) ) );
-		$at  = is_string( $due ) ? strtotime( $due . ' UTC' ) : false;
+		if ( null !== $due ) {
+			$waits[] = $due - time();
+		}
 
-		if ( false !== $at ) {
-			$waits[] = $at - time();
+		/* The sends held back are due again when the hold ends. */
+		$held = Send_Hold::until();
+
+		if ( null !== $held ) {
+			$waits[] = $held - time();
 		}
 
 		return array() === $waits ? 60 : max( 1, min( 60, min( $waits ) ) );
 	}
 
 	/**
+	 * When the next of these actions that no runner holds is due, as a timestamp, or null for none.
+	 *
+	 * @param list<string> $hooks The actions.
+	 */
+	public static function next_due( array $hooks ): ?int {
+		global $wpdb;
+
+		if ( array() === $hooks ) {
+			return null;
+		}
+
+		$in = implode( ', ', array_fill( 0, count( $hooks ), '%s' ) );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- Action Scheduler's own table, for when the plugin's next action is due; one placeholder per hook, built above.
+		$due = $wpdb->get_var( $wpdb->prepare( "SELECT MIN(scheduled_date_gmt) FROM {$wpdb->prefix}actionscheduler_actions WHERE status = %s AND claim_id = 0 AND hook IN ({$in})", array_merge( array( 'pending' ), $hooks ) ) );
+		$at  = is_string( $due ) ? strtotime( $due . ' UTC' ) : false;
+
+		return false === $at ? null : $at;
+	}
+
+	/**
+	 * The plugin's own runner's turn (`Runner`): its due actions and a background
+	 * run's feeder, until the deadline.
+	 *
+	 * @param float $deadline When to stop, as microtime.
+	 * @return int How many ran.
+	 */
+	public static function drain( float $deadline ): int {
+		return self::run_due( $deadline, self::runner_hooks(), 'Iminify runner' );
+	}
+
+	/**
+	 * The actions the plugin's own runner takes: the bulk page's, and the feeder a background run schedules.
+	 *
+	 * @return list<string>
+	 */
+	public static function runner_hooks(): array {
+		return array_merge( array( self::FEED_HOOK ), self::PAGE_HOOKS );
+	}
+
+	/**
 	 * Runs the plugin's own due actions here, until the deadline, each claimed
 	 * from Action Scheduler first, so one its own runner holds, or already ran,
 	 * never runs twice. They are claimed by their hooks rather than their group:
-	 * Action Scheduler refuses a claim by a group whose id it hasn't cached.
+	 * Action Scheduler refuses a claim by a group whose id it hasn't cached. While
+	 * the service's queue is full the sends stay unclaimed (`Send_Hold`), so the
+	 * time goes to collecting what it finished, asked again before each claim.
 	 *
 	 * @param float        $deadline When to stop, as microtime.
 	 * @param list<string> $hooks    The actions to run.
+	 * @param string       $context  Who ran them, as Action Scheduler's log names it.
 	 * @return int How many ran.
 	 */
-	protected static function run_due( float $deadline, array $hooks = self::PAGE_HOOKS ): int {
+	protected static function run_due( float $deadline, array $hooks = self::PAGE_HOOKS, string $context = 'Iminify bulk page' ): int {
 		if ( ! class_exists( 'ActionScheduler' ) ) {
 			return 0;
 		}
@@ -1590,7 +1650,13 @@ class Bulk {
 
 		try {
 			while ( microtime( true ) < $deadline ) {
-				$claim   = $store->stake_claim( 5, null, $hooks );
+				$claimable = Send_Hold::claimable( $hooks );
+
+				if ( array() === $claimable ) {
+					break;
+				}
+
+				$claim   = $store->stake_claim( 5, null, $claimable );
 				$actions = $claim->get_actions();
 
 				if ( array() === $actions ) {
@@ -1603,7 +1669,7 @@ class Bulk {
 						break;
 					}
 
-					$runner->process_action( $action, 'Iminify bulk page' );
+					$runner->process_action( $action, $context );
 					++$ran;
 
 					if ( microtime( true ) >= $deadline ) {
@@ -1612,6 +1678,11 @@ class Bulk {
 				}
 
 				$store->release_claim( $claim );
+
+				/* Another request may have changed a record or the hold meanwhile, as Action Scheduler's own runner allows for between its batches. */
+				if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_runtime' ) ) {
+					wp_cache_flush_runtime();
+				}
 			}
 		} finally {
 			/*

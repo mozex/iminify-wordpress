@@ -4,7 +4,7 @@ Tags: image optimization, compress images, optimize images, webp, avif
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,11 @@ Ask in the [support forum](https://wordpress.org/support/plugin/iminify-image-op
 7. More settings: a size limit in KB, AI alt text in the language you pick, backups, and how the copies reach your pages.
 
 == Changelog ==
+
+= 1.0.2 =
+* Bulk optimization keeps moving with the page closed on sites where another plugin keeps the scheduled tasks busy (a cache's preload, for one): the site runs Iminify's own steps itself between cron runs, and writes back the images Iminify has finished before it sends new ones.
+* While Iminify's queue for your account is full, the site waits for the time Iminify asks instead of sending each image in turn to be turned away.
+* The bulk page no longer says the site's scheduled tasks don't seem to run while they do and the plugin's steps only wait their turn.
 
 = 1.0.1 =
 * When you switch from another optimizer, a screen reader reads each proposed change as one sentence ("Smart becomes Lossless"), so every language can put the words in its own order.

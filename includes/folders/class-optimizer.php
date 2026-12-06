@@ -19,6 +19,7 @@ use Iminify\WordPress\Media\Paths;
 use Iminify\WordPress\Media\Pause;
 use Iminify\WordPress\Media\Records;
 use Iminify\WordPress\Media\Refusal;
+use Iminify\WordPress\Media\Send_Hold;
 use Iminify\WordPress\Media\Writer;
 use Iminify\WordPress\Media\Zip;
 use Iminify\WordPress\Plugin;
@@ -258,6 +259,17 @@ class Optimizer {
 		}
 
 		if ( self::waits_for_batch( $id ) ) {
+			return;
+		}
+
+		/* A queue the service just said is full asks nothing of it: the file waits for the hold's end, as it would have after its own refusal. */
+		$held = Send_Hold::until();
+
+		if ( null !== $held ) {
+			if ( ! Media_Optimizer::pending( self::OPTIMIZE_HOOK, array( $id, $trigger ) ) ) {
+				as_schedule_single_action( $held, self::OPTIMIZE_HOOK, array( $id, $trigger ), Media_Optimizer::GROUP, false, self::priority( $trigger ) );
+			}
+
 			return;
 		}
 
@@ -938,7 +950,7 @@ class Optimizer {
 		);
 
 		if ( ! Media_Optimizer::pending( $hook, $args ) ) {
-			as_schedule_single_action( time() + $seconds, $hook, $args, Media_Optimizer::GROUP, false, self::priority( (string) $row['trigger'] ) );
+			as_schedule_single_action( time() + $seconds, $hook, $args, Media_Optimizer::GROUP, false, self::CHECK_HOOK === $hook ? Media_Optimizer::PRIORITY_COLLECT : self::priority( (string) $row['trigger'] ) );
 		}
 	}
 
@@ -994,7 +1006,7 @@ class Optimizer {
 		as_unschedule_all_actions( self::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP );
 
 		if ( '' !== $group ) {
-			as_schedule_single_action( time(), Media_Optimizer::DELETE_GROUP_HOOK, array( $group, 0 ), Media_Optimizer::GROUP );
+			as_schedule_single_action( time(), Media_Optimizer::DELETE_GROUP_HOOK, array( $group, 0 ), Media_Optimizer::GROUP, false, Media_Optimizer::PRIORITY_COLLECT );
 		}
 	}
 

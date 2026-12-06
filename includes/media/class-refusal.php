@@ -21,8 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * attachment's, `Optimizer`, and a file's in another folder, `Folders\Optimizer`),
  * so a spent day, a full queue and a stopped key mean the same everywhere. It
  * does what concerns the whole site itself (a key the service stopped
- * disconnects it; a spent day starts the pause) and answers what the image
- * does next.
+ * disconnects it; a spent day starts the pause; a full queue holds the sends,
+ * `Send_Hold`) and answers what the image does next.
  */
 class Refusal {
 
@@ -101,12 +101,20 @@ class Refusal {
 		}
 
 		if ( 429 === $status ) {
+			$seconds   = isset( $data['retry_after'] ) ? max( 1, (int) $data['retry_after'] ) : MINUTE_IN_SECONDS;
+			$throttled = 'rate_limited' === $code && $opening;
+
+			/* The service's queue for the account is full, so every other send would be turned away too until it finishes some. */
+			if ( $throttled ) {
+				Send_Hold::extend( $seconds );
+			}
+
 			return array_merge(
 				$then,
 				array(
 					'then'      => self::WAIT,
-					'seconds'   => isset( $data['retry_after'] ) ? max( 1, (int) $data['retry_after'] ) : MINUTE_IN_SECONDS,
-					'throttled' => 'rate_limited' === $code && $opening,
+					'seconds'   => $seconds,
+					'throttled' => $throttled,
 				)
 			);
 		}

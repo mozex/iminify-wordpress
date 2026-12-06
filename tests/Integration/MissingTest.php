@@ -19,6 +19,7 @@ use Iminify\WordPress\Media\Optimizer;
 use Iminify\WordPress\Media\Paths;
 use Iminify\WordPress\Media\Pause;
 use Iminify\WordPress\Media\Records;
+use Iminify\WordPress\Media\Send_Hold;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Site_Record;
 use Iminify\WordPress\Tests\Support\Api_Stub;
@@ -326,6 +327,8 @@ class MissingTest extends WP_UnitTestCase {
 		$this->assertSame( array( 'iminify_wide' ), Records::get( $written )['made'] );
 		$this->assertSame( Records::QUEUED, Records::get( $written )['status'], 'It waits for its next try.' );
 
+		/* Its next try comes once the hold the refusal put on the site's sends has ended. */
+		Send_Hold::forget();
 		$this->api->on( 'POST', 'groups', 201, Api_Stub::fixture( 'group-open' ) );
 		Optimizer::optimize( $written, Optimizer::MANUAL );
 

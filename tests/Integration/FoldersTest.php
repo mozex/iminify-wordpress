@@ -23,6 +23,7 @@ use Iminify\WordPress\Media\Paths;
 use Iminify\WordPress\Media\Pause;
 use Iminify\WordPress\Media\Queue;
 use Iminify\WordPress\Media\Records;
+use Iminify\WordPress\Media\Send_Hold;
 use Iminify\WordPress\Media\Writer;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Site_Record;
@@ -467,8 +468,10 @@ class FoldersTest extends WP_UnitTestCase {
 		$this->assertSame( array( Records::QUEUED, 'rate_limited' ), array( Table::get( $ids[0] )['status'], Table::get( $ids[0] )['error']['code'] ) );
 		$this->assertGreaterThan( time(), Bulk::run()['hold'] );
 		$this->assertSame( 10, Bulk::run()['window'], 'Halved, down to one folder file\'s files, never held at a library image\'s.' );
+		$this->assertNotNull( Send_Hold::until(), 'Every other send holds too.' );
 
-		/* The day is spent: it waits for the next batch. */
+		/* The day is spent once the hold has ended: it waits for the next batch. */
+		Send_Hold::forget();
 		$this->api->on(
 			'POST',
 			'groups',

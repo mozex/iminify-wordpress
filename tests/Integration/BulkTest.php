@@ -7,6 +7,7 @@
 
 namespace Iminify\WordPress\Tests\Integration;
 
+use ActionScheduler;
 use Iminify\WordPress\Admin\Bulk_State;
 use Iminify\WordPress\Admin\Media_View;
 use Iminify\WordPress\Connection;
@@ -18,6 +19,7 @@ use Iminify\WordPress\Media\Paths;
 use Iminify\WordPress\Media\Pause;
 use Iminify\WordPress\Media\Queue;
 use Iminify\WordPress\Media\Records;
+use Iminify\WordPress\Media\Send_Hold;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Site_Record;
 use Iminify\WordPress\Tests\Support\Api_Stub;
@@ -61,6 +63,7 @@ class BulkTest extends WP_UnitTestCase {
 	public function tear_down(): void {
 		$this->api->stop();
 		Pause::lift();
+		Send_Hold::forget();
 		delete_option( Bulk::OPTION );
 		as_unschedule_all_actions( '', array(), Optimizer::GROUP );
 		Plugin::keys()->forget();
@@ -207,10 +210,12 @@ class BulkTest extends WP_UnitTestCase {
 		$this->assertNull( Pause::until() );
 
 		/* The burst's next refusal leaves the window as it is. */
+		Send_Hold::forget();
 		Optimizer::optimize( $ids[1], Optimizer::BULK );
 		$this->assertSame( $held['window'], Bulk::run()['window'] );
 
 		/* An upload turned away the same way never holds the bulk run. */
+		Send_Hold::forget();
 		update_option( Bulk::OPTION, array_merge( (array) get_option( Bulk::OPTION ), array( 'hold' => 0 ) ) );
 		$this->site( array( 'optimize_on_upload' => true ) );
 		Site_Record::fetch();
@@ -460,6 +465,15 @@ class BulkTest extends WP_UnitTestCase {
 		$this->assertSame( 'The loopback request to your site failed.', $run['loopback']['message'] );
 		$this->assertSame( array( 'wp iminify run' ), $run['commands'] );
 
+		/* Any plugin's action that ran lately means the site's scheduled tasks run: the late one only waits its turn. */
+		$other = as_schedule_single_action( time() - 60, 'another_plugins_task', array(), 'another-plugin' );
+		ActionScheduler::runner()->process_action( $other, 'WP Cron' );
+		$this->assertFalse( Bulk::stalled() );
+
+		/* One that ran longer ago than the stall's wait says nothing of now. */
+		$this->age_last_attempt( $other, Bulk::STALL_SECONDS + 60 );
+		$this->assertTrue( Bulk::stalled() );
+
 		/* The page drives a run in its own mode, so it is never stalled. */
 		Bulk::switch_mode( Bulk::PAGE );
 		$this->assertFalse( Bulk::stalled() );
@@ -695,6 +709,18 @@ class BulkTest extends WP_UnitTestCase {
 	 * @param string               $path   The path under `/bulk`, with any query.
 	 * @param array<string, mixed> $body   The JSON body.
 	 */
+	/**
+	 * Dates an action's last attempt back.
+	 *
+	 * @param int $action  The action's id.
+	 * @param int $seconds How long ago.
+	 */
+	protected function age_last_attempt( int $action, int $seconds ): void {
+		global $wpdb;
+
+		$wpdb->update( $wpdb->prefix . 'actionscheduler_actions', array( 'last_attempt_gmt' => gmdate( 'Y-m-d H:i:s', time() - $seconds ) ), array( 'action_id' => $action ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a test dates an action back.
+	}
+
 	protected function call( string $method, string $path, array $body = array() ): WP_REST_Response {
 		$parts = explode( '?', $path, 2 );
 		$route = $parts[0];

@@ -3,7 +3,7 @@
  * Plugin Name:       Iminify Image Optimizer
  * Plugin URI:        https://www.iminify.com/wordpress-plugin
  * Description:       Compress, convert and resize the images in your media library with Iminify, and serve them as WebP and AVIF.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Iminify
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'IMINIFY_VERSION', '1.0.1' );
+define( 'IMINIFY_VERSION', '1.0.2' );
 define( 'IMINIFY_FILE', __FILE__ );
 define( 'IMINIFY_DIR', __DIR__ );
 

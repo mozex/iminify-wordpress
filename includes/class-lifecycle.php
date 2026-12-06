@@ -25,6 +25,8 @@ use Iminify\WordPress\Media\Optimizer;
 use Iminify\WordPress\Media\Pause;
 use Iminify\WordPress\Media\Queue;
 use Iminify\WordPress\Media\Records;
+use Iminify\WordPress\Media\Runner;
+use Iminify\WordPress\Media\Send_Hold;
 use Iminify\WordPress\Media\Shared;
 use Iminify\WordPress\Switching\Modern_Formats;
 use Iminify\WordPress\Switching\Others;
@@ -80,6 +82,9 @@ class Lifecycle {
 		Pause::OPTION,
 		Bulk::OPTION,
 		Bulk::LOCK_OPTION,
+		Send_Hold::OPTION,
+		Runner::LOCK_OPTION,
+		Runner::TOKEN_OPTION,
 		Folders::OPTION,
 		Scanner::OPTION,
 		Scanner::LOCK_OPTION,
@@ -295,6 +300,10 @@ class Lifecycle {
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
 			as_unschedule_all_actions( '', array(), Optimizer::GROUP );
 		}
+
+		/* A runner on its way finds no handler once the plugin is off, and the next one starts with it on again. */
+		Runner::forget();
+		Send_Hold::forget();
 	}
 
 	/**

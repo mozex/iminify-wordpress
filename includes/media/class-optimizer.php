@@ -82,6 +82,16 @@ class Optimizer {
 	const PRIORITY_LATER = 15;
 
 	/**
+	 * The priority of every step that collects or cleans up after a group (its
+	 * check, its delete, an alt text's check) and of the bulk run's feeder: ahead
+	 * of every send, in both lanes and ahead of other plugins' work at Action
+	 * Scheduler's default of 10, so a group the service has finished is written
+	 * back before anything new goes out. Its image is already counted, its files
+	 * are waiting, and while they wait the service turns new groups away.
+	 */
+	const PRIORITY_COLLECT = 3;
+
+	/**
 	 * Tries for a call that failed on the way (the service out of reach, or a 5xx) before the attachment shows the error.
 	 */
 	const MAX_ATTEMPTS = 6;
@@ -562,6 +572,17 @@ class Optimizer {
 			return;
 		}
 
+		/* Nor does a queue the service just said is full: the image waits for the hold's end, as it would have after its own refusal. */
+		$held = Send_Hold::until();
+
+		if ( null !== $held ) {
+			if ( ! self::pending( self::OPTIMIZE_HOOK, array( $attachment, $trigger ) ) ) {
+				as_schedule_single_action( $held, self::OPTIMIZE_HOOK, array( $attachment, $trigger ), self::GROUP, false, self::priority( $attachment ) );
+			}
+
+			return;
+		}
+
 		$site = Site_Record::cached() ?? Site_Record::fetch();
 
 		if ( ! is_array( $site ) ) {
@@ -967,7 +988,7 @@ class Optimizer {
 		$deleted = $client->delete_group( $group );
 
 		if ( is_wp_error( $deleted ) && ! in_array( $deleted->get_error_code(), array( 'not_found', 'http_404' ), true ) && (int) $tries + 1 < self::MAX_DELETE_TRIES ) {
-			as_schedule_single_action( time() + 5 * MINUTE_IN_SECONDS, self::DELETE_GROUP_HOOK, array( $group, (int) $tries + 1 ), self::GROUP );
+			as_schedule_single_action( time() + 5 * MINUTE_IN_SECONDS, self::DELETE_GROUP_HOOK, array( $group, (int) $tries + 1 ), self::GROUP, false, self::PRIORITY_COLLECT );
 		}
 	}
 
@@ -1262,7 +1283,7 @@ class Optimizer {
 		);
 
 		if ( ! self::pending( $hook, $args ) ) {
-			as_schedule_single_action( time() + $seconds, $hook, $args, self::GROUP, false, self::priority( $attachment ) );
+			as_schedule_single_action( time() + $seconds, $hook, $args, self::GROUP, false, self::CHECK_HOOK === $hook ? self::PRIORITY_COLLECT : self::priority( $attachment ) );
 		}
 	}
 
@@ -1315,7 +1336,7 @@ class Optimizer {
 		as_unschedule_all_actions( self::CHECK_HOOK, array( $attachment ), self::GROUP );
 
 		if ( '' !== $group ) {
-			as_schedule_single_action( time(), self::DELETE_GROUP_HOOK, array( $group, 0 ), self::GROUP );
+			as_schedule_single_action( time(), self::DELETE_GROUP_HOOK, array( $group, 0 ), self::GROUP, false, self::PRIORITY_COLLECT );
 		}
 	}
 
