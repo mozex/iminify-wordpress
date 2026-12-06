@@ -169,7 +169,11 @@ class RunnerTest extends WP_UnitTestCase {
 
 		/* The bulk page and the shell wait for the hold's end, not a second at a time on sends they may not take. */
 		$wait = new ReflectionMethod( Bulk::class, 'until_due' );
-		$wait->setAccessible( true );
+
+		/* PHP before 8.1 calls a protected method only once allowed to; 8.5 deprecates asking. */
+		if ( PHP_VERSION_ID < 80100 ) {
+			$wait->setAccessible( true );
+		}
 		$this->assertEqualsWithDelta( $until - time(), $wait->invoke( null, null ), 1 );
 
 		/* Once it ends, the send is due for every runner again. */
