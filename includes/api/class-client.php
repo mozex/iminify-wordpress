@@ -37,6 +37,35 @@ class Client {
 	const TRANSFER_TIMEOUT = 120;
 
 	/**
+	 * The option keeping the requests a minute the account allows, as Iminify's
+	 * last answer gave it (`X-RateLimit-Limit`), which spaces the looks at groups.
+	 */
+	const LIMIT_OPTION = 'iminify_request_limit';
+
+	/**
+	 * The requests a minute the account allows, from Iminify's last answer, or null before one gave it.
+	 */
+	public static function request_limit(): ?int {
+		$limit = (int) get_option( self::LIMIT_OPTION, 0 );
+
+		return $limit > 0 ? $limit : null;
+	}
+
+	/**
+	 * Keeps the requests a minute an answer gives, written only when it changes.
+	 *
+	 * @param string|string[] $header The `X-RateLimit-Limit` header's value.
+	 */
+	protected static function note_limit( $header ): void {
+		$value = is_array( $header ) ? (string) reset( $header ) : (string) $header;
+		$limit = ctype_digit( $value ) ? (int) $value : 0;
+
+		if ( $limit > 0 && self::request_limit() !== $limit ) {
+			update_option( self::LIMIT_OPTION, $limit, false );
+		}
+	}
+
+	/**
 	 * The site key, or null for the calls that connect a site.
 	 *
 	 * @var string|null
@@ -433,6 +462,10 @@ class Client {
 		}
 
 		$response = wp_remote_request( $url, $args );
+
+		if ( ! is_wp_error( $response ) ) {
+			self::note_limit( wp_remote_retrieve_header( $response, 'x-ratelimit-limit' ) );
+		}
 
 		if ( isset( $options['save_to'] ) ) {
 			return $this->read_saved( $response, $options['save_to'] );

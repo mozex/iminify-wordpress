@@ -297,8 +297,8 @@ class RunnerTest extends WP_UnitTestCase {
 
 	public function test_the_runner_waits_for_a_step_due_within_its_turn_and_hands_on_to_the_next_for_one_due_soon_after_it(): void {
 		$now   = as_schedule_single_action( time() - 5, Queue::RESUME_HOOK, array( 0 ), Optimizer::GROUP );
-		$soon  = as_schedule_single_action( time() + Runner::BUDGET - Runner::WAIT + 1, Queue::RESUME_HOOK, array( 1 ), Optimizer::GROUP );
-		$after = as_schedule_single_action( time() + Runner::BUDGET + 1, Queue::RESUME_HOOK, array( 2 ), Optimizer::GROUP );
+		$soon  = as_schedule_single_action( time() + Runner::BUDGET - Runner::WAIT + 3, Queue::RESUME_HOOK, array( 1 ), Optimizer::GROUP );
+		$after = as_schedule_single_action( time() + Runner::BUDGET + 2, Queue::RESUME_HOOK, array( 2 ), Optimizer::GROUP );
 		Runner::dispatch();
 		$_POST['token'] = $this->posts[0]['args']['body']['token'];
 

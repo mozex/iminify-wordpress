@@ -11,6 +11,7 @@ use Iminify\WordPress\Admin\State;
 use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Compat\Offload_Media;
+use Iminify\WordPress\Folders\Table;
 use Iminify\WordPress\Local_Settings;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Reasons;
@@ -102,8 +103,8 @@ class Optimizer {
 	/**
 	 * Seconds until the next look at a library image's group still being made.
 	 * While Iminify is making its files (some ended, the rest queued or being
-	 * made), the next look comes in `FIRST_CHECK`, since the rest follow within
-	 * seconds; otherwise (none made yet while Iminify works on others, or a
+	 * made), the next look comes in `look_every()` (5 s, more on a small
+	 * allowance), since the rest follow within seconds; otherwise (none made yet while Iminify works on others, or a
 	 * status this version doesn't know) the looks ease from 10 s to a minute as
 	 * the group waits, as they always did, each a request the account's requests
 	 * a minute count. The pace isn't read from the time since the group opened,
@@ -127,11 +128,33 @@ class Optimizer {
 			}
 		}
 
+		$every = self::look_every();
+
 		if ( $ended > 0 && $going > 0 && count( $outputs ) === $ended + $going ) {
+			return $every;
+		}
+
+		return max( $every, (int) min( MINUTE_IN_SECONDS, 10 + max( 0, time() - $opened ) / 6 ) );
+	}
+
+	/**
+	 * The fewest seconds between looks at a library group: `FIRST_CHECK`, or more
+	 * when the groups on their way, both pipelines', would otherwise spend over
+	 * half the requests a minute the account allows (Iminify's own figure, kept
+	 * from its answers), since Iminify makes the files of every group on its way
+	 * in turn and a group can read part made for most of its stay. The opens and
+	 * sends keep the other half.
+	 */
+	public static function look_every(): int {
+		$limit = Client::request_limit();
+
+		if ( null === $limit ) {
 			return self::FIRST_CHECK;
 		}
 
-		return (int) min( MINUTE_IN_SECONDS, 10 + max( 0, time() - $opened ) / 6 );
+		$groups = Records::count_with_status( array( Records::WAITING ) ) + Table::count_anywhere( array( Records::WAITING ) );
+
+		return max( self::FIRST_CHECK, (int) ceil( MINUTE_IN_SECONDS * $groups / max( 1, $limit / 2 ) ) );
 	}
 
 	/**
@@ -1090,7 +1113,7 @@ class Optimizer {
 		}
 
 		Records::update( $attachment, array( 'group' => array_merge( $group, array( 'sent' => ! is_wp_error( $sent ) ) ) ) );
-		self::later( $attachment, self::CHECK_HOOK, array( $attachment ), is_wp_error( $sent ) ? 0 : self::FIRST_CHECK, false );
+		self::later( $attachment, self::CHECK_HOOK, array( $attachment ), is_wp_error( $sent ) ? 0 : self::look_every(), false );
 	}
 
 	/**

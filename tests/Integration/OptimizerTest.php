@@ -7,6 +7,7 @@
 
 namespace Iminify\WordPress\Tests\Integration;
 
+use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Local_Settings;
 use Iminify\WordPress\Media\Alt_Text;
@@ -594,6 +595,13 @@ class OptimizerTest extends WP_UnitTestCase {
 		$this->check_after( $id, 42 );
 
 		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* On a small allowance the looks spread out so they spend at most half of it: 12 requests a minute leave one look every 10 s for the one group on its way. */
+		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ), array( 'X-RateLimit-Limit' => '12' ) );
+		$this->check_after( $id, 42 );
+
+		$this->assertSame( 12, Client::request_limit() );
+		$this->assertEqualsWithDelta( time() + 10, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
 
 		/* Every file read as made while the group isn't finished (a status this version doesn't know, say): the looks ease off rather than come every few seconds. */
 		foreach ( array_keys( $answer['outputs'] ) as $index ) {

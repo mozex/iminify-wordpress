@@ -84,6 +84,7 @@ class Lifecycle {
 		Bulk::LOCK_OPTION,
 		Bulk::SHELL_OPTION,
 		Send_Hold::OPTION,
+		Client::LIMIT_OPTION,
 		Runner::LOCK_OPTION,
 		Runner::TOKEN_OPTION,
 		Folders::OPTION,
