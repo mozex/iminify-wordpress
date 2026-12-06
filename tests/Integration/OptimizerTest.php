@@ -7,6 +7,7 @@
 
 namespace Iminify\WordPress\Tests\Integration;
 
+use ActionScheduler;
 use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Local_Settings;
@@ -575,6 +576,8 @@ class OptimizerTest extends WP_UnitTestCase {
 	}
 
 	public function test_a_group_is_checked_soon_after_its_source_goes_and_often_while_it_is_young(): void {
+		global $wpdb;
+
 		$id = $this->attachment();
 
 		Optimizer::optimize( $id, Optimizer::BULK );
@@ -608,6 +611,32 @@ class OptimizerTest extends WP_UnitTestCase {
 
 		$this->assertSame( 12, Client::request_limit() );
 		$this->assertEqualsWithDelta( time() + 10, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* Run as Action Scheduler runs it, the group's own check counts too: two groups, one look every 20 s. */
+		$row = (int) ( as_get_scheduled_actions(
+			array(
+				'hook'   => Optimizer::CHECK_HOOK,
+				'args'   => array( $id ),
+				'status' => 'pending',
+			),
+			'ids'
+		)[0] ?? 0 );
+		$this->assertGreaterThan( 0, $row );
+		$wpdb->update( $wpdb->prefix . 'actionscheduler_actions', array( 'status' => 'in-progress' ), array( 'action_id' => $row ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- marks the check running, as Action Scheduler's runner does before it runs one.
+		$this->assertSame( 'in-progress', ActionScheduler::store()->get_status( (string) $row ) );
+
+		Optimizer::check( $id );
+
+		/* as_next_scheduled_action() answers true while a check runs, so the next one's time is read from its own row. */
+		$next = as_get_scheduled_actions(
+			array(
+				'hook'   => Optimizer::CHECK_HOOK,
+				'args'   => array( $id ),
+				'status' => 'pending',
+			)
+		);
+		$this->assertCount( 1, $next );
+		$this->assertEqualsWithDelta( time() + 20, reset( $next )->get_schedule()->get_date()->getTimestamp(), 1 );
 
 		/* Every file read as made while the group isn't finished (a status this version doesn't know, say): the looks ease off rather than come every few seconds. */
 		foreach ( array_keys( $answer['outputs'] ) as $index ) {
