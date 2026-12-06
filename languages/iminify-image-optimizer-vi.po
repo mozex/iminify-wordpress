@@ -95,7 +95,7 @@ msgid "The bulk page needs JavaScript."
 msgstr "Trang Tối ưu hóa hàng loạt cần JavaScript."
 
 #: includes/admin/class-folders-controller.php:121
-#: includes/class-cli.php:342
+#: includes/class-cli.php:347
 msgid "That folder isn't in the list."
 msgstr "Thư mục đó không có trong danh sách."
 
@@ -238,7 +238,7 @@ msgstr "Thiếu định dạng"
 
 #: includes/admin/class-media-view.php:578
 #: assets/build/bulk.js:2
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 #: assets/build/folders.js:4
 #: assets/build/folders.js:6
 msgctxt "images, over a count or as a filter"
@@ -433,7 +433,7 @@ msgstr "Bản chuyển đổi"
 
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "Viết văn bản thay thế bằng AI"
@@ -483,12 +483,12 @@ msgid "Delete this image's WebP and AVIF copies? Its pages go back to serving th
 msgstr "Xóa các bản chuyển đổi WebP và AVIF của ảnh này? Các trang dùng ảnh sẽ quay lại phân phát tệp JPEG hoặc PNG."
 
 #: includes/admin/class-media-view.php:1288
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 msgid "Make the missing formats"
 msgstr "Tạo các định dạng còn thiếu"
 
 #: includes/admin/class-media-view.php:1292
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Make the missing sizes"
 msgstr "Tạo các kích thước còn thiếu"
 
@@ -614,10 +614,10 @@ msgstr "Chỉ trang web thuộc một mạng mà plugin được kích hoạt m�
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:144
+#: includes/folders/class-optimizer.php:145
 #: includes/media/class-alt-text.php:238
-#: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:300
+#: includes/media/class-bulk.php:268
+#: includes/media/class-optimizer.php:301
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Trang web này chưa được kết nối với Iminify."
@@ -972,194 +972,194 @@ msgstr "Không thể đọc trang: trang web không phản hồi trình quét. H
 msgid "The page answered %d instead of the page, so it couldn't be read. Check the address and scan again."
 msgstr "Trang trả về mã %d thay vì nội dung trang, nên không thể đọc được. Hãy kiểm tra địa chỉ và quét lại."
 
-#: includes/class-cli.php:107
+#: includes/class-cli.php:112
 msgid "Pass --others alone, or with the attachments to optimize again."
 msgstr "Hãy dùng --others riêng, hoặc kèm các tệp đính kèm cần tối ưu hóa lại."
 
-#: includes/class-cli.php:117
+#: includes/class-cli.php:122
 msgid "The folders' files go all at once: pass --folders alone, or with --failed."
 msgstr "Các tệp trong thư mục được xử lý cùng lúc: hãy dùng --folders riêng, hoặc kèm --failed."
 
-#: includes/class-cli.php:126
+#: includes/class-cli.php:131
 msgid "Name the attachments, or pass --all or --failed."
 msgstr "Hãy chỉ định các tệp đính kèm, hoặc dùng --all hay --failed."
 
-#: includes/class-cli.php:169
+#: includes/class-cli.php:174
 msgid "The folders' files go all at once: pass --folders alone."
 msgstr "Các tệp trong thư mục được xử lý cùng lúc: hãy dùng --folders riêng."
 
-#: includes/class-cli.php:172
+#: includes/class-cli.php:177
 msgid "Put every optimized file in your folders back as it was?"
 msgstr "Đưa mọi tệp đã tối ưu hóa trong thư mục của bạn về như cũ?"
 
-#: includes/class-cli.php:181
-#: includes/class-cli.php:275
+#: includes/class-cli.php:186
+#: includes/class-cli.php:280
 msgid "Name the attachments, or pass --all."
 msgstr "Hãy chỉ định các tệp đính kèm, hoặc dùng --all."
 
-#: includes/class-cli.php:185
+#: includes/class-cli.php:190
 msgid "Put every optimized image back as it was uploaded?"
 msgstr "Đưa mọi ảnh đã tối ưu hóa về như lúc tải lên?"
 
 #. translators: 1: formats, 2: sizes, the two words the command takes as they are typed.
-#: includes/class-cli.php:231
+#: includes/class-cli.php:236
 #, php-format
 msgid "Say what to make: %1$s or %2$s."
 msgstr "Hãy cho biết cần tạo gì: %1$s hoặc %2$s."
 
-#: includes/class-cli.php:321
+#: includes/class-cli.php:326
 msgid "On a network, other folders are chosen on the main site: add --url with its address."
 msgstr "Trong một mạng, các thư mục khác được chọn ở trang web chính: hãy thêm --url với địa chỉ của trang web đó."
 
-#: includes/class-cli.php:328
+#: includes/class-cli.php:333
 msgid "Name the folder, relative to wp-content."
 msgstr "Hãy chỉ định thư mục, tính từ wp-content."
 
 #. translators: 1: how many images were found, 2: how many are new, 3: how many changed.
-#: includes/class-cli.php:361
+#: includes/class-cli.php:366
 #, php-format
 msgid "Found %1$s image: %2$s new, %3$s changed."
 msgid_plural "Found %1$s images: %2$s new, %3$s changed."
 msgstr[0] "Tìm thấy %1$s ảnh: %2$s mới, %3$s đã thay đổi."
 
-#: includes/class-cli.php:399
-#: includes/class-cli.php:428
+#: includes/class-cli.php:404
+#: includes/class-cli.php:433
 msgid "No bulk run is going."
 msgstr "Không có lượt chạy hàng loạt nào đang diễn ra."
 
-#: includes/class-cli.php:432
+#: includes/class-cli.php:437
 msgid "Stopped."
 msgstr "Đã dừng."
 
-#: includes/class-cli.php:497
+#: includes/class-cli.php:502
 msgid "The run goes on in the background. See how far it got with: wp iminify status"
 msgstr "Lượt chạy tiếp tục trong nền. Xem tiến độ bằng lệnh: wp iminify status"
 
-#: includes/class-cli.php:518
+#: includes/class-cli.php:523
 msgid "Bulk run"
 msgstr "Chạy hàng loạt"
 
 #. translators: %s: the date and time the alt texts come back.
-#: includes/class-cli.php:612
+#: includes/class-cli.php:672
 #, php-format
 msgid "The account's AI alt texts for the day are used up. The run goes on in the background when they come back on %s."
 msgstr "Tài khoản đã dùng hết lượt văn bản thay thế AI trong ngày. Lượt chạy sẽ tiếp tục trong nền khi có lượt mới vào %s."
 
-#: includes/class-cli.php:620
-#: includes/class-cli.php:647
+#: includes/class-cli.php:680
+#: includes/class-cli.php:707
 msgid "The run waits for this site's connection to Iminify, and goes on in the background once it works."
 msgstr "Lượt chạy đang chờ kết nối của trang web này với Iminify, và sẽ tiếp tục trong nền khi kết nối hoạt động."
 
-#: includes/class-cli.php:628
+#: includes/class-cli.php:688
 msgid "The run goes on in the background once it stops."
 msgstr "Lượt chạy sẽ tiếp tục trong nền khi plugin đó ngừng hoạt động."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/class-cli.php:639
+#: includes/class-cli.php:699
 #, php-format
 msgid "The account's images for the day are used up. The run goes on in the background when the next batch opens on %s."
 msgstr "Tài khoản đã dùng hết số ảnh trong ngày. Lượt chạy sẽ tiếp tục trong nền khi đợt tiếp theo mở vào %s."
 
-#: includes/class-cli.php:661
+#: includes/class-cli.php:721
 msgid "The run was stopped."
 msgstr "Lượt chạy đã bị dừng."
 
-#: includes/class-cli.php:668
+#: includes/class-cli.php:728
 msgid "The run paused: the server is low on disk space. Free some up, then run: wp iminify run"
 msgstr "Lượt chạy đã tạm dừng: máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi chạy: wp iminify run"
 
-#: includes/class-cli.php:671
+#: includes/class-cli.php:731
 msgid "The run was paused. Carry on with: wp iminify run"
 msgstr "Lượt chạy đã tạm dừng. Tiếp tục bằng lệnh: wp iminify run"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:680
+#: includes/class-cli.php:740
 #, php-format
 msgid "%s image couldn't be restored. Its panel in the media library says why."
 msgid_plural "%s images couldn't be restored. Their panels in the media library say why."
 msgstr[0] "Không thể khôi phục %s ảnh. Lý do được ghi trong khung của ảnh ở thư viện media."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:690
-#: assets/build/bulk.js:27
+#: includes/class-cli.php:750
+#: assets/build/bulk.js:29
 #, php-format,js-format
 msgid "%s image was left as it is: another plugin converted it to WebP or AVIF, and only that plugin can put its original back."
 msgid_plural "%s images were left as they are: other plugins converted them to WebP or AVIF, and only those plugins can put their originals back."
 msgstr[0] "%s ảnh được giữ nguyên: plugin khác đã chuyển đổi ảnh sang WebP hoặc AVIF, và chỉ plugin đã chuyển đổi mới đưa được bản gốc trở lại."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:698
-#: assets/build/bulk.js:29
+#: includes/class-cli.php:758
+#: assets/build/bulk.js:31
 #, php-format,js-format
 msgid "%s image was left as the other plugin made it: its original is gone, too large to send, or only that plugin can put it back. Its panel in the media library says which."
 msgid_plural "%s images were left as the other plugins made them: their originals are gone, too large to send, or only those plugins can put them back. Their panels in the media library say which."
 msgstr[0] "%s ảnh được giữ nguyên như plugin khác đã tạo: bản gốc không còn, quá lớn để gửi, hoặc chỉ plugin đã tạo ra ảnh mới đưa được bản gốc trở lại. Khung của ảnh trong thư viện media cho biết lý do cụ thể."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:706
-#: assets/build/bulk.js:28
+#: includes/class-cli.php:766
+#: assets/build/bulk.js:30
 #, php-format,js-format
 msgid "%s image was left as it is: it shares its files with another attachment, or has alt text by now."
 msgid_plural "%s images were left as they are: they share their files with another attachment, or have alt text by now."
 msgstr[0] "%s ảnh được giữ nguyên: ảnh dùng chung tệp với một tệp đính kèm khác, hoặc giờ đã có văn bản thay thế."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:714
-#: assets/build/bulk.js:30
+#: includes/class-cli.php:774
+#: assets/build/bulk.js:32
 #, php-format,js-format
 msgid "%s image has no original to go from, or changed since it was optimized, so nothing was made for it."
 msgid_plural "%s images have no original to go from, or changed since they were optimized, so nothing was made for them."
 msgstr[0] "%s ảnh không có bản gốc để làm nguồn, hoặc đã thay đổi kể từ khi được tối ưu hóa, nên không có gì được tạo thêm."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:724
+#: includes/class-cli.php:784
 #, php-format
 msgid "%s file restored."
 msgid_plural "%s files restored."
 msgstr[0] "Đã khôi phục %s tệp."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:726
+#: includes/class-cli.php:786
 #, php-format
 msgid "%s file sent to Iminify."
 msgid_plural "%s files sent to Iminify."
 msgstr[0] "Đã gửi %s tệp tới Iminify."
 
 #. translators: 1: how many files are optimized, 2: how many the folders have, 3: how many failed.
-#: includes/class-cli.php:731
+#: includes/class-cli.php:791
 #, php-format
 msgid "Your folders have %1$s of %2$s file optimized, %3$s failed."
 msgid_plural "Your folders have %1$s of %2$s files optimized, %3$s failed."
 msgstr[0] "Thư mục của bạn: đã tối ưu hóa %1$s trên %2$s tệp, %3$s không thành công."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:744
+#: includes/class-cli.php:804
 #, php-format
 msgid "%s image restored."
 msgid_plural "%s images restored."
 msgstr[0] "Đã khôi phục %s ảnh."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:746
+#: includes/class-cli.php:806
 #, php-format
 msgid "%s image sent to Iminify."
 msgid_plural "%s images sent to Iminify."
 msgstr[0] "Đã gửi %s ảnh tới Iminify."
 
 #. translators: 1: how many images are optimized, 2: how many the library has, 3: how many failed.
-#: includes/class-cli.php:751
+#: includes/class-cli.php:811
 #, php-format
 msgid "The library has %1$s of %2$s image optimized, %3$s failed."
 msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
 msgstr[0] "Thư viện: đã tối ưu hóa %1$s trên %2$s ảnh, %3$s không thành công."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:799
+#: includes/class-cli.php:860
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s không phải là tệp đính kèm."
 
-#: includes/class-cli.php:820
+#: includes/class-cli.php:881
 msgid "This account can't run bulk commands."
 msgstr "Tài khoản này không thể chạy lệnh hàng loạt."
 
@@ -1375,7 +1375,7 @@ msgstr "Không thể dùng kết nối này nữa: kết nối đã hết hạn,
 
 #: includes/class-messages.php:162
 #: includes/media/class-alt-text.php:242
-#: includes/media/class-bulk.php:263
+#: includes/media/class-bulk.php:284
 msgid "AI alt text is off for this site. Turn it on in the plugin's settings first."
 msgstr "Văn bản thay thế AI đang tắt cho trang web này. Hãy bật trong cài đặt của plugin trước."
 
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Chưa tối ưu hóa: máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi tối ưu hóa ảnh này."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:350
+#: includes/media/class-optimizer.php:351
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Chưa gửi: PHP trên máy chủ này không mở được tệp zip. Hãy nhờ nhà cung cấp hosting bật extension zip của PHP."
 
@@ -1682,30 +1682,30 @@ msgstr "Thư mục đó đã có trong danh sách, nằm bên trong %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Danh sách đã chứa số thư mục tối đa. Hãy xóa bớt một thư mục, hoặc chọn thư mục chứa nhiều thư mục trong số đó."
 
-#: includes/folders/class-optimizer.php:152
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:153
+#: includes/media/class-optimizer.php:309
 msgid "Update the Iminify plugin first."
 msgstr "Hãy cập nhật plugin Iminify trước."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:162
-#: includes/media/class-optimizer.php:318
+#: includes/folders/class-optimizer.php:163
+#: includes/media/class-optimizer.php:319
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Tài khoản của bạn đã dùng hết số ảnh trong ngày. Đợt tiếp theo mở vào %s."
 
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:330
-#: includes/media/class-optimizer.php:345
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:331
+#: includes/media/class-optimizer.php:346
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi tối ưu hóa ảnh này."
 
-#: includes/folders/class-optimizer.php:177
-#: includes/media/class-optimizer.php:326
+#: includes/folders/class-optimizer.php:178
+#: includes/media/class-optimizer.php:327
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Không có bản gốc nào của ảnh này được giữ lại, nên không thể tối ưu hóa lại."
 
-#: includes/folders/class-optimizer.php:183
+#: includes/folders/class-optimizer.php:184
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Ảnh này quá lớn để gửi: vượt quá dung lượng tệp mà gói của bạn cho phép, hoặc vượt quá bộ nhớ mà máy chủ này có thể xử lý."
 
@@ -1713,67 +1713,67 @@ msgstr "Ảnh này quá lớn để gửi: vượt quá dung lượng tệp mà 
 msgid "This image already has alt text, or its text is on the way."
 msgstr "Ảnh này đã có văn bản thay thế, hoặc văn bản đang được viết."
 
-#: includes/media/class-bulk.php:224
+#: includes/media/class-bulk.php:245
 msgid "A bulk run is already going. Stop it first."
 msgstr "Một lượt chạy hàng loạt đang diễn ra. Hãy dừng lượt đó trước."
 
-#: includes/media/class-bulk.php:229
+#: includes/media/class-bulk.php:250
 msgid "The files in other folders are optimized, sent again or restored, all of them at once."
 msgstr "Các tệp trong thư mục khác được tối ưu hóa, gửi lại hoặc khôi phục, tất cả cùng một lúc."
 
-#: includes/media/class-bulk.php:233
+#: includes/media/class-bulk.php:254
 msgid "Iminify is still looking through your folders. Start again once it has finished."
 msgstr "Iminify vẫn đang rà soát các thư mục của bạn. Hãy bắt đầu lại khi việc rà soát hoàn tất."
 
-#: includes/media/class-bulk.php:251
+#: includes/media/class-bulk.php:272
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi bắt đầu lại."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1353
 msgid "Choose a folder first."
 msgstr "Hãy chọn một thư mục trước."
 
-#: includes/media/class-bulk.php:1247
+#: includes/media/class-bulk.php:1358
 msgid "No optimized file is left to restore in your folders."
 msgstr "Không còn tệp đã tối ưu hóa nào trong thư mục của bạn để khôi phục."
 
-#: includes/media/class-bulk.php:1249
+#: includes/media/class-bulk.php:1360
 msgid "No file in your folders failed."
 msgstr "Không có tệp nào trong thư mục của bạn xử lý không thành công."
 
-#: includes/media/class-bulk.php:1251
+#: includes/media/class-bulk.php:1362
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Mọi tệp trong thư mục của bạn đã được tối ưu hóa hoặc đang được xử lý."
 
-#: includes/media/class-bulk.php:1256
+#: includes/media/class-bulk.php:1367
 msgid "No optimized image is left to restore."
 msgstr "Không còn ảnh đã tối ưu hóa nào để khôi phục."
 
-#: includes/media/class-bulk.php:1260
+#: includes/media/class-bulk.php:1371
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Không có ảnh nào do plugin khác tối ưu hóa còn bản gốc để tối ưu hóa lại."
 
-#: includes/media/class-bulk.php:1264
+#: includes/media/class-bulk.php:1375
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Mọi ảnh đều đã có văn bản thay thế, hoặc văn bản đang được viết."
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Không có ảnh đã tối ưu hóa nào thiếu thứ mà trang web của bạn hiện yêu cầu."
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "Every image is already optimized or on its way."
 msgstr "Mọi ảnh đều đã được tối ưu hóa hoặc đang được xử lý."
 
-#: includes/media/class-optimizer.php:229
+#: includes/media/class-optimizer.php:230
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Ảnh này đã thay đổi kể từ khi Iminify tối ưu hóa, nên hãy tối ưu hóa lại ảnh."
 
-#: includes/media/class-optimizer.php:233
+#: includes/media/class-optimizer.php:234
 msgid "This image lacks nothing your site asks for now."
 msgstr "Ảnh này không thiếu thứ gì mà trang web của bạn hiện yêu cầu."
 
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:341
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Bản gốc của ảnh này quá lớn để gửi: vượt quá dung lượng tệp mà gói của bạn cho phép, hoặc vượt quá bộ nhớ mà máy chủ này có thể xử lý."
 
@@ -1964,7 +1964,7 @@ msgid "Connect this site to Iminify to audit its pages."
 msgstr "Hãy kết nối trang web này với Iminify để kiểm tra các trang."
 
 #: assets/build/audit.js:2
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Go to the settings"
 msgstr "Đi tới cài đặt"
 
@@ -2525,257 +2525,257 @@ msgstr "Tài khoản của bạn đã dùng hết lượt văn bản thay thế 
 msgid "Iminify is busy with the images already sent. The run sends more at %s."
 msgstr "Iminify đang bận xử lý các ảnh đã gửi. Lượt chạy sẽ gửi thêm vào %s."
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "Keep this page open: the images go out while it is."
 msgstr "Hãy giữ trang này mở: ảnh chỉ được gửi đi khi trang còn mở."
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "The run goes on in the background, so you can leave this page."
 msgstr "Lượt chạy tiếp tục trong nền, nên bạn có thể rời khỏi trang này."
 
 #. translators: %s: what Site Health's loopback check found.
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #, js-format
 msgid "Site Health says: %s"
 msgstr "Tình trạng website cho biết: %s"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "If this site asks for a password before it opens, put that user name and password in wp-config.php so its scheduled tasks can reach it:"
 msgstr "Nếu trang web này yêu cầu mật khẩu trước khi mở, hãy đặt tên người dùng và mật khẩu đó vào wp-config.php để các tác vụ theo lịch có thể truy cập trang web:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open instead, or carry it on from the shell:"
 msgstr "Thay vào đó, hãy chạy khi trang này còn mở, hoặc tiếp tục từ dòng lệnh:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open"
 msgstr "Chạy khi trang này còn mở"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #: assets/build/settings.js:9
 msgid "Compare the plans"
 msgstr "So sánh các gói"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Connect this site to Iminify to optimize its images."
 msgstr "Hãy kết nối trang web này với Iminify để tối ưu hóa ảnh."
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "The server is low on disk space, so nothing is optimized until some is freed."
 msgstr "Máy chủ sắp hết dung lượng ổ đĩa, nên không có ảnh nào được tối ưu hóa cho đến khi giải phóng bớt dung lượng."
 
-#: assets/build/bulk.js:17
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:19
+#: assets/build/bulk.js:22
 msgid "Optimize the library"
 msgstr "Tối ưu hóa thư viện"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:18
+#: assets/build/bulk.js:20
 #, js-format
 msgid "%s image is not optimized yet."
 msgid_plural "%s images are not optimized yet."
 msgstr[0] "%s ảnh chưa được tối ưu hóa."
 
 #. translators: 1: the disk space the backups need, such as "120 MB", 2: the free space.
-#: assets/build/bulk.js:19
+#: assets/build/bulk.js:21
 #, js-format
 msgid "Their backups need about %1$s of disk space (%2$s free)."
 msgstr "Bản sao lưu của các ảnh này cần khoảng %1$s dung lượng ổ đĩa (còn trống %2$s)."
 
 #. translators: %s: the disk space the backups need, such as "120 MB".
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:22
 #, js-format
 msgid "Their backups need about %s of disk space."
 msgstr "Bản sao lưu của các ảnh này cần khoảng %s dung lượng ổ đĩa."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 #, js-format
 msgid "Send the %s failed image again"
 msgid_plural "Send the %s failed images again"
 msgstr[0] "Gửi lại %s ảnh bị lỗi"
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Nothing to optimize yet."
 msgstr "Chưa có gì để tối ưu hóa."
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Every image is optimized or on its way."
 msgstr "Mọi ảnh đều đã được tối ưu hóa hoặc đang được xử lý."
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "No image is waiting to be optimized."
 msgstr "Không có ảnh nào đang chờ tối ưu hóa."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 #, js-format
 msgid "%s image was restored, and stays as it is: a run never takes an image someone put back. Optimize it again from its panel in the media library."
 msgid_plural "%s images were restored, and stay as they are: a run never takes an image someone put back. Optimize one again from its panel in the media library."
 msgstr[0] "%s ảnh đã được khôi phục và được giữ nguyên: lượt chạy không bao giờ xử lý ảnh mà ai đó đã đưa trở lại. Hãy tối ưu hóa lại ảnh từ khung của ảnh trong thư viện media."
 
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 msgid "Missing files"
 msgstr "Thiếu tệp"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 #, js-format
 msgid "%s optimized image lacks a format your site asks for now."
 msgid_plural "%s optimized images lack a format your site asks for now."
 msgstr[0] "%s ảnh đã tối ưu hóa thiếu một định dạng mà trang web của bạn hiện yêu cầu."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 #, js-format
 msgid "%s optimized image may lack a size your site makes now."
 msgid_plural "%s optimized images may lack a size your site makes now."
 msgstr[0] "%s ảnh đã tối ưu hóa có thể thiếu một kích thước mà trang web của bạn hiện tạo ra."
 
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Alt text"
 msgstr "Văn bản thay thế"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #, js-format
 msgid "%s image has no alt text."
 msgid_plural "%s images have no alt text."
 msgstr[0] "%s ảnh chưa có văn bản thay thế."
 
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 msgid "Send a small copy of each of these images to write its alt text? Each counts as one of your AI alt texts for the day, and an alt text someone wrote is never replaced."
 msgstr "Gửi một bản thu nhỏ của từng ảnh này để viết văn bản thay thế? Mỗi ảnh tính là một lượt văn bản thay thế AI trong ngày của bạn, và văn bản thay thế do người viết sẽ không bao giờ bị ghi đè."
 
 #. translators: %s: how many AI alt texts are left today.
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 #, js-format
 msgid "%s AI alt text left today."
 msgid_plural "%s AI alt texts left today."
 msgstr[0] "Còn %s lượt văn bản thay thế AI hôm nay."
 
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 msgid "Send these images again to make what they lack? Each counts as one more image, and keeps its other files unless Iminify makes them smaller."
 msgstr "Gửi lại các ảnh này để tạo phần còn thiếu? Mỗi ảnh tính thêm một ảnh, và các tệp khác của ảnh được giữ nguyên trừ khi Iminify làm chúng nhỏ hơn."
 
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 msgid "Optimize them again from their originals"
 msgstr "Tối ưu hóa lại từ bản gốc"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 #, js-format
 msgid "%s image another plugin optimized kept its original. Iminify can optimize it again from that original and keep its own backup of it. The original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgid_plural "%s images other plugins optimized kept their originals. Iminify can optimize them again from those originals and keep its own backup of each. Each original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgstr[0] "%s ảnh do plugin khác tối ưu hóa vẫn còn bản gốc. Iminify có thể tối ưu hóa lại từ bản gốc đó và giữ bản sao lưu riêng của từng bản gốc. Bản gốc được đưa trở lại trước, trừ khi ảnh đã được chuyển đổi sang WebP hoặc AVIF: khi đó các tệp của ảnh được tạo lại ở định dạng đó, với cùng tên tệp."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Optimize these images again from their originals? Each counts as one more image, and one whose original only its plugin can put back is left as it is."
 msgstr "Tối ưu hóa lại các ảnh này từ bản gốc? Mỗi ảnh tính thêm một ảnh, và ảnh nào có bản gốc mà chỉ plugin của nó mới đưa trở lại được sẽ được giữ nguyên."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "LiteSpeed Cache is active. Whenever WordPress makes an image's sizes again (Regenerate Thumbnails, or replacing an image), it deletes the WebP and AVIF copies beside it and puts back the old files it kept of an image it optimized, so Iminify reads that image as changed. \"Remove Original Image Backups\", under LiteSpeed Cache, Image Optimization, stops it putting old files back."
 msgstr "LiteSpeed Cache đang hoạt động. Mỗi khi WordPress tạo lại các kích thước của một ảnh (Regenerate Thumbnails, hoặc khi thay thế ảnh), plugin này xóa các bản chuyển đổi WebP và AVIF bên cạnh ảnh và đưa trở lại các tệp cũ mà nó đã giữ của ảnh do nó tối ưu hóa, nên Iminify xem ảnh đó là đã thay đổi. Tùy chọn \"Remove Original Image Backups\", tại LiteSpeed Cache, Image Optimization, sẽ ngăn plugin đưa tệp cũ trở lại."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "In the background"
 msgstr "Trong nền"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "So you can leave this page."
 msgstr "Để bạn có thể rời khỏi trang này."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "While this page is open"
 msgstr "Khi trang này còn mở"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "For a host whose scheduled tasks don't run."
 msgstr "Dành cho hosting không chạy được các tác vụ theo lịch."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Run it"
 msgstr "Chạy"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Your plan"
 msgstr "Gói của bạn"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "all today"
 msgstr "xong trong hôm nay"
 
 #. translators: %d: how many days.
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 #, js-format
 msgid "about %d day"
 msgid_plural "about %d days"
 msgstr[0] "khoảng %d ngày"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Your plan's daily images cover them all today."
 msgstr "Số ảnh mỗi ngày của gói bạn đủ để xử lý tất cả trong hôm nay."
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "The run goes on by itself each day."
 msgstr "Lượt chạy tự tiếp tục mỗi ngày."
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "See the plans"
 msgstr "Xem các gói"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Other folders"
 msgstr "Thư mục khác"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Optimize the images in your theme and other folders outside the media library, where they are, with a backup of each."
 msgstr "Tối ưu hóa ảnh trong giao diện của bạn và các thư mục khác nằm ngoài thư viện media, ngay tại chỗ, kèm một bản sao lưu cho mỗi ảnh."
 
 #. translators: 1: how many images the folders hold, 2: how many are optimized, 3: how many aren't yet.
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 #, js-format
 msgid "%1$s image in your folders: %2$s optimized, %3$s not yet."
 msgid_plural "%1$s images in your folders: %2$s optimized, %3$s not yet."
 msgstr[0] "%1$s ảnh trong thư mục của bạn: %2$s đã tối ưu hóa, %3$s chưa."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Iminify is still looking through them."
 msgstr "Iminify vẫn đang rà soát các thư mục."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image in your folders back as it was? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "Đưa mọi ảnh đã tối ưu hóa trong thư mục của bạn về như cũ? Các bản chuyển đổi WebP và AVIF của ảnh sẽ bị xóa; bản sao lưu vẫn được giữ."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore all"
 msgstr "Khôi phục tất cả"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "See the images"
 msgstr "Xem ảnh"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Optimize them"
 msgstr "Tối ưu hóa"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Send the failed again"
 msgstr "Gửi lại các ảnh bị lỗi"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Choose folders"
 msgstr "Chọn thư mục"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore the library"
 msgstr "Khôi phục thư viện"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded, from its backup, with its sizes made again by WordPress. Do this before removing the plugin if you want your originals back in place. An image another plugin converted to WebP or AVIF stays as it is, since only that plugin can put its original back."
 msgstr "Đưa mọi ảnh đã tối ưu hóa về như lúc tải lên, từ bản sao lưu của ảnh, với các kích thước được WordPress tạo lại. Hãy làm việc này trước khi gỡ plugin nếu bạn muốn các bản gốc trở lại đúng chỗ. Ảnh nào đã được plugin khác chuyển đổi sang WebP hoặc AVIF sẽ được giữ nguyên, vì chỉ plugin đó mới đưa được bản gốc trở lại."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "Đưa mọi ảnh đã tối ưu hóa về như lúc tải lên? Các bản chuyển đổi WebP và AVIF của ảnh sẽ bị xóa; bản sao lưu vẫn được giữ."
 
@@ -3685,3 +3685,18 @@ msgstr "https://www.iminify.com/wordpress-plugin"
 #, js-format
 msgid "%1$s becomes %2$s"
 msgstr "%1$s đổi thành %2$s"
+
+#. translators: %s: how many images.
+#: includes/class-cli.php:625
+#: assets/build/bulk.js:18
+#, php-format,js-format
+msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
+msgstr[0] "Đang chờ %s ảnh đã được gửi tới Iminify. Lượt chạy sẽ gửi ảnh của mình khi Iminify xử lý xong."
+
+#. translators: %s: how many images.
+#: assets/build/bulk.js:17
+#, js-format
+msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."
+msgstr[0] "Đang chờ %s ảnh đã được gửi tới Iminify. Hãy giữ trang này mở: lượt chạy sẽ gửi ảnh của mình khi Iminify xử lý xong."

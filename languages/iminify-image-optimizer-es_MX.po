@@ -95,7 +95,7 @@ msgid "The bulk page needs JavaScript."
 msgstr "La página de optimización masiva necesita JavaScript."
 
 #: includes/admin/class-folders-controller.php:121
-#: includes/class-cli.php:342
+#: includes/class-cli.php:347
 msgid "That folder isn't in the list."
 msgstr "Esa carpeta no está en la lista."
 
@@ -238,7 +238,7 @@ msgstr "Faltan formatos"
 
 #: includes/admin/class-media-view.php:578
 #: assets/build/bulk.js:2
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 #: assets/build/folders.js:4
 #: assets/build/folders.js:6
 msgctxt "images, over a count or as a filter"
@@ -436,7 +436,7 @@ msgstr "Copias"
 
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "Escribir texto alternativo con IA"
@@ -486,12 +486,12 @@ msgid "Delete this image's WebP and AVIF copies? Its pages go back to serving th
 msgstr "¿Borrar las copias WebP y AVIF de esta imagen? Sus páginas volverán a servir el JPEG o el PNG."
 
 #: includes/admin/class-media-view.php:1288
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 msgid "Make the missing formats"
 msgstr "Crear los formatos que faltan"
 
 #: includes/admin/class-media-view.php:1292
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Make the missing sizes"
 msgstr "Crear los tamaños que faltan"
 
@@ -617,10 +617,10 @@ msgstr "Solo un sitio de una red en la que el plugin está activo puede unirse a
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:144
+#: includes/folders/class-optimizer.php:145
 #: includes/media/class-alt-text.php:238
-#: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:300
+#: includes/media/class-bulk.php:268
+#: includes/media/class-optimizer.php:301
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Este sitio no está conectado a Iminify."
@@ -984,109 +984,109 @@ msgstr "No se pudo leer la página: el sitio no respondió al escáner. Verifica
 msgid "The page answered %d instead of the page, so it couldn't be read. Check the address and scan again."
 msgstr "La página respondió %d en lugar de mostrar la página, así que no se pudo leer. Verifica la dirección y vuelve a escanear."
 
-#: includes/class-cli.php:107
+#: includes/class-cli.php:112
 msgid "Pass --others alone, or with the attachments to optimize again."
 msgstr "Pasa --others solo, o con los adjuntos que optimizar de nuevo."
 
-#: includes/class-cli.php:117
+#: includes/class-cli.php:122
 msgid "The folders' files go all at once: pass --folders alone, or with --failed."
 msgstr "Los archivos de las carpetas van todos a la vez: pasa --folders solo, o con --failed."
 
-#: includes/class-cli.php:126
+#: includes/class-cli.php:131
 msgid "Name the attachments, or pass --all or --failed."
 msgstr "Indica los adjuntos, o pasa --all o --failed."
 
-#: includes/class-cli.php:169
+#: includes/class-cli.php:174
 msgid "The folders' files go all at once: pass --folders alone."
 msgstr "Los archivos de las carpetas van todos a la vez: pasa --folders solo."
 
-#: includes/class-cli.php:172
+#: includes/class-cli.php:177
 msgid "Put every optimized file in your folders back as it was?"
 msgstr "¿Devolver todos los archivos optimizados de tus carpetas a como estaban?"
 
-#: includes/class-cli.php:181
-#: includes/class-cli.php:275
+#: includes/class-cli.php:186
+#: includes/class-cli.php:280
 msgid "Name the attachments, or pass --all."
 msgstr "Indica los adjuntos, o pasa --all."
 
-#: includes/class-cli.php:185
+#: includes/class-cli.php:190
 msgid "Put every optimized image back as it was uploaded?"
 msgstr "¿Devolver todas las imágenes optimizadas a como se subieron?"
 
 #. translators: 1: formats, 2: sizes, the two words the command takes as they are typed.
-#: includes/class-cli.php:231
+#: includes/class-cli.php:236
 #, php-format
 msgid "Say what to make: %1$s or %2$s."
 msgstr "Indica qué crear: %1$s (formatos) o %2$s (tamaños)."
 
-#: includes/class-cli.php:321
+#: includes/class-cli.php:326
 msgid "On a network, other folders are chosen on the main site: add --url with its address."
 msgstr "En una red, las otras carpetas se eligen en el sitio principal: añade --url con su dirección."
 
-#: includes/class-cli.php:328
+#: includes/class-cli.php:333
 msgid "Name the folder, relative to wp-content."
 msgstr "Indica la carpeta, relativa a wp-content."
 
 #. translators: 1: how many images were found, 2: how many are new, 3: how many changed.
-#: includes/class-cli.php:361
+#: includes/class-cli.php:366
 #, php-format
 msgid "Found %1$s image: %2$s new, %3$s changed."
 msgid_plural "Found %1$s images: %2$s new, %3$s changed."
 msgstr[0] "Se encontró %1$s imagen (nuevas: %2$s, modificadas: %3$s)."
 msgstr[1] "Se encontraron %1$s imágenes (nuevas: %2$s, modificadas: %3$s)."
 
-#: includes/class-cli.php:399
-#: includes/class-cli.php:428
+#: includes/class-cli.php:404
+#: includes/class-cli.php:433
 msgid "No bulk run is going."
 msgstr "No hay ningún proceso masivo en marcha."
 
-#: includes/class-cli.php:432
+#: includes/class-cli.php:437
 msgid "Stopped."
 msgstr "Detenido."
 
-#: includes/class-cli.php:497
+#: includes/class-cli.php:502
 msgid "The run goes on in the background. See how far it got with: wp iminify status"
 msgstr "El proceso sigue en segundo plano. Consulta su avance con: wp iminify status"
 
-#: includes/class-cli.php:518
+#: includes/class-cli.php:523
 msgid "Bulk run"
 msgstr "Proceso masivo"
 
 #. translators: %s: the date and time the alt texts come back.
-#: includes/class-cli.php:612
+#: includes/class-cli.php:672
 #, php-format
 msgid "The account's AI alt texts for the day are used up. The run goes on in the background when they come back on %s."
 msgstr "Se agotaron los textos alternativos con IA del día de la cuenta. El proceso seguirá en segundo plano cuando vuelvan, el %s."
 
-#: includes/class-cli.php:620
-#: includes/class-cli.php:647
+#: includes/class-cli.php:680
+#: includes/class-cli.php:707
 msgid "The run waits for this site's connection to Iminify, and goes on in the background once it works."
 msgstr "El proceso espera a la conexión de este sitio con Iminify, y seguirá en segundo plano cuando funcione."
 
-#: includes/class-cli.php:628
+#: includes/class-cli.php:688
 msgid "The run goes on in the background once it stops."
 msgstr "El proceso seguirá en segundo plano en cuanto ese optimizador deje de actuar."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/class-cli.php:639
+#: includes/class-cli.php:699
 #, php-format
 msgid "The account's images for the day are used up. The run goes on in the background when the next batch opens on %s."
 msgstr "Se agotaron las imágenes del día de la cuenta. El proceso seguirá en segundo plano cuando se abra el siguiente lote, el %s."
 
-#: includes/class-cli.php:661
+#: includes/class-cli.php:721
 msgid "The run was stopped."
 msgstr "El proceso se detuvo."
 
-#: includes/class-cli.php:668
+#: includes/class-cli.php:728
 msgid "The run paused: the server is low on disk space. Free some up, then run: wp iminify run"
 msgstr "El proceso se pausó: el servidor tiene poco espacio en disco. Libera algo de espacio y después ejecuta: wp iminify run"
 
-#: includes/class-cli.php:671
+#: includes/class-cli.php:731
 msgid "The run was paused. Carry on with: wp iminify run"
 msgstr "El proceso se pausó. Continúa con: wp iminify run"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:680
+#: includes/class-cli.php:740
 #, php-format
 msgid "%s image couldn't be restored. Its panel in the media library says why."
 msgid_plural "%s images couldn't be restored. Their panels in the media library say why."
@@ -1094,8 +1094,8 @@ msgstr[0] "No se pudo restaurar %s imagen. Su panel en la biblioteca de medios i
 msgstr[1] "No se pudieron restaurar %s imágenes. Sus paneles en la biblioteca de medios indican el motivo."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:690
-#: assets/build/bulk.js:27
+#: includes/class-cli.php:750
+#: assets/build/bulk.js:29
 #, php-format,js-format
 msgid "%s image was left as it is: another plugin converted it to WebP or AVIF, and only that plugin can put its original back."
 msgid_plural "%s images were left as they are: other plugins converted them to WebP or AVIF, and only those plugins can put their originals back."
@@ -1103,8 +1103,8 @@ msgstr[0] "%s imagen se dejó tal como está: otro plugin la convirtió a WebP o
 msgstr[1] "%s imágenes se dejaron tal como están: otros plugins las convirtieron a WebP o AVIF, y solo esos plugins pueden restaurar sus originales."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:698
-#: assets/build/bulk.js:29
+#: includes/class-cli.php:758
+#: assets/build/bulk.js:31
 #, php-format,js-format
 msgid "%s image was left as the other plugin made it: its original is gone, too large to send, or only that plugin can put it back. Its panel in the media library says which."
 msgid_plural "%s images were left as the other plugins made them: their originals are gone, too large to send, or only those plugins can put them back. Their panels in the media library say which."
@@ -1112,8 +1112,8 @@ msgstr[0] "%s imagen se dejó como la dejó el otro plugin: su original ya no es
 msgstr[1] "%s imágenes se dejaron como las dejaron los otros plugins: sus originales ya no están, son demasiado grandes para enviarlos o solo esos plugins pueden restaurarlos. Sus paneles en la biblioteca de medios indican cuál de estos casos es."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:706
-#: assets/build/bulk.js:28
+#: includes/class-cli.php:766
+#: assets/build/bulk.js:30
 #, php-format,js-format
 msgid "%s image was left as it is: it shares its files with another attachment, or has alt text by now."
 msgid_plural "%s images were left as they are: they share their files with another attachment, or have alt text by now."
@@ -1121,8 +1121,8 @@ msgstr[0] "%s imagen se dejó tal como está: comparte sus archivos con otro adj
 msgstr[1] "%s imágenes se dejaron tal como están: comparten sus archivos con otro adjunto, o ya tienen texto alternativo."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:714
-#: assets/build/bulk.js:30
+#: includes/class-cli.php:774
+#: assets/build/bulk.js:32
 #, php-format,js-format
 msgid "%s image has no original to go from, or changed since it was optimized, so nothing was made for it."
 msgid_plural "%s images have no original to go from, or changed since they were optimized, so nothing was made for them."
@@ -1130,7 +1130,7 @@ msgstr[0] "%s imagen no tiene un original del que partir, o cambió desde que se
 msgstr[1] "%s imágenes no tienen un original del que partir, o cambiaron desde que se optimizaron, así que no se creó nada para ellas."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:724
+#: includes/class-cli.php:784
 #, php-format
 msgid "%s file restored."
 msgid_plural "%s files restored."
@@ -1138,7 +1138,7 @@ msgstr[0] "%s archivo restaurado."
 msgstr[1] "%s archivos restaurados."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:726
+#: includes/class-cli.php:786
 #, php-format
 msgid "%s file sent to Iminify."
 msgid_plural "%s files sent to Iminify."
@@ -1146,7 +1146,7 @@ msgstr[0] "%s archivo enviado a Iminify."
 msgstr[1] "%s archivos enviados a Iminify."
 
 #. translators: 1: how many files are optimized, 2: how many the folders have, 3: how many failed.
-#: includes/class-cli.php:731
+#: includes/class-cli.php:791
 #, php-format
 msgid "Your folders have %1$s of %2$s file optimized, %3$s failed."
 msgid_plural "Your folders have %1$s of %2$s files optimized, %3$s failed."
@@ -1154,7 +1154,7 @@ msgstr[0] "Tus carpetas tienen %1$s de %2$s archivo optimizado, %3$s con error."
 msgstr[1] "Tus carpetas tienen %1$s de %2$s archivos optimizados, %3$s con error."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:744
+#: includes/class-cli.php:804
 #, php-format
 msgid "%s image restored."
 msgid_plural "%s images restored."
@@ -1162,7 +1162,7 @@ msgstr[0] "%s imagen restaurada."
 msgstr[1] "%s imágenes restauradas."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:746
+#: includes/class-cli.php:806
 #, php-format
 msgid "%s image sent to Iminify."
 msgid_plural "%s images sent to Iminify."
@@ -1170,7 +1170,7 @@ msgstr[0] "%s imagen enviada a Iminify."
 msgstr[1] "%s imágenes enviadas a Iminify."
 
 #. translators: 1: how many images are optimized, 2: how many the library has, 3: how many failed.
-#: includes/class-cli.php:751
+#: includes/class-cli.php:811
 #, php-format
 msgid "The library has %1$s of %2$s image optimized, %3$s failed."
 msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
@@ -1178,12 +1178,12 @@ msgstr[0] "La biblioteca tiene %1$s de %2$s imagen optimizada, %3$s con error."
 msgstr[1] "La biblioteca tiene %1$s de %2$s imágenes optimizadas, %3$s con error."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:799
+#: includes/class-cli.php:860
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s no es un adjunto."
 
-#: includes/class-cli.php:820
+#: includes/class-cli.php:881
 msgid "This account can't run bulk commands."
 msgstr "Esta cuenta no puede ejecutar comandos masivos."
 
@@ -1399,7 +1399,7 @@ msgstr "La conexión ya no se puede usar: caducó, se rechazó o ya se usó. Haz
 
 #: includes/class-messages.php:162
 #: includes/media/class-alt-text.php:242
-#: includes/media/class-bulk.php:263
+#: includes/media/class-bulk.php:284
 msgid "AI alt text is off for this site. Turn it on in the plugin's settings first."
 msgstr "El texto alternativo con IA está desactivado para este sitio. Actívalo primero en los ajustes del plugin."
 
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Sin optimizar: el servidor tiene poco espacio en disco. Libera algo de espacio y después optimiza esta imagen."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:350
+#: includes/media/class-optimizer.php:351
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Sin enviar: el PHP de este servidor no puede abrir archivos zip. Pide a tu proveedor de hosting que active la extensión zip de PHP."
 
@@ -1706,30 +1706,30 @@ msgstr "Esa carpeta ya está en la lista, dentro de %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "La lista tiene tantas carpetas como admite. Quita una, o elige la carpeta que contiene varias de ellas."
 
-#: includes/folders/class-optimizer.php:152
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:153
+#: includes/media/class-optimizer.php:309
 msgid "Update the Iminify plugin first."
 msgstr "Primero actualiza el plugin de Iminify."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:162
-#: includes/media/class-optimizer.php:318
+#: includes/folders/class-optimizer.php:163
+#: includes/media/class-optimizer.php:319
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Se agotaron las imágenes del día de tu cuenta. El siguiente lote se abre el %s."
 
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:330
-#: includes/media/class-optimizer.php:345
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:331
+#: includes/media/class-optimizer.php:346
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "El servidor tiene poco espacio en disco. Libera algo de espacio y después optimiza esta imagen."
 
-#: includes/folders/class-optimizer.php:177
-#: includes/media/class-optimizer.php:326
+#: includes/folders/class-optimizer.php:178
+#: includes/media/class-optimizer.php:327
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "No se conservó ningún original de esta imagen, así que no se puede optimizar de nuevo."
 
-#: includes/folders/class-optimizer.php:183
+#: includes/folders/class-optimizer.php:184
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Esta imagen es demasiado grande para enviarla: supera el tamaño de archivo de tu plan o lo que la memoria de este servidor puede manejar."
 
@@ -1737,67 +1737,67 @@ msgstr "Esta imagen es demasiado grande para enviarla: supera el tamaño de arch
 msgid "This image already has alt text, or its text is on the way."
 msgstr "Esta imagen ya tiene texto alternativo, o su texto está en camino."
 
-#: includes/media/class-bulk.php:224
+#: includes/media/class-bulk.php:245
 msgid "A bulk run is already going. Stop it first."
 msgstr "Ya hay un proceso masivo en marcha. Detenlo primero."
 
-#: includes/media/class-bulk.php:229
+#: includes/media/class-bulk.php:250
 msgid "The files in other folders are optimized, sent again or restored, all of them at once."
 msgstr "Los archivos de otras carpetas se optimizan, se vuelven a enviar o se restauran, todos a la vez."
 
-#: includes/media/class-bulk.php:233
+#: includes/media/class-bulk.php:254
 msgid "Iminify is still looking through your folders. Start again once it has finished."
 msgstr "Iminify todavía está revisando tus carpetas. Vuelve a empezar cuando haya terminado."
 
-#: includes/media/class-bulk.php:251
+#: includes/media/class-bulk.php:272
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "El servidor tiene poco espacio en disco. Libera algo de espacio y después vuelve a empezar."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1353
 msgid "Choose a folder first."
 msgstr "Primero elige una carpeta."
 
-#: includes/media/class-bulk.php:1247
+#: includes/media/class-bulk.php:1358
 msgid "No optimized file is left to restore in your folders."
 msgstr "No queda ningún archivo optimizado que restaurar en tus carpetas."
 
-#: includes/media/class-bulk.php:1249
+#: includes/media/class-bulk.php:1360
 msgid "No file in your folders failed."
 msgstr "Ningún archivo de tus carpetas falló."
 
-#: includes/media/class-bulk.php:1251
+#: includes/media/class-bulk.php:1362
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Todos los archivos de tus carpetas ya están optimizados o en camino."
 
-#: includes/media/class-bulk.php:1256
+#: includes/media/class-bulk.php:1367
 msgid "No optimized image is left to restore."
 msgstr "No queda ninguna imagen optimizada que restaurar."
 
-#: includes/media/class-bulk.php:1260
+#: includes/media/class-bulk.php:1371
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Ninguna imagen optimizada por otro plugin tiene un original a partir del que volver a optimizarla."
 
-#: includes/media/class-bulk.php:1264
+#: includes/media/class-bulk.php:1375
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Todas las imágenes ya tienen texto alternativo, o su texto está en camino."
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "A ninguna imagen optimizada le falta nada de lo que tu sitio pide ahora."
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "Every image is already optimized or on its way."
 msgstr "Todas las imágenes ya están optimizadas o en camino."
 
-#: includes/media/class-optimizer.php:229
+#: includes/media/class-optimizer.php:230
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Esta imagen ha cambiado desde que Iminify la optimizó, así que optimízala de nuevo en su lugar."
 
-#: includes/media/class-optimizer.php:233
+#: includes/media/class-optimizer.php:234
 msgid "This image lacks nothing your site asks for now."
 msgstr "A esta imagen no le falta nada de lo que tu sitio pide ahora."
 
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:341
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "El original de esta imagen es demasiado grande para enviarlo: supera el tamaño de archivo de tu plan o lo que la memoria de este servidor puede manejar."
 
@@ -1988,7 +1988,7 @@ msgid "Connect this site to Iminify to audit its pages."
 msgstr "Conecta este sitio a Iminify para auditar sus páginas."
 
 #: assets/build/audit.js:2
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Go to the settings"
 msgstr "Ir a los ajustes"
 
@@ -2567,52 +2567,52 @@ msgstr "Se agotaron los textos alternativos con IA del día de tu cuenta. El pro
 msgid "Iminify is busy with the images already sent. The run sends more at %s."
 msgstr "Iminify está ocupado con las imágenes ya enviadas. El proceso enviará más el %s."
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "Keep this page open: the images go out while it is."
 msgstr "Mantén esta página abierta: las imágenes se envían mientras lo esté."
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "The run goes on in the background, so you can leave this page."
 msgstr "El proceso sigue en segundo plano, así que puedes salir de esta página."
 
 #. translators: %s: what Site Health's loopback check found.
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #, js-format
 msgid "Site Health says: %s"
 msgstr "Salud del sitio indica: %s"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "If this site asks for a password before it opens, put that user name and password in wp-config.php so its scheduled tasks can reach it:"
 msgstr "Si este sitio pide una contraseña antes de abrirse, pon ese nombre de usuario y esa contraseña en wp-config.php para que sus tareas programadas puedan acceder a él:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open instead, or carry it on from the shell:"
 msgstr "Ejecútalo mientras esta página esté abierta, o continúalo desde la línea de comandos:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open"
 msgstr "Ejecutarlo mientras esta página esté abierta"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #: assets/build/settings.js:9
 msgid "Compare the plans"
 msgstr "Comparar los planes"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Connect this site to Iminify to optimize its images."
 msgstr "Conecta este sitio a Iminify para optimizar sus imágenes."
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "The server is low on disk space, so nothing is optimized until some is freed."
 msgstr "El servidor tiene poco espacio en disco, así que no se optimiza nada hasta que se libere algo."
 
-#: assets/build/bulk.js:17
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:19
+#: assets/build/bulk.js:22
 msgid "Optimize the library"
 msgstr "Optimizar la biblioteca"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:18
+#: assets/build/bulk.js:20
 #, js-format
 msgid "%s image is not optimized yet."
 msgid_plural "%s images are not optimized yet."
@@ -2620,51 +2620,51 @@ msgstr[0] "%s imagen aún no está optimizada."
 msgstr[1] "%s imágenes aún no están optimizadas."
 
 #. translators: 1: the disk space the backups need, such as "120 MB", 2: the free space.
-#: assets/build/bulk.js:19
+#: assets/build/bulk.js:21
 #, js-format
 msgid "Their backups need about %1$s of disk space (%2$s free)."
 msgstr "Sus copias de seguridad necesitan unos %1$s de espacio en disco (%2$s libres)."
 
 #. translators: %s: the disk space the backups need, such as "120 MB".
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:22
 #, js-format
 msgid "Their backups need about %s of disk space."
 msgstr "Sus copias de seguridad necesitan unos %s de espacio en disco."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 #, js-format
 msgid "Send the %s failed image again"
 msgid_plural "Send the %s failed images again"
 msgstr[0] "Volver a enviar %s imagen con error"
 msgstr[1] "Volver a enviar las %s imágenes con error"
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Nothing to optimize yet."
 msgstr "Todavía no hay nada que optimizar."
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Every image is optimized or on its way."
 msgstr "Todas las imágenes están optimizadas o en camino."
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "No image is waiting to be optimized."
 msgstr "No hay ninguna imagen esperando a optimizarse."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 #, js-format
 msgid "%s image was restored, and stays as it is: a run never takes an image someone put back. Optimize it again from its panel in the media library."
 msgid_plural "%s images were restored, and stay as they are: a run never takes an image someone put back. Optimize one again from its panel in the media library."
 msgstr[0] "%s imagen se restauró y se queda como está: un proceso nunca toma una imagen que alguien restauró. Optimízala de nuevo desde su panel en la biblioteca de medios."
 msgstr[1] "%s imágenes se restauraron y se quedan como están: un proceso nunca toma una imagen que alguien restauró. Optimiza de nuevo cualquiera de ellas desde su panel en la biblioteca de medios."
 
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 msgid "Missing files"
 msgstr "Archivos que faltan"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 #, js-format
 msgid "%s optimized image lacks a format your site asks for now."
 msgid_plural "%s optimized images lack a format your site asks for now."
@@ -2672,162 +2672,162 @@ msgstr[0] "A %s imagen optimizada le falta un formato que tu sitio pide ahora."
 msgstr[1] "A %s imágenes optimizadas les falta un formato que tu sitio pide ahora."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 #, js-format
 msgid "%s optimized image may lack a size your site makes now."
 msgid_plural "%s optimized images may lack a size your site makes now."
 msgstr[0] "A %s imagen optimizada puede faltarle un tamaño que tu sitio crea ahora."
 msgstr[1] "A %s imágenes optimizadas puede faltarles un tamaño que tu sitio crea ahora."
 
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Alt text"
 msgstr "Texto alternativo"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #, js-format
 msgid "%s image has no alt text."
 msgid_plural "%s images have no alt text."
 msgstr[0] "%s imagen no tiene texto alternativo."
 msgstr[1] "%s imágenes no tienen texto alternativo."
 
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 msgid "Send a small copy of each of these images to write its alt text? Each counts as one of your AI alt texts for the day, and an alt text someone wrote is never replaced."
 msgstr "¿Enviar una copia reducida de cada una de estas imágenes para escribir su texto alternativo? Cada una cuenta como uno de tus textos alternativos con IA del día, y nunca se reemplaza un texto alternativo que haya escrito alguien."
 
 #. translators: %s: how many AI alt texts are left today.
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 #, js-format
 msgid "%s AI alt text left today."
 msgid_plural "%s AI alt texts left today."
 msgstr[0] "Te queda %s texto alternativo con IA hoy."
 msgstr[1] "Te quedan %s textos alternativos con IA hoy."
 
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 msgid "Send these images again to make what they lack? Each counts as one more image, and keeps its other files unless Iminify makes them smaller."
 msgstr "¿Enviar de nuevo estas imágenes para crear lo que les falta? Cada una cuenta como una imagen más, y conserva sus demás archivos a menos que Iminify los haga más pequeños."
 
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 msgid "Optimize them again from their originals"
 msgstr "Optimizarlas de nuevo desde sus originales"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 #, js-format
 msgid "%s image another plugin optimized kept its original. Iminify can optimize it again from that original and keep its own backup of it. The original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgid_plural "%s images other plugins optimized kept their originals. Iminify can optimize them again from those originals and keep its own backup of each. Each original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgstr[0] "%s imagen optimizada por otro plugin conservó su original. Iminify puede optimizarla de nuevo desde ese original y guardar su propia copia de seguridad de él. Primero se restaura el original, a menos que la imagen se haya convertido a WebP o AVIF: en ese caso, sus archivos se vuelven a crear en ese formato, con los mismos nombres."
 msgstr[1] "%s imágenes optimizadas por otros plugins conservaron sus originales. Iminify puede optimizarlas de nuevo desde esos originales y guardar su propia copia de seguridad de cada uno. Primero se restaura cada original, a menos que la imagen se haya convertido a WebP o AVIF: en ese caso, sus archivos se vuelven a crear en ese formato, con los mismos nombres."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Optimize these images again from their originals? Each counts as one more image, and one whose original only its plugin can put back is left as it is."
 msgstr "¿Optimizar de nuevo estas imágenes desde sus originales? Cada una cuenta como una imagen más, y la que tenga un original que solo su plugin puede restaurar se deja tal como está."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "LiteSpeed Cache is active. Whenever WordPress makes an image's sizes again (Regenerate Thumbnails, or replacing an image), it deletes the WebP and AVIF copies beside it and puts back the old files it kept of an image it optimized, so Iminify reads that image as changed. \"Remove Original Image Backups\", under LiteSpeed Cache, Image Optimization, stops it putting old files back."
 msgstr "LiteSpeed Cache está activo. Cada vez que WordPress vuelve a crear los tamaños de una imagen (con Regenerate Thumbnails o al reemplazar una imagen), borra las copias WebP y AVIF que tiene al lado y restaura los archivos antiguos que guardó de una imagen que optimizó, así que Iminify considera que esa imagen ha cambiado. “Remove Original Image Backups”, en LiteSpeed Cache, Image Optimization, evita que restaure los archivos antiguos."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "In the background"
 msgstr "En segundo plano"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "So you can leave this page."
 msgstr "Para que puedas salir de esta página."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "While this page is open"
 msgstr "Mientras esta página esté abierta"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "For a host whose scheduled tasks don't run."
 msgstr "Para un hosting cuyas tareas programadas no se ejecutan."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Run it"
 msgstr "Ejecutarlo"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Your plan"
 msgstr "Tu plan"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "all today"
 msgstr "todas hoy"
 
 #. translators: %d: how many days.
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 #, js-format
 msgid "about %d day"
 msgid_plural "about %d days"
 msgstr[0] "aproximadamente %d día"
 msgstr[1] "unos %d días"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Your plan's daily images cover them all today."
 msgstr "Las imágenes diarias de tu plan las cubren todas hoy."
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "The run goes on by itself each day."
 msgstr "El proceso sigue por sí solo cada día."
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "See the plans"
 msgstr "Ver los planes"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Other folders"
 msgstr "Otras carpetas"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Optimize the images in your theme and other folders outside the media library, where they are, with a backup of each."
 msgstr "Optimiza las imágenes de tu tema y de otras carpetas fuera de la biblioteca de medios, donde están, con una copia de seguridad de cada una."
 
 #. translators: 1: how many images the folders hold, 2: how many are optimized, 3: how many aren't yet.
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 #, js-format
 msgid "%1$s image in your folders: %2$s optimized, %3$s not yet."
 msgid_plural "%1$s images in your folders: %2$s optimized, %3$s not yet."
 msgstr[0] "%1$s imagen en tus carpetas (optimizadas: %2$s, sin optimizar: %3$s)."
 msgstr[1] "%1$s imágenes en tus carpetas (optimizadas: %2$s, sin optimizar: %3$s)."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Iminify is still looking through them."
 msgstr "Iminify todavía las está revisando."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image in your folders back as it was? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "¿Devolver todas las imágenes optimizadas de tus carpetas a como estaban? Se borran sus copias WebP y AVIF; las copias de seguridad se conservan."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore all"
 msgstr "Restaurar todo"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "See the images"
 msgstr "Ver las imágenes"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Optimize them"
 msgstr "Optimizarlas"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Send the failed again"
 msgstr "Volver a enviar las que fallaron"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Choose folders"
 msgstr "Elegir carpetas"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore the library"
 msgstr "Restaurar la biblioteca"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded, from its backup, with its sizes made again by WordPress. Do this before removing the plugin if you want your originals back in place. An image another plugin converted to WebP or AVIF stays as it is, since only that plugin can put its original back."
 msgstr "Devuelve todas las imágenes optimizadas a como se subieron, desde su copia de seguridad, con sus tamaños creados de nuevo por WordPress. Hazlo antes de borrar el plugin si quieres recuperar tus originales en su lugar. Una imagen que otro plugin convirtió a WebP o AVIF se queda como está, ya que solo ese plugin puede restaurar su original."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "¿Devolver todas las imágenes optimizadas a como se subieron? Se borran sus copias WebP y AVIF; las copias de seguridad se conservan."
 
@@ -3741,3 +3741,20 @@ msgstr "https://www.iminify.com/wordpress-plugin"
 #, js-format
 msgid "%1$s becomes %2$s"
 msgstr "%1$s pasa a %2$s"
+
+#. translators: %s: how many images.
+#: includes/class-cli.php:625
+#: assets/build/bulk.js:18
+#, php-format,js-format
+msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
+msgstr[0] "Esperando %s imagen que ya está en camino a Iminify. El proceso enviará las suyas cuando esta termine."
+msgstr[1] "Esperando %s imágenes que ya están en camino a Iminify. El proceso enviará las suyas a medida que estas terminen."
+
+#. translators: %s: how many images.
+#: assets/build/bulk.js:17
+#, js-format
+msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."
+msgstr[0] "Esperando %s imagen que ya está en camino a Iminify. Mantén esta página abierta: el proceso enviará las suyas cuando esta termine."
+msgstr[1] "Esperando %s imágenes que ya están en camino a Iminify. Mantén esta página abierta: el proceso enviará las suyas a medida que estas terminen."

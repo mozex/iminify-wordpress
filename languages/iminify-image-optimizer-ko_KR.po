@@ -95,7 +95,7 @@ msgid "The bulk page needs JavaScript."
 msgstr "일괄 최적화 페이지를 사용하려면 JavaScript가 필요합니다."
 
 #: includes/admin/class-folders-controller.php:121
-#: includes/class-cli.php:342
+#: includes/class-cli.php:347
 msgid "That folder isn't in the list."
 msgstr "그 폴더는 목록에 없습니다."
 
@@ -238,7 +238,7 @@ msgstr "누락된 형식"
 
 #: includes/admin/class-media-view.php:578
 #: assets/build/bulk.js:2
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 #: assets/build/folders.js:4
 #: assets/build/folders.js:6
 msgctxt "images, over a count or as a filter"
@@ -433,7 +433,7 @@ msgstr "사본"
 
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "AI로 대체 텍스트 작성"
@@ -483,12 +483,12 @@ msgid "Delete this image's WebP and AVIF copies? Its pages go back to serving th
 msgstr "이 이미지의 WebP 및 AVIF 사본을 삭제하시겠습니까? 페이지에는 다시 JPEG 또는 PNG가 제공됩니다."
 
 #: includes/admin/class-media-view.php:1288
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 msgid "Make the missing formats"
 msgstr "누락된 형식 만들기"
 
 #: includes/admin/class-media-view.php:1292
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Make the missing sizes"
 msgstr "누락된 크기 만들기"
 
@@ -614,10 +614,10 @@ msgstr "플러그인이 활성화된 네트워크의 사이트만 네트워크�
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:144
+#: includes/folders/class-optimizer.php:145
 #: includes/media/class-alt-text.php:238
-#: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:300
+#: includes/media/class-bulk.php:268
+#: includes/media/class-optimizer.php:301
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "이 사이트는 Iminify에 연결되어 있지 않습니다."
@@ -972,194 +972,194 @@ msgstr "페이지를 읽을 수 없었습니다. 사이트가 스캐너에 응�
 msgid "The page answered %d instead of the page, so it couldn't be read. Check the address and scan again."
 msgstr "페이지 대신 %d 응답이 와서 읽을 수 없었습니다. 주소를 확인하고 다시 스캔하세요."
 
-#: includes/class-cli.php:107
+#: includes/class-cli.php:112
 msgid "Pass --others alone, or with the attachments to optimize again."
 msgstr "--others를 단독으로 지정하거나, 다시 최적화할 첨부파일과 함께 지정하세요."
 
-#: includes/class-cli.php:117
+#: includes/class-cli.php:122
 msgid "The folders' files go all at once: pass --folders alone, or with --failed."
 msgstr "폴더의 파일은 한꺼번에 처리됩니다. --folders를 단독으로 지정하거나 --failed와 함께 지정하세요."
 
-#: includes/class-cli.php:126
+#: includes/class-cli.php:131
 msgid "Name the attachments, or pass --all or --failed."
 msgstr "첨부파일을 지정하거나 --all 또는 --failed를 지정하세요."
 
-#: includes/class-cli.php:169
+#: includes/class-cli.php:174
 msgid "The folders' files go all at once: pass --folders alone."
 msgstr "폴더의 파일은 한꺼번에 처리됩니다. --folders를 단독으로 지정하세요."
 
-#: includes/class-cli.php:172
+#: includes/class-cli.php:177
 msgid "Put every optimized file in your folders back as it was?"
 msgstr "폴더의 최적화된 파일을 모두 원래대로 되돌리시겠습니까?"
 
-#: includes/class-cli.php:181
-#: includes/class-cli.php:275
+#: includes/class-cli.php:186
+#: includes/class-cli.php:280
 msgid "Name the attachments, or pass --all."
 msgstr "첨부파일을 지정하거나 --all을 지정하세요."
 
-#: includes/class-cli.php:185
+#: includes/class-cli.php:190
 msgid "Put every optimized image back as it was uploaded?"
 msgstr "최적화된 이미지를 모두 업로드했을 때의 상태로 되돌리시겠습니까?"
 
 #. translators: 1: formats, 2: sizes, the two words the command takes as they are typed.
-#: includes/class-cli.php:231
+#: includes/class-cli.php:236
 #, php-format
 msgid "Say what to make: %1$s or %2$s."
 msgstr "만들 대상을 지정하세요: %1$s 또는 %2$s."
 
-#: includes/class-cli.php:321
+#: includes/class-cli.php:326
 msgid "On a network, other folders are chosen on the main site: add --url with its address."
 msgstr "네트워크에서는 기타 폴더를 메인 사이트에서 선택합니다. 메인 사이트 주소와 함께 --url을 추가하세요."
 
-#: includes/class-cli.php:328
+#: includes/class-cli.php:333
 msgid "Name the folder, relative to wp-content."
 msgstr "wp-content 기준 상대 경로로 폴더를 지정하세요."
 
 #. translators: 1: how many images were found, 2: how many are new, 3: how many changed.
-#: includes/class-cli.php:361
+#: includes/class-cli.php:366
 #, php-format
 msgid "Found %1$s image: %2$s new, %3$s changed."
 msgid_plural "Found %1$s images: %2$s new, %3$s changed."
 msgstr[0] "이미지 %1$s개를 찾았습니다. 새 이미지 %2$s개, 변경된 이미지 %3$s개."
 
-#: includes/class-cli.php:399
-#: includes/class-cli.php:428
+#: includes/class-cli.php:404
+#: includes/class-cli.php:433
 msgid "No bulk run is going."
 msgstr "진행 중인 일괄 작업이 없습니다."
 
-#: includes/class-cli.php:432
+#: includes/class-cli.php:437
 msgid "Stopped."
 msgstr "중지되었습니다."
 
-#: includes/class-cli.php:497
+#: includes/class-cli.php:502
 msgid "The run goes on in the background. See how far it got with: wp iminify status"
 msgstr "작업이 백그라운드에서 계속됩니다. 진행 상황 확인: wp iminify status"
 
-#: includes/class-cli.php:518
+#: includes/class-cli.php:523
 msgid "Bulk run"
 msgstr "일괄 작업"
 
 #. translators: %s: the date and time the alt texts come back.
-#: includes/class-cli.php:612
+#: includes/class-cli.php:672
 #, php-format
 msgid "The account's AI alt texts for the day are used up. The run goes on in the background when they come back on %s."
 msgstr "계정의 오늘 AI 대체 텍스트 한도를 모두 사용했습니다. %s에 한도가 다시 생기면 작업이 백그라운드에서 계속됩니다."
 
-#: includes/class-cli.php:620
-#: includes/class-cli.php:647
+#: includes/class-cli.php:680
+#: includes/class-cli.php:707
 msgid "The run waits for this site's connection to Iminify, and goes on in the background once it works."
 msgstr "작업이 이 사이트의 Iminify 연결을 기다리며, 연결되면 백그라운드에서 계속됩니다."
 
-#: includes/class-cli.php:628
+#: includes/class-cli.php:688
 msgid "The run goes on in the background once it stops."
 msgstr "그 플러그인이 멈추면 작업이 백그라운드에서 계속됩니다."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/class-cli.php:639
+#: includes/class-cli.php:699
 #, php-format
 msgid "The account's images for the day are used up. The run goes on in the background when the next batch opens on %s."
 msgstr "계정의 오늘 이미지 한도를 모두 사용했습니다. %s에 다음 할당량이 제공되면 작업이 백그라운드에서 계속됩니다."
 
-#: includes/class-cli.php:661
+#: includes/class-cli.php:721
 msgid "The run was stopped."
 msgstr "작업이 중지되었습니다."
 
-#: includes/class-cli.php:668
+#: includes/class-cli.php:728
 msgid "The run paused: the server is low on disk space. Free some up, then run: wp iminify run"
 msgstr "작업이 일시정지되었습니다. 서버의 디스크 공간이 부족합니다. 공간을 확보한 뒤 실행하세요: wp iminify run"
 
-#: includes/class-cli.php:671
+#: includes/class-cli.php:731
 msgid "The run was paused. Carry on with: wp iminify run"
 msgstr "작업이 일시정지되었습니다. 계속하려면 실행하세요: wp iminify run"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:680
+#: includes/class-cli.php:740
 #, php-format
 msgid "%s image couldn't be restored. Its panel in the media library says why."
 msgid_plural "%s images couldn't be restored. Their panels in the media library say why."
 msgstr[0] "이미지 %s개를 복원하지 못했습니다. 미디어 라이브러리의 이미지 패널에서 이유를 확인하세요."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:690
-#: assets/build/bulk.js:27
+#: includes/class-cli.php:750
+#: assets/build/bulk.js:29
 #, php-format,js-format
 msgid "%s image was left as it is: another plugin converted it to WebP or AVIF, and only that plugin can put its original back."
 msgid_plural "%s images were left as they are: other plugins converted them to WebP or AVIF, and only those plugins can put their originals back."
 msgstr[0] "이미지 %s개는 그대로 두었습니다. 다른 플러그인이 WebP 또는 AVIF로 변환한 이미지라서 원본은 그 플러그인만 되돌릴 수 있습니다."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:698
-#: assets/build/bulk.js:29
+#: includes/class-cli.php:758
+#: assets/build/bulk.js:31
 #, php-format,js-format
 msgid "%s image was left as the other plugin made it: its original is gone, too large to send, or only that plugin can put it back. Its panel in the media library says which."
 msgid_plural "%s images were left as the other plugins made them: their originals are gone, too large to send, or only those plugins can put them back. Their panels in the media library say which."
 msgstr[0] "이미지 %s개는 다른 플러그인이 만든 상태 그대로 두었습니다. 원본이 없거나, 보내기에 너무 크거나, 그 플러그인만 원본을 되돌릴 수 있기 때문입니다. 미디어 라이브러리의 이미지 패널에서 이유를 확인하세요."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:706
-#: assets/build/bulk.js:28
+#: includes/class-cli.php:766
+#: assets/build/bulk.js:30
 #, php-format,js-format
 msgid "%s image was left as it is: it shares its files with another attachment, or has alt text by now."
 msgid_plural "%s images were left as they are: they share their files with another attachment, or have alt text by now."
 msgstr[0] "이미지 %s개는 그대로 두었습니다. 다른 첨부파일과 파일을 공유하거나 그사이 대체 텍스트가 생겼기 때문입니다."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:714
-#: assets/build/bulk.js:30
+#: includes/class-cli.php:774
+#: assets/build/bulk.js:32
 #, php-format,js-format
 msgid "%s image has no original to go from, or changed since it was optimized, so nothing was made for it."
 msgid_plural "%s images have no original to go from, or changed since they were optimized, so nothing was made for them."
 msgstr[0] "이미지 %s개는 기준이 될 원본이 없거나 최적화 후 변경되어, 아무것도 만들지 않았습니다."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:724
+#: includes/class-cli.php:784
 #, php-format
 msgid "%s file restored."
 msgid_plural "%s files restored."
 msgstr[0] "파일 %s개를 복원했습니다."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:726
+#: includes/class-cli.php:786
 #, php-format
 msgid "%s file sent to Iminify."
 msgid_plural "%s files sent to Iminify."
 msgstr[0] "파일 %s개를 Iminify로 보냈습니다."
 
 #. translators: 1: how many files are optimized, 2: how many the folders have, 3: how many failed.
-#: includes/class-cli.php:731
+#: includes/class-cli.php:791
 #, php-format
 msgid "Your folders have %1$s of %2$s file optimized, %3$s failed."
 msgid_plural "Your folders have %1$s of %2$s files optimized, %3$s failed."
 msgstr[0] "폴더의 파일 %2$s개 중 %1$s개가 최적화되었고, %3$s개는 실패했습니다."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:744
+#: includes/class-cli.php:804
 #, php-format
 msgid "%s image restored."
 msgid_plural "%s images restored."
 msgstr[0] "이미지 %s개를 복원했습니다."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:746
+#: includes/class-cli.php:806
 #, php-format
 msgid "%s image sent to Iminify."
 msgid_plural "%s images sent to Iminify."
 msgstr[0] "이미지 %s개를 Iminify로 보냈습니다."
 
 #. translators: 1: how many images are optimized, 2: how many the library has, 3: how many failed.
-#: includes/class-cli.php:751
+#: includes/class-cli.php:811
 #, php-format
 msgid "The library has %1$s of %2$s image optimized, %3$s failed."
 msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
 msgstr[0] "라이브러리의 이미지 %2$s개 중 %1$s개가 최적화되었고, %3$s개는 실패했습니다."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:799
+#: includes/class-cli.php:860
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "첨부파일이 아닙니다: %s"
 
-#: includes/class-cli.php:820
+#: includes/class-cli.php:881
 msgid "This account can't run bulk commands."
 msgstr "이 계정으로는 일괄 명령을 실행할 수 없습니다."
 
@@ -1375,7 +1375,7 @@ msgstr "이 연결은 더 이상 사용할 수 없습니다. 만료되었거나,
 
 #: includes/class-messages.php:162
 #: includes/media/class-alt-text.php:242
-#: includes/media/class-bulk.php:263
+#: includes/media/class-bulk.php:284
 msgid "AI alt text is off for this site. Turn it on in the plugin's settings first."
 msgstr "이 사이트에서 AI 대체 텍스트가 꺼져 있습니다. 먼저 플러그인 설정에서 켜세요."
 
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "최적화 안 됨: 서버의 디스크 공간이 부족합니다. 공간을 확보한 뒤 이 이미지를 최적화하세요."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:350
+#: includes/media/class-optimizer.php:351
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "전송 안 됨: 이 서버의 PHP가 zip 파일을 열 수 없습니다. 호스팅 업체에 PHP zip 확장을 켜 달라고 요청하세요."
 
@@ -1682,30 +1682,30 @@ msgstr "그 폴더는 목록에 있는 %s 안에 이미 포함되어 있습니�
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "목록에 더 이상 폴더를 추가할 수 없습니다. 폴더 하나를 제거하거나, 여러 폴더를 포함하는 상위 폴더를 선택하세요."
 
-#: includes/folders/class-optimizer.php:152
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:153
+#: includes/media/class-optimizer.php:309
 msgid "Update the Iminify plugin first."
 msgstr "먼저 Iminify 플러그인을 업데이트하세요."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:162
-#: includes/media/class-optimizer.php:318
+#: includes/folders/class-optimizer.php:163
+#: includes/media/class-optimizer.php:319
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "계정의 오늘 이미지 한도를 모두 사용했습니다. 다음 할당량은 %s에 제공됩니다."
 
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:330
-#: includes/media/class-optimizer.php:345
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:331
+#: includes/media/class-optimizer.php:346
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "서버의 디스크 공간이 부족합니다. 공간을 확보한 뒤 이 이미지를 최적화하세요."
 
-#: includes/folders/class-optimizer.php:177
-#: includes/media/class-optimizer.php:326
+#: includes/folders/class-optimizer.php:178
+#: includes/media/class-optimizer.php:327
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "이 이미지의 원본이 보관되지 않아 다시 최적화할 수 없습니다."
 
-#: includes/folders/class-optimizer.php:183
+#: includes/folders/class-optimizer.php:184
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "이 이미지는 너무 커서 보낼 수 없습니다. 요금제의 파일 용량을 넘거나 이 서버의 메모리로 감당할 수 없습니다."
 
@@ -1713,67 +1713,67 @@ msgstr "이 이미지는 너무 커서 보낼 수 없습니다. 요금제의 파
 msgid "This image already has alt text, or its text is on the way."
 msgstr "이 이미지에는 이미 대체 텍스트가 있거나 대체 텍스트를 작성하는 중입니다."
 
-#: includes/media/class-bulk.php:224
+#: includes/media/class-bulk.php:245
 msgid "A bulk run is already going. Stop it first."
 msgstr "일괄 작업이 이미 진행 중입니다. 먼저 중지하세요."
 
-#: includes/media/class-bulk.php:229
+#: includes/media/class-bulk.php:250
 msgid "The files in other folders are optimized, sent again or restored, all of them at once."
 msgstr "기타 폴더의 파일은 최적화, 재전송, 복원 모두 한꺼번에 처리됩니다."
 
-#: includes/media/class-bulk.php:233
+#: includes/media/class-bulk.php:254
 msgid "Iminify is still looking through your folders. Start again once it has finished."
 msgstr "Iminify가 아직 폴더를 살펴보는 중입니다. 완료된 뒤 다시 시작하세요."
 
-#: includes/media/class-bulk.php:251
+#: includes/media/class-bulk.php:272
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "서버의 디스크 공간이 부족합니다. 공간을 확보한 뒤 다시 시작하세요."
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1353
 msgid "Choose a folder first."
 msgstr "먼저 폴더를 선택하세요."
 
-#: includes/media/class-bulk.php:1247
+#: includes/media/class-bulk.php:1358
 msgid "No optimized file is left to restore in your folders."
 msgstr "폴더에 복원할 최적화된 파일이 남아 있지 않습니다."
 
-#: includes/media/class-bulk.php:1249
+#: includes/media/class-bulk.php:1360
 msgid "No file in your folders failed."
 msgstr "폴더에 실패한 파일이 없습니다."
 
-#: includes/media/class-bulk.php:1251
+#: includes/media/class-bulk.php:1362
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "폴더의 모든 파일이 이미 최적화되었거나 처리 중입니다."
 
-#: includes/media/class-bulk.php:1256
+#: includes/media/class-bulk.php:1367
 msgid "No optimized image is left to restore."
 msgstr "복원할 최적화된 이미지가 남아 있지 않습니다."
 
-#: includes/media/class-bulk.php:1260
+#: includes/media/class-bulk.php:1371
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "다른 플러그인이 최적화한 이미지 중 다시 최적화할 원본이 남아 있는 이미지가 없습니다."
 
-#: includes/media/class-bulk.php:1264
+#: includes/media/class-bulk.php:1375
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "모든 이미지에 이미 대체 텍스트가 있거나 대체 텍스트를 작성하는 중입니다."
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "현재 사이트에서 요구하는 항목이 누락된 최적화 이미지가 없습니다."
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "Every image is already optimized or on its way."
 msgstr "모든 이미지가 이미 최적화되었거나 처리 중입니다."
 
-#: includes/media/class-optimizer.php:229
+#: includes/media/class-optimizer.php:230
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Iminify가 최적화한 뒤 이 이미지가 변경되었으므로, 대신 다시 최적화하세요."
 
-#: includes/media/class-optimizer.php:233
+#: includes/media/class-optimizer.php:234
 msgid "This image lacks nothing your site asks for now."
 msgstr "이 이미지에는 현재 사이트에서 요구하는 항목이 모두 있습니다."
 
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:341
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "이 이미지의 원본은 너무 커서 보낼 수 없습니다. 요금제의 파일 용량을 넘거나 이 서버의 메모리로 감당할 수 없습니다."
 
@@ -1964,7 +1964,7 @@ msgid "Connect this site to Iminify to audit its pages."
 msgstr "페이지를 진단하려면 이 사이트를 Iminify에 연결하세요."
 
 #: assets/build/audit.js:2
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Go to the settings"
 msgstr "설정으로 이동"
 
@@ -2525,257 +2525,257 @@ msgstr "계정의 오늘 AI 대체 텍스트 한도를 모두 사용했습니다
 msgid "Iminify is busy with the images already sent. The run sends more at %s."
 msgstr "Iminify가 이미 보낸 이미지를 처리하는 중입니다. %s에 이어서 더 보냅니다."
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "Keep this page open: the images go out while it is."
 msgstr "이 페이지를 열어 두세요. 열려 있는 동안 이미지가 전송됩니다."
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "The run goes on in the background, so you can leave this page."
 msgstr "작업이 백그라운드에서 계속되므로 이 페이지를 떠나도 됩니다."
 
 #. translators: %s: what Site Health's loopback check found.
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #, js-format
 msgid "Site Health says: %s"
 msgstr "사이트 건강 결과: %s"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "If this site asks for a password before it opens, put that user name and password in wp-config.php so its scheduled tasks can reach it:"
 msgstr "이 사이트가 열리기 전에 비밀번호를 요구한다면, 예약된 작업이 사이트에 접근할 수 있도록 wp-config.php에 해당 사용자 이름과 비밀번호를 넣으세요:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open instead, or carry it on from the shell:"
 msgstr "대신 이 페이지를 열어 둔 채 실행하거나, 셸에서 이어서 실행하세요:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open"
 msgstr "이 페이지를 열어 둔 채 실행"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #: assets/build/settings.js:9
 msgid "Compare the plans"
 msgstr "요금제 비교"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Connect this site to Iminify to optimize its images."
 msgstr "이미지를 최적화하려면 이 사이트를 Iminify에 연결하세요."
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "The server is low on disk space, so nothing is optimized until some is freed."
 msgstr "서버의 디스크 공간이 부족해 공간을 확보할 때까지 아무것도 최적화되지 않습니다."
 
-#: assets/build/bulk.js:17
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:19
+#: assets/build/bulk.js:22
 msgid "Optimize the library"
 msgstr "라이브러리 최적화"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:18
+#: assets/build/bulk.js:20
 #, js-format
 msgid "%s image is not optimized yet."
 msgid_plural "%s images are not optimized yet."
 msgstr[0] "이미지 %s개가 아직 최적화되지 않았습니다."
 
 #. translators: 1: the disk space the backups need, such as "120 MB", 2: the free space.
-#: assets/build/bulk.js:19
+#: assets/build/bulk.js:21
 #, js-format
 msgid "Their backups need about %1$s of disk space (%2$s free)."
 msgstr "백업에 약 %1$s의 디스크 공간이 필요합니다(여유 공간 %2$s)."
 
 #. translators: %s: the disk space the backups need, such as "120 MB".
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:22
 #, js-format
 msgid "Their backups need about %s of disk space."
 msgstr "백업에 약 %s의 디스크 공간이 필요합니다."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 #, js-format
 msgid "Send the %s failed image again"
 msgid_plural "Send the %s failed images again"
 msgstr[0] "실패한 이미지 %s개 다시 보내기"
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Nothing to optimize yet."
 msgstr "아직 최적화할 항목이 없습니다."
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Every image is optimized or on its way."
 msgstr "모든 이미지가 최적화되었거나 처리 중입니다."
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "No image is waiting to be optimized."
 msgstr "최적화를 기다리는 이미지가 없습니다."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 #, js-format
 msgid "%s image was restored, and stays as it is: a run never takes an image someone put back. Optimize it again from its panel in the media library."
 msgid_plural "%s images were restored, and stay as they are: a run never takes an image someone put back. Optimize one again from its panel in the media library."
 msgstr[0] "이미지 %s개는 복원되어 그대로 유지됩니다. 일괄 작업은 사용자가 되돌린 이미지를 처리하지 않습니다. 다시 최적화하려면 미디어 라이브러리의 이미지 패널에서 하세요."
 
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 msgid "Missing files"
 msgstr "누락된 파일"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 #, js-format
 msgid "%s optimized image lacks a format your site asks for now."
 msgid_plural "%s optimized images lack a format your site asks for now."
 msgstr[0] "최적화된 이미지 %s개에 현재 사이트에서 요구하는 형식이 없습니다."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 #, js-format
 msgid "%s optimized image may lack a size your site makes now."
 msgid_plural "%s optimized images may lack a size your site makes now."
 msgstr[0] "최적화된 이미지 %s개에 현재 사이트에서 만드는 크기가 없을 수 있습니다."
 
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Alt text"
 msgstr "대체 텍스트"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #, js-format
 msgid "%s image has no alt text."
 msgid_plural "%s images have no alt text."
 msgstr[0] "이미지 %s개에 대체 텍스트가 없습니다."
 
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 msgid "Send a small copy of each of these images to write its alt text? Each counts as one of your AI alt texts for the day, and an alt text someone wrote is never replaced."
 msgstr "대체 텍스트를 작성하기 위해 이 이미지들의 작은 사본을 각각 보내시겠습니까? 이미지마다 오늘의 AI 대체 텍스트 1개로 계산되며, 사람이 작성한 대체 텍스트는 바뀌지 않습니다."
 
 #. translators: %s: how many AI alt texts are left today.
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 #, js-format
 msgid "%s AI alt text left today."
 msgid_plural "%s AI alt texts left today."
 msgstr[0] "오늘 AI 대체 텍스트가 %s개 남았습니다."
 
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 msgid "Send these images again to make what they lack? Each counts as one more image, and keeps its other files unless Iminify makes them smaller."
 msgstr "누락된 항목을 만들기 위해 이 이미지들을 다시 보내시겠습니까? 각각 이미지 1개로 추가 계산되며, 나머지 파일은 Iminify가 더 작게 만들지 않는 한 그대로 유지됩니다."
 
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 msgid "Optimize them again from their originals"
 msgstr "원본에서 다시 최적화"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 #, js-format
 msgid "%s image another plugin optimized kept its original. Iminify can optimize it again from that original and keep its own backup of it. The original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgid_plural "%s images other plugins optimized kept their originals. Iminify can optimize them again from those originals and keep its own backup of each. Each original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgstr[0] "다른 플러그인이 최적화한 이미지 %s개에 원본이 보관되어 있습니다. Iminify는 그 원본에서 이미지를 다시 최적화하고 원본의 백업을 따로 보관할 수 있습니다. 먼저 원본을 되돌리며, 이미지가 WebP나 AVIF로 변환된 경우에는 같은 이름으로 그 형식의 파일을 다시 만듭니다."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Optimize these images again from their originals? Each counts as one more image, and one whose original only its plugin can put back is left as it is."
 msgstr "이 이미지들을 원본에서 다시 최적화하시겠습니까? 각각 이미지 1개로 추가 계산되며, 해당 플러그인만 원본을 되돌릴 수 있는 이미지는 그대로 둡니다."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "LiteSpeed Cache is active. Whenever WordPress makes an image's sizes again (Regenerate Thumbnails, or replacing an image), it deletes the WebP and AVIF copies beside it and puts back the old files it kept of an image it optimized, so Iminify reads that image as changed. \"Remove Original Image Backups\", under LiteSpeed Cache, Image Optimization, stops it putting old files back."
 msgstr "LiteSpeed Cache가 활성화되어 있습니다. WordPress가 이미지의 크기를 다시 만들 때마다(Regenerate Thumbnails 또는 이미지 교체), LiteSpeed Cache는 옆에 있는 WebP 및 AVIF 사본을 삭제하고 자신이 최적화한 이미지의 예전 파일을 되돌려 놓으므로, Iminify는 그 이미지를 변경된 것으로 판단합니다. LiteSpeed Cache, Image Optimization의 \"Remove Original Image Backups\"를 사용하면 예전 파일을 되돌려 놓지 않습니다."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "In the background"
 msgstr "백그라운드에서"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "So you can leave this page."
 msgstr "이 페이지를 떠나도 됩니다."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "While this page is open"
 msgstr "이 페이지가 열려 있는 동안"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "For a host whose scheduled tasks don't run."
 msgstr "예약된 작업이 실행되지 않는 호스팅용입니다."
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Run it"
 msgstr "실행"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Your plan"
 msgstr "현재 요금제"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "all today"
 msgstr "오늘 모두"
 
 #. translators: %d: how many days.
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 #, js-format
 msgid "about %d day"
 msgid_plural "about %d days"
 msgstr[0] "약 %d일"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Your plan's daily images cover them all today."
 msgstr "현재 요금제의 일일 이미지 한도로 오늘 모두 처리할 수 있습니다."
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "The run goes on by itself each day."
 msgstr "작업은 매일 자동으로 이어집니다."
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "See the plans"
 msgstr "요금제 보기"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Other folders"
 msgstr "기타 폴더"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Optimize the images in your theme and other folders outside the media library, where they are, with a backup of each."
 msgstr "테마와 미디어 라이브러리 밖의 기타 폴더에 있는 이미지를 제자리에서 최적화하고, 각 이미지의 백업을 보관합니다."
 
 #. translators: 1: how many images the folders hold, 2: how many are optimized, 3: how many aren't yet.
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 #, js-format
 msgid "%1$s image in your folders: %2$s optimized, %3$s not yet."
 msgid_plural "%1$s images in your folders: %2$s optimized, %3$s not yet."
 msgstr[0] "폴더의 이미지 %1$s개: %2$s개 최적화됨, %3$s개 아직 안 됨."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Iminify is still looking through them."
 msgstr "Iminify가 아직 폴더를 살펴보는 중입니다."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image in your folders back as it was? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "폴더의 최적화된 이미지를 모두 원래대로 되돌리시겠습니까? WebP 및 AVIF 사본은 삭제되고 백업은 유지됩니다."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore all"
 msgstr "모두 복원"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "See the images"
 msgstr "이미지 보기"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Optimize them"
 msgstr "최적화"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Send the failed again"
 msgstr "실패한 항목 다시 보내기"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Choose folders"
 msgstr "폴더 선택"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore the library"
 msgstr "라이브러리 복원"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded, from its backup, with its sizes made again by WordPress. Do this before removing the plugin if you want your originals back in place. An image another plugin converted to WebP or AVIF stays as it is, since only that plugin can put its original back."
 msgstr "최적화된 모든 이미지를 백업에서 업로드했을 때의 상태로 되돌리고, WordPress가 크기를 다시 만듭니다. 원본을 제자리로 되돌리려면 플러그인을 제거하기 전에 실행하세요. 다른 플러그인이 WebP나 AVIF로 변환한 이미지는 그 플러그인만 원본을 되돌릴 수 있으므로 그대로 유지됩니다."
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "최적화된 모든 이미지를 업로드했을 때의 상태로 되돌리시겠습니까? WebP 및 AVIF 사본은 삭제되고 백업은 유지됩니다."
 
@@ -3685,3 +3685,18 @@ msgstr "https://www.iminify.com/wordpress-plugin"
 #, js-format
 msgid "%1$s becomes %2$s"
 msgstr "변경 전 %1$s, 변경 후 %2$s"
+
+#. translators: %s: how many images.
+#: includes/class-cli.php:625
+#: assets/build/bulk.js:18
+#, php-format,js-format
+msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
+msgstr[0] "이미 Iminify에서 처리 중인 이미지 %s개를 기다리는 중입니다. 작업 대상 이미지는 해당 이미지의 처리가 끝나는 대로 보냅니다."
+
+#. translators: %s: how many images.
+#: assets/build/bulk.js:17
+#, js-format
+msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."
+msgstr[0] "이미 Iminify에서 처리 중인 이미지 %s개를 기다리는 중입니다. 이 페이지를 열어 두세요. 작업 대상 이미지는 해당 이미지의 처리가 끝나는 대로 보냅니다."

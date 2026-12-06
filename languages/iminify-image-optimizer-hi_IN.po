@@ -95,7 +95,7 @@ msgid "The bulk page needs JavaScript."
 msgstr "थोक पृष्ठ के लिए JavaScript ज़रूरी है।"
 
 #: includes/admin/class-folders-controller.php:121
-#: includes/class-cli.php:342
+#: includes/class-cli.php:347
 msgid "That folder isn't in the list."
 msgstr "वह फ़ोल्डर सूची में नहीं है।"
 
@@ -238,7 +238,7 @@ msgstr "गायब प्रारूप"
 
 #: includes/admin/class-media-view.php:578
 #: assets/build/bulk.js:2
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 #: assets/build/folders.js:4
 #: assets/build/folders.js:6
 msgctxt "images, over a count or as a filter"
@@ -436,7 +436,7 @@ msgstr "प्रतियाँ"
 
 #: includes/admin/class-media-view.php:1139
 #: assets/build/audit.js:11
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #: assets/build/settings.js:38
 msgid "Write alt text with AI"
 msgstr "AI से वैकल्पिक पाठ लिखें"
@@ -486,12 +486,12 @@ msgid "Delete this image's WebP and AVIF copies? Its pages go back to serving th
 msgstr "इस छवि की WebP और AVIF प्रतियाँ मिटाएँ? इसके पृष्ठ फिर से JPEG या PNG सर्व करने लगेंगे।"
 
 #: includes/admin/class-media-view.php:1288
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 msgid "Make the missing formats"
 msgstr "गायब प्रारूप बनाएँ"
 
 #: includes/admin/class-media-view.php:1292
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Make the missing sizes"
 msgstr "गायब आकार बनाएँ"
 
@@ -617,10 +617,10 @@ msgstr "केवल उस नेटवर्क की साइट ही इ
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:144
+#: includes/folders/class-optimizer.php:145
 #: includes/media/class-alt-text.php:238
-#: includes/media/class-bulk.php:247
-#: includes/media/class-optimizer.php:300
+#: includes/media/class-bulk.php:268
+#: includes/media/class-optimizer.php:301
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "यह साइट Iminify से कनेक्ट नहीं है।"
@@ -984,109 +984,109 @@ msgstr "पृष्ठ पढ़ा नहीं जा सका: साइट
 msgid "The page answered %d instead of the page, so it couldn't be read. Check the address and scan again."
 msgstr "पृष्ठ की जगह जवाब %d आया, इसलिए उसे पढ़ा नहीं जा सका। पता जाँचें और फिर से स्कैन करें।"
 
-#: includes/class-cli.php:107
+#: includes/class-cli.php:112
 msgid "Pass --others alone, or with the attachments to optimize again."
 msgstr "--others अकेले दें, या फिर से ऑप्टिमाइज़ किए जाने वाले अनुलग्नकों के साथ दें।"
 
-#: includes/class-cli.php:117
+#: includes/class-cli.php:122
 msgid "The folders' files go all at once: pass --folders alone, or with --failed."
 msgstr "फ़ोल्डरों की फ़ाइलें एक साथ जाती हैं: --folders अकेले दें, या --failed के साथ।"
 
-#: includes/class-cli.php:126
+#: includes/class-cli.php:131
 msgid "Name the attachments, or pass --all or --failed."
 msgstr "अनुलग्नक बताएँ, या --all या --failed दें।"
 
-#: includes/class-cli.php:169
+#: includes/class-cli.php:174
 msgid "The folders' files go all at once: pass --folders alone."
 msgstr "फ़ोल्डरों की फ़ाइलें एक साथ जाती हैं: --folders अकेले दें।"
 
-#: includes/class-cli.php:172
+#: includes/class-cli.php:177
 msgid "Put every optimized file in your folders back as it was?"
 msgstr "आपके फ़ोल्डरों की हर ऑप्टिमाइज़ की गई फ़ाइल को पहले जैसा कर दें?"
 
-#: includes/class-cli.php:181
-#: includes/class-cli.php:275
+#: includes/class-cli.php:186
+#: includes/class-cli.php:280
 msgid "Name the attachments, or pass --all."
 msgstr "अनुलग्नक बताएँ, या --all दें।"
 
-#: includes/class-cli.php:185
+#: includes/class-cli.php:190
 msgid "Put every optimized image back as it was uploaded?"
 msgstr "हर ऑप्टिमाइज़ की गई छवि को वैसा कर दें जैसी वह अपलोड हुई थी?"
 
 #. translators: 1: formats, 2: sizes, the two words the command takes as they are typed.
-#: includes/class-cli.php:231
+#: includes/class-cli.php:236
 #, php-format
 msgid "Say what to make: %1$s or %2$s."
 msgstr "बताएँ कि क्या बनाना है: %1$s (प्रारूप) या %2$s (आकार)।"
 
-#: includes/class-cli.php:321
+#: includes/class-cli.php:326
 msgid "On a network, other folders are chosen on the main site: add --url with its address."
 msgstr "नेटवर्क पर, अन्य फ़ोल्डर मुख्य साइट पर चुने जाते हैं: उसके पते के साथ --url जोड़ें।"
 
-#: includes/class-cli.php:328
+#: includes/class-cli.php:333
 msgid "Name the folder, relative to wp-content."
 msgstr "फ़ोल्डर का नाम wp-content के सापेक्ष बताएँ।"
 
 #. translators: 1: how many images were found, 2: how many are new, 3: how many changed.
-#: includes/class-cli.php:361
+#: includes/class-cli.php:366
 #, php-format
 msgid "Found %1$s image: %2$s new, %3$s changed."
 msgid_plural "Found %1$s images: %2$s new, %3$s changed."
 msgstr[0] "%1$s छवि मिली: %2$s नई, %3$s बदली हुई।"
 msgstr[1] "%1$s छवियाँ मिलीं: %2$s नई, %3$s बदली हुई।"
 
-#: includes/class-cli.php:399
-#: includes/class-cli.php:428
+#: includes/class-cli.php:404
+#: includes/class-cli.php:433
 msgid "No bulk run is going."
 msgstr "कोई थोक प्रक्रिया नहीं चल रही है।"
 
-#: includes/class-cli.php:432
+#: includes/class-cli.php:437
 msgid "Stopped."
 msgstr "बंद किया गया।"
 
-#: includes/class-cli.php:497
+#: includes/class-cli.php:502
 msgid "The run goes on in the background. See how far it got with: wp iminify status"
 msgstr "प्रक्रिया बैकग्राउंड में चलती रहती है। यह कहाँ तक पहुँची, यह देखें: wp iminify status"
 
-#: includes/class-cli.php:518
+#: includes/class-cli.php:523
 msgid "Bulk run"
 msgstr "थोक प्रक्रिया"
 
 #. translators: %s: the date and time the alt texts come back.
-#: includes/class-cli.php:612
+#: includes/class-cli.php:672
 #, php-format
 msgid "The account's AI alt texts for the day are used up. The run goes on in the background when they come back on %s."
 msgstr "खाते के दिन के AI वैकल्पिक पाठ खत्म हो गए हैं। %s को उनके वापस आने पर प्रक्रिया बैकग्राउंड में आगे चलेगी।"
 
-#: includes/class-cli.php:620
-#: includes/class-cli.php:647
+#: includes/class-cli.php:680
+#: includes/class-cli.php:707
 msgid "The run waits for this site's connection to Iminify, and goes on in the background once it works."
 msgstr "प्रक्रिया इस साइट के Iminify कनेक्शन की प्रतीक्षा करती है, और उसके काम करने लगते ही बैकग्राउंड में आगे चलती है।"
 
-#: includes/class-cli.php:628
+#: includes/class-cli.php:688
 msgid "The run goes on in the background once it stops."
 msgstr "उसके बंद होते ही प्रक्रिया बैकग्राउंड में आगे चलेगी।"
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/class-cli.php:639
+#: includes/class-cli.php:699
 #, php-format
 msgid "The account's images for the day are used up. The run goes on in the background when the next batch opens on %s."
 msgstr "खाते की दिन की छवियाँ खत्म हो गई हैं। %s को अगला बैच खुलने पर प्रक्रिया बैकग्राउंड में आगे चलेगी।"
 
-#: includes/class-cli.php:661
+#: includes/class-cli.php:721
 msgid "The run was stopped."
 msgstr "प्रक्रिया बंद कर दी गई।"
 
-#: includes/class-cli.php:668
+#: includes/class-cli.php:728
 msgid "The run paused: the server is low on disk space. Free some up, then run: wp iminify run"
 msgstr "प्रक्रिया रुक गई: सर्वर पर डिस्क स्थान कम है। कुछ जगह खाली करें, फिर चलाएँ: wp iminify run"
 
-#: includes/class-cli.php:671
+#: includes/class-cli.php:731
 msgid "The run was paused. Carry on with: wp iminify run"
 msgstr "प्रक्रिया रोक दी गई। इससे जारी रखें: wp iminify run"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:680
+#: includes/class-cli.php:740
 #, php-format
 msgid "%s image couldn't be restored. Its panel in the media library says why."
 msgid_plural "%s images couldn't be restored. Their panels in the media library say why."
@@ -1094,8 +1094,8 @@ msgstr[0] "%s छवि बहाल नहीं हो सकी। मीड�
 msgstr[1] "%s छवियाँ बहाल नहीं हो सकीं। मीडिया लाइब्रेरी में उनके पैनल कारण बताते हैं।"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:690
-#: assets/build/bulk.js:27
+#: includes/class-cli.php:750
+#: assets/build/bulk.js:29
 #, php-format,js-format
 msgid "%s image was left as it is: another plugin converted it to WebP or AVIF, and only that plugin can put its original back."
 msgid_plural "%s images were left as they are: other plugins converted them to WebP or AVIF, and only those plugins can put their originals back."
@@ -1103,8 +1103,8 @@ msgstr[0] "%s छवि जस की तस छोड़ी गई: किस�
 msgstr[1] "%s छवियाँ जस की तस छोड़ी गईं: दूसरे प्लगइनों ने उन्हें WebP या AVIF में बदला था, और केवल वही प्लगइन उनकी मूल फ़ाइलें वापस ला सकते हैं।"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:698
-#: assets/build/bulk.js:29
+#: includes/class-cli.php:758
+#: assets/build/bulk.js:31
 #, php-format,js-format
 msgid "%s image was left as the other plugin made it: its original is gone, too large to send, or only that plugin can put it back. Its panel in the media library says which."
 msgid_plural "%s images were left as the other plugins made them: their originals are gone, too large to send, or only those plugins can put them back. Their panels in the media library say which."
@@ -1112,8 +1112,8 @@ msgstr[0] "%s छवि वैसी ही छोड़ी गई जैसी 
 msgstr[1] "%s छवियाँ वैसी ही छोड़ी गईं जैसी दूसरे प्लगइनों ने उन्हें बनाया था: उनकी मूल फ़ाइलें नहीं रहीं, भेजने के लिए बहुत बड़ी हैं, या केवल वही प्लगइन उन्हें वापस ला सकते हैं। मीडिया लाइब्रेरी में उनके पैनल बताते हैं कि कारण कौन-सा है।"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:706
-#: assets/build/bulk.js:28
+#: includes/class-cli.php:766
+#: assets/build/bulk.js:30
 #, php-format,js-format
 msgid "%s image was left as it is: it shares its files with another attachment, or has alt text by now."
 msgid_plural "%s images were left as they are: they share their files with another attachment, or have alt text by now."
@@ -1121,8 +1121,8 @@ msgstr[0] "%s छवि जस की तस छोड़ी गई: वह अ�
 msgstr[1] "%s छवियाँ जस की तस छोड़ी गईं: वे अपनी फ़ाइलें किसी दूसरे अनुलग्नक के साथ साझा करती हैं, या उनमें अब तक वैकल्पिक पाठ आ चुका है।"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:714
-#: assets/build/bulk.js:30
+#: includes/class-cli.php:774
+#: assets/build/bulk.js:32
 #, php-format,js-format
 msgid "%s image has no original to go from, or changed since it was optimized, so nothing was made for it."
 msgid_plural "%s images have no original to go from, or changed since they were optimized, so nothing was made for them."
@@ -1130,7 +1130,7 @@ msgstr[0] "%s छवि की कोई मूल फ़ाइल नहीं 
 msgstr[1] "%s छवियों की कोई मूल फ़ाइल नहीं है जिससे शुरू किया जा सके, या ऑप्टिमाइज़ होने के बाद वे बदल गई हैं, इसलिए उनके लिए कुछ नहीं बनाया गया।"
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:724
+#: includes/class-cli.php:784
 #, php-format
 msgid "%s file restored."
 msgid_plural "%s files restored."
@@ -1138,7 +1138,7 @@ msgstr[0] "%s फ़ाइल बहाल की गई।"
 msgstr[1] "%s फ़ाइलें बहाल की गईं।"
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:726
+#: includes/class-cli.php:786
 #, php-format
 msgid "%s file sent to Iminify."
 msgid_plural "%s files sent to Iminify."
@@ -1146,7 +1146,7 @@ msgstr[0] "%s फ़ाइल Iminify को भेजी गई।"
 msgstr[1] "%s फ़ाइलें Iminify को भेजी गईं।"
 
 #. translators: 1: how many files are optimized, 2: how many the folders have, 3: how many failed.
-#: includes/class-cli.php:731
+#: includes/class-cli.php:791
 #, php-format
 msgid "Your folders have %1$s of %2$s file optimized, %3$s failed."
 msgid_plural "Your folders have %1$s of %2$s files optimized, %3$s failed."
@@ -1154,7 +1154,7 @@ msgstr[0] "आपके फ़ोल्डरों में %2$s फ़ाइ�
 msgstr[1] "आपके फ़ोल्डरों में %2$s फ़ाइलें हैं। ऑप्टिमाइज़ की गईं: %1$s, विफल: %3$s।"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:744
+#: includes/class-cli.php:804
 #, php-format
 msgid "%s image restored."
 msgid_plural "%s images restored."
@@ -1162,7 +1162,7 @@ msgstr[0] "%s छवि बहाल की गई।"
 msgstr[1] "%s छवियाँ बहाल की गईं।"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:746
+#: includes/class-cli.php:806
 #, php-format
 msgid "%s image sent to Iminify."
 msgid_plural "%s images sent to Iminify."
@@ -1170,7 +1170,7 @@ msgstr[0] "%s छवि Iminify को भेजी गई।"
 msgstr[1] "%s छवियाँ Iminify को भेजी गईं।"
 
 #. translators: 1: how many images are optimized, 2: how many the library has, 3: how many failed.
-#: includes/class-cli.php:751
+#: includes/class-cli.php:811
 #, php-format
 msgid "The library has %1$s of %2$s image optimized, %3$s failed."
 msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
@@ -1178,12 +1178,12 @@ msgstr[0] "लाइब्रेरी में %2$s छवि है। ऑप
 msgstr[1] "लाइब्रेरी में %2$s छवियाँ हैं। ऑप्टिमाइज़ की गईं: %1$s, विफल: %3$s।"
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:799
+#: includes/class-cli.php:860
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s कोई अनुलग्नक नहीं है।"
 
-#: includes/class-cli.php:820
+#: includes/class-cli.php:881
 msgid "This account can't run bulk commands."
 msgstr "यह खाता थोक कमांड नहीं चला सकता।"
 
@@ -1399,7 +1399,7 @@ msgstr "यह कनेक्शन अब उपयोग नहीं हो 
 
 #: includes/class-messages.php:162
 #: includes/media/class-alt-text.php:242
-#: includes/media/class-bulk.php:263
+#: includes/media/class-bulk.php:284
 msgid "AI alt text is off for this site. Turn it on in the plugin's settings first."
 msgstr "इस साइट के लिए AI वैकल्पिक पाठ बंद है। पहले इसे प्लगइन की सेटिंग्स में चालू करें।"
 
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "ऑप्टिमाइज़ नहीं हुई: सर्वर पर डिस्क स्थान कम है। कुछ जगह खाली करें, फिर इस छवि को ऑप्टिमाइज़ करें।"
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:350
+#: includes/media/class-optimizer.php:351
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "नहीं भेजी गई: इस सर्वर का PHP zip फ़ाइलें नहीं खोल सकता। अपने होस्ट से PHP का zip एक्सटेंशन चालू करने को कहें।"
 
@@ -1706,30 +1706,30 @@ msgstr "वह फ़ोल्डर पहले से सूची में 
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "सूची में जितने फ़ोल्डर हो सकते हैं, उतने हैं। कोई एक हटाएँ, या वह फ़ोल्डर चुनें जिसमें इनमें से कई हैं।"
 
-#: includes/folders/class-optimizer.php:152
-#: includes/media/class-optimizer.php:308
+#: includes/folders/class-optimizer.php:153
+#: includes/media/class-optimizer.php:309
 msgid "Update the Iminify plugin first."
 msgstr "पहले Iminify प्लगइन अपडेट करें।"
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:162
-#: includes/media/class-optimizer.php:318
+#: includes/folders/class-optimizer.php:163
+#: includes/media/class-optimizer.php:319
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "आपके खाते की दिन की छवियाँ खत्म हो गई हैं। अगला बैच %s को खुलेगा।"
 
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:330
-#: includes/media/class-optimizer.php:345
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:331
+#: includes/media/class-optimizer.php:346
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "सर्वर पर डिस्क स्थान कम है। कुछ जगह खाली करें, फिर इस छवि को ऑप्टिमाइज़ करें।"
 
-#: includes/folders/class-optimizer.php:177
-#: includes/media/class-optimizer.php:326
+#: includes/folders/class-optimizer.php:178
+#: includes/media/class-optimizer.php:327
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "इस छवि की कोई मूल फ़ाइल नहीं रखी गई, इसलिए इसे फिर से ऑप्टिमाइज़ नहीं किया जा सकता।"
 
-#: includes/folders/class-optimizer.php:183
+#: includes/folders/class-optimizer.php:184
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "यह छवि भेजने के लिए बहुत बड़ी है: आपके प्लान के अधिकतम फ़ाइल आकार से ज़्यादा, या इस सर्वर की मेमोरी की क्षमता से ज़्यादा।"
 
@@ -1737,67 +1737,67 @@ msgstr "यह छवि भेजने के लिए बहुत बड़
 msgid "This image already has alt text, or its text is on the way."
 msgstr "इस छवि में पहले से वैकल्पिक पाठ है, या उसका पाठ आ रहा है।"
 
-#: includes/media/class-bulk.php:224
+#: includes/media/class-bulk.php:245
 msgid "A bulk run is already going. Stop it first."
 msgstr "एक थोक प्रक्रिया पहले से चल रही है। पहले उसे बंद करें।"
 
-#: includes/media/class-bulk.php:229
+#: includes/media/class-bulk.php:250
 msgid "The files in other folders are optimized, sent again or restored, all of them at once."
 msgstr "अन्य फ़ोल्डरों की फ़ाइलें ऑप्टिमाइज़ की जाती हैं, फिर से भेजी जाती हैं या बहाल की जाती हैं, सभी एक साथ।"
 
-#: includes/media/class-bulk.php:233
+#: includes/media/class-bulk.php:254
 msgid "Iminify is still looking through your folders. Start again once it has finished."
 msgstr "Iminify अभी भी आपके फ़ोल्डरों को देख रहा है। उसके पूरा होने के बाद फिर से शुरू करें।"
 
-#: includes/media/class-bulk.php:251
+#: includes/media/class-bulk.php:272
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "सर्वर पर डिस्क स्थान कम है। कुछ जगह खाली करें, फिर दोबारा शुरू करें।"
 
-#: includes/media/class-bulk.php:1242
+#: includes/media/class-bulk.php:1353
 msgid "Choose a folder first."
 msgstr "पहले कोई फ़ोल्डर चुनें।"
 
-#: includes/media/class-bulk.php:1247
+#: includes/media/class-bulk.php:1358
 msgid "No optimized file is left to restore in your folders."
 msgstr "आपके फ़ोल्डरों में बहाल करने के लिए कोई ऑप्टिमाइज़ की गई फ़ाइल नहीं बची है।"
 
-#: includes/media/class-bulk.php:1249
+#: includes/media/class-bulk.php:1360
 msgid "No file in your folders failed."
 msgstr "आपके फ़ोल्डरों की कोई फ़ाइल विफल नहीं हुई।"
 
-#: includes/media/class-bulk.php:1251
+#: includes/media/class-bulk.php:1362
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "आपके फ़ोल्डरों की हर फ़ाइल पहले से ऑप्टिमाइज़ है या रास्ते में है।"
 
-#: includes/media/class-bulk.php:1256
+#: includes/media/class-bulk.php:1367
 msgid "No optimized image is left to restore."
 msgstr "बहाल करने के लिए कोई ऑप्टिमाइज़ की गई छवि नहीं बची है।"
 
-#: includes/media/class-bulk.php:1260
+#: includes/media/class-bulk.php:1371
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "दूसरे प्लगइन द्वारा ऑप्टिमाइज़ की गई किसी भी छवि की ऐसी मूल फ़ाइल नहीं बची जिससे उसे फिर से ऑप्टिमाइज़ किया जा सके।"
 
-#: includes/media/class-bulk.php:1264
+#: includes/media/class-bulk.php:1375
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "हर छवि में पहले से वैकल्पिक पाठ है, या उसका पाठ आ रहा है।"
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "हर ऑप्टिमाइज़ की गई छवि में वह सब है जो आपकी साइट अब माँगती है।"
 
-#: includes/media/class-bulk.php:1267
+#: includes/media/class-bulk.php:1378
 msgid "Every image is already optimized or on its way."
 msgstr "हर छवि पहले से ऑप्टिमाइज़ है या रास्ते में है।"
 
-#: includes/media/class-optimizer.php:229
+#: includes/media/class-optimizer.php:230
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Iminify के ऑप्टिमाइज़ करने के बाद यह छवि बदल गई है, इसलिए इसके बजाय इसे फिर से ऑप्टिमाइज़ करें।"
 
-#: includes/media/class-optimizer.php:233
+#: includes/media/class-optimizer.php:234
 msgid "This image lacks nothing your site asks for now."
 msgstr "इस छवि में वह सब है जो आपकी साइट अब माँगती है।"
 
-#: includes/media/class-optimizer.php:340
+#: includes/media/class-optimizer.php:341
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "इस छवि की मूल फ़ाइल भेजने के लिए बहुत बड़ी है: आपके प्लान के अधिकतम फ़ाइल आकार से ज़्यादा, या इस सर्वर की मेमोरी की क्षमता से ज़्यादा।"
 
@@ -1988,7 +1988,7 @@ msgid "Connect this site to Iminify to audit its pages."
 msgstr "इसके पृष्ठों का ऑडिट करने के लिए इस साइट को Iminify से कनेक्ट करें।"
 
 #: assets/build/audit.js:2
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Go to the settings"
 msgstr "सेटिंग्स पर जाएँ"
 
@@ -2567,52 +2567,52 @@ msgstr "आपके खाते के दिन के AI वैकल्प�
 msgid "Iminify is busy with the images already sent. The run sends more at %s."
 msgstr "Iminify पहले भेजी गई छवियों में व्यस्त है। प्रक्रिया %s को और छवियाँ भेजेगी।"
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "Keep this page open: the images go out while it is."
 msgstr "यह पृष्ठ खुला रखें: जब तक यह खुला है, छवियाँ भेजी जाती रहेंगी।"
 
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 msgid "The run goes on in the background, so you can leave this page."
 msgstr "प्रक्रिया बैकग्राउंड में चलती रहती है, इसलिए आप यह पृष्ठ छोड़ सकते हैं।"
 
 #. translators: %s: what Site Health's loopback check found.
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #, js-format
 msgid "Site Health says: %s"
 msgstr "साइट स्वास्थ्य के अनुसार: %s"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "If this site asks for a password before it opens, put that user name and password in wp-config.php so its scheduled tasks can reach it:"
 msgstr "अगर यह साइट खुलने से पहले पासवर्ड माँगती है, तो वह उपयोगकर्ता नाम और पासवर्ड wp-config.php में डालें, ताकि इसके निर्धारित कार्य इस तक पहुँच सकें:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open instead, or carry it on from the shell:"
 msgstr "इसके बजाय इसे इस पृष्ठ के खुले रहते चलाएँ, या शेल से इसे जारी रखें:"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Run it while this page is open"
 msgstr "इसे इस पृष्ठ के खुले रहते चलाएँ"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 #: assets/build/settings.js:9
 msgid "Compare the plans"
 msgstr "प्लान की तुलना करें"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "Connect this site to Iminify to optimize its images."
 msgstr "इसकी छवियों को ऑप्टिमाइज़ करने के लिए इस साइट को Iminify से कनेक्ट करें।"
 
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:19
 msgid "The server is low on disk space, so nothing is optimized until some is freed."
 msgstr "सर्वर पर डिस्क स्थान कम है, इसलिए कुछ जगह खाली होने तक कुछ भी ऑप्टिमाइज़ नहीं होगा।"
 
-#: assets/build/bulk.js:17
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:19
+#: assets/build/bulk.js:22
 msgid "Optimize the library"
 msgstr "लाइब्रेरी ऑप्टिमाइज़ करें"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:18
+#: assets/build/bulk.js:20
 #, js-format
 msgid "%s image is not optimized yet."
 msgid_plural "%s images are not optimized yet."
@@ -2620,51 +2620,51 @@ msgstr[0] "%s छवि अभी ऑप्टिमाइज़ नहीं �
 msgstr[1] "%s छवियाँ अभी ऑप्टिमाइज़ नहीं हुई हैं।"
 
 #. translators: 1: the disk space the backups need, such as "120 MB", 2: the free space.
-#: assets/build/bulk.js:19
+#: assets/build/bulk.js:21
 #, js-format
 msgid "Their backups need about %1$s of disk space (%2$s free)."
 msgstr "उनके बैकअप के लिए लगभग %1$s डिस्क स्थान चाहिए (%2$s खाली)।"
 
 #. translators: %s: the disk space the backups need, such as "120 MB".
-#: assets/build/bulk.js:20
+#: assets/build/bulk.js:22
 #, js-format
 msgid "Their backups need about %s of disk space."
 msgstr "उनके बैकअप के लिए लगभग %s डिस्क स्थान चाहिए।"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 #, js-format
 msgid "Send the %s failed image again"
 msgid_plural "Send the %s failed images again"
 msgstr[0] "%s विफल छवि फिर से भेजें"
 msgstr[1] "%s विफल छवियाँ फिर से भेजें"
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Nothing to optimize yet."
 msgstr "अभी ऑप्टिमाइज़ करने को कुछ नहीं है।"
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "Every image is optimized or on its way."
 msgstr "हर छवि ऑप्टिमाइज़ है या रास्ते में है।"
 
-#: assets/build/bulk.js:21
+#: assets/build/bulk.js:23
 msgid "No image is waiting to be optimized."
 msgstr "कोई छवि ऑप्टिमाइज़ होने की प्रतीक्षा में नहीं है।"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 #, js-format
 msgid "%s image was restored, and stays as it is: a run never takes an image someone put back. Optimize it again from its panel in the media library."
 msgid_plural "%s images were restored, and stay as they are: a run never takes an image someone put back. Optimize one again from its panel in the media library."
 msgstr[0] "%s छवि बहाल की गई थी, और जस की तस रहेगी: कोई प्रक्रिया ऐसी छवि नहीं लेती जिसे किसी ने बहाल किया हो। मीडिया लाइब्रेरी में उसके पैनल से उसे फिर से ऑप्टिमाइज़ करें।"
 msgstr[1] "%s छवियाँ बहाल की गई थीं, और जस की तस रहेंगी: कोई प्रक्रिया ऐसी छवि नहीं लेती जिसे किसी ने बहाल किया हो। मीडिया लाइब्रेरी में किसी छवि के पैनल से उसे फिर से ऑप्टिमाइज़ करें।"
 
-#: assets/build/bulk.js:22
+#: assets/build/bulk.js:24
 msgid "Missing files"
 msgstr "गायब फ़ाइलें"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:23
+#: assets/build/bulk.js:25
 #, js-format
 msgid "%s optimized image lacks a format your site asks for now."
 msgid_plural "%s optimized images lack a format your site asks for now."
@@ -2672,162 +2672,162 @@ msgstr[0] "%s ऑप्टिमाइज़ की गई छवि में �
 msgstr[1] "%s ऑप्टिमाइज़ की गई छवियों में कोई ऐसा प्रारूप छूटा है जो आपकी साइट अब माँगती है।"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 #, js-format
 msgid "%s optimized image may lack a size your site makes now."
 msgid_plural "%s optimized images may lack a size your site makes now."
 msgstr[0] "%s ऑप्टिमाइज़ की गई छवि में शायद कोई ऐसा आकार छूटा है जो आपकी साइट अब बनाती है।"
 msgstr[1] "%s ऑप्टिमाइज़ की गई छवियों में शायद कोई ऐसा आकार छूटा है जो आपकी साइट अब बनाती है।"
 
-#: assets/build/bulk.js:24
+#: assets/build/bulk.js:26
 msgid "Alt text"
 msgstr "वैकल्पिक पाठ"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 #, js-format
 msgid "%s image has no alt text."
 msgid_plural "%s images have no alt text."
 msgstr[0] "%s छवि में वैकल्पिक पाठ नहीं है।"
 msgstr[1] "%s छवियों में वैकल्पिक पाठ नहीं है।"
 
-#: assets/build/bulk.js:25
+#: assets/build/bulk.js:27
 msgid "Send a small copy of each of these images to write its alt text? Each counts as one of your AI alt texts for the day, and an alt text someone wrote is never replaced."
 msgstr "वैकल्पिक पाठ लिखने के लिए इनमें से हर छवि का एक छोटा संस्करण भेजें? हर एक दिन के आपके AI वैकल्पिक पाठों में से एक गिना जाएगा, और किसी का लिखा वैकल्पिक पाठ कभी नहीं बदला जाता।"
 
 #. translators: %s: how many AI alt texts are left today.
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 #, js-format
 msgid "%s AI alt text left today."
 msgid_plural "%s AI alt texts left today."
 msgstr[0] "आज %s AI वैकल्पिक पाठ बाकी है।"
 msgstr[1] "आज %s AI वैकल्पिक पाठ बाकी हैं।"
 
-#: assets/build/bulk.js:26
+#: assets/build/bulk.js:28
 msgid "Send these images again to make what they lack? Each counts as one more image, and keeps its other files unless Iminify makes them smaller."
 msgstr "जो छूटा है उसे बनाने के लिए ये छवियाँ फिर से भेजें? हर एक, एक और छवि गिनी जाएगी, और उसकी बाकी फ़ाइलें जस की तस रहेंगी, जब तक Iminify उन्हें छोटा न कर दे।"
 
-#: assets/build/bulk.js:30
+#: assets/build/bulk.js:32
 msgid "Optimize them again from their originals"
 msgstr "इन्हें इनकी मूल फ़ाइलों से फिर से ऑप्टिमाइज़ करें"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 #, js-format
 msgid "%s image another plugin optimized kept its original. Iminify can optimize it again from that original and keep its own backup of it. The original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgid_plural "%s images other plugins optimized kept their originals. Iminify can optimize them again from those originals and keep its own backup of each. Each original goes back first, unless the image was converted to WebP or AVIF: then its files are made again in that format, under the same names."
 msgstr[0] "दूसरे प्लगइन द्वारा ऑप्टिमाइज़ की गई %s छवि की मूल फ़ाइल बची हुई है। Iminify उसे उस मूल फ़ाइल से फिर से ऑप्टिमाइज़ कर सकता है और उसका अपना बैकअप रख सकता है। पहले मूल फ़ाइल वापस आती है, जब तक कि छवि WebP या AVIF में न बदली गई हो: तब उसकी फ़ाइलें उसी प्रारूप में, उन्हीं नामों से, फिर से बनाई जाती हैं।"
 msgstr[1] "दूसरे प्लगइनों द्वारा ऑप्टिमाइज़ की गई %s छवियों की मूल फ़ाइलें बची हुई हैं। Iminify उन्हें उन मूल फ़ाइलों से फिर से ऑप्टिमाइज़ कर सकता है और हर एक का अपना बैकअप रख सकता है। पहले हर मूल फ़ाइल वापस आती है, जब तक कि छवि WebP या AVIF में न बदली गई हो: तब उसकी फ़ाइलें उसी प्रारूप में, उन्हीं नामों से, फिर से बनाई जाती हैं।"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Optimize these images again from their originals? Each counts as one more image, and one whose original only its plugin can put back is left as it is."
 msgstr "इन छवियों को उनकी मूल फ़ाइलों से फिर से ऑप्टिमाइज़ करें? हर एक, एक और छवि गिनी जाएगी, और जिस छवि की मूल फ़ाइल केवल उसका प्लगइन वापस ला सकता है, वह जस की तस छोड़ी जाएगी।"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "LiteSpeed Cache is active. Whenever WordPress makes an image's sizes again (Regenerate Thumbnails, or replacing an image), it deletes the WebP and AVIF copies beside it and puts back the old files it kept of an image it optimized, so Iminify reads that image as changed. \"Remove Original Image Backups\", under LiteSpeed Cache, Image Optimization, stops it putting old files back."
 msgstr "LiteSpeed Cache सक्रिय है। जब भी WordPress किसी छवि के आकार फिर से बनाता है (Regenerate Thumbnails से, या कोई छवि बदलने पर), LiteSpeed Cache उसके साथ की WebP और AVIF प्रतियाँ मिटा देता है और अपनी ऑप्टिमाइज़ की गई छवि की रखी हुई पुरानी फ़ाइलें वापस रख देता है, इसलिए Iminify उस छवि को बदली हुई मानता है। LiteSpeed Cache, Image Optimization में \"Remove Original Image Backups\" उसे पुरानी फ़ाइलें वापस रखने से रोकता है।"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "In the background"
 msgstr "बैकग्राउंड में"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "So you can leave this page."
 msgstr "ताकि आप यह पृष्ठ छोड़ सकें।"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "While this page is open"
 msgstr "जब तक यह पृष्ठ खुला है"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "For a host whose scheduled tasks don't run."
 msgstr "उस होस्ट के लिए जिसके निर्धारित कार्य नहीं चलते।"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Run it"
 msgstr "चलाएँ"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "Your plan"
 msgstr "आपका प्लान"
 
-#: assets/build/bulk.js:31
+#: assets/build/bulk.js:33
 msgid "all today"
 msgstr "आज ही सब"
 
 #. translators: %d: how many days.
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 #, js-format
 msgid "about %d day"
 msgid_plural "about %d days"
 msgstr[0] "लगभग %d दिन"
 msgstr[1] "लगभग %d दिन"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Your plan's daily images cover them all today."
 msgstr "आपके प्लान की दैनिक छवियाँ आज ही इन सबके लिए काफ़ी हैं।"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "The run goes on by itself each day."
 msgstr "प्रक्रिया हर दिन अपने आप आगे चलती है।"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "See the plans"
 msgstr "प्लान देखें"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Other folders"
 msgstr "अन्य फ़ोल्डर"
 
-#: assets/build/bulk.js:32
+#: assets/build/bulk.js:34
 msgid "Optimize the images in your theme and other folders outside the media library, where they are, with a backup of each."
 msgstr "अपनी थीम और मीडिया लाइब्रेरी के बाहर के अन्य फ़ोल्डरों की छवियों को उनकी जगह पर ही ऑप्टिमाइज़ करें, हर एक के बैकअप के साथ।"
 
 #. translators: 1: how many images the folders hold, 2: how many are optimized, 3: how many aren't yet.
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 #, js-format
 msgid "%1$s image in your folders: %2$s optimized, %3$s not yet."
 msgid_plural "%1$s images in your folders: %2$s optimized, %3$s not yet."
 msgstr[0] "आपके फ़ोल्डरों में %1$s छवि है। ऑप्टिमाइज़ की गई: %2$s, अभी बाकी: %3$s।"
 msgstr[1] "आपके फ़ोल्डरों में %1$s छवियाँ हैं। ऑप्टिमाइज़ की गईं: %2$s, अभी बाकी: %3$s।"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Iminify is still looking through them."
 msgstr "Iminify अभी भी इन्हें देख रहा है।"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image in your folders back as it was? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "आपके फ़ोल्डरों की हर ऑप्टिमाइज़ की गई छवि को पहले जैसा कर दें? उनकी WebP और AVIF प्रतियाँ मिटा दी जाती हैं; बैकअप बने रहते हैं।"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore all"
 msgstr "सभी बहाल करें"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "See the images"
 msgstr "छवियाँ देखें"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Optimize them"
 msgstr "इन्हें ऑप्टिमाइज़ करें"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Send the failed again"
 msgstr "विफल छवियाँ फिर से भेजें"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Choose folders"
 msgstr "फ़ोल्डर चुनें"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Restore the library"
 msgstr "लाइब्रेरी बहाल करें"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded, from its backup, with its sizes made again by WordPress. Do this before removing the plugin if you want your originals back in place. An image another plugin converted to WebP or AVIF stays as it is, since only that plugin can put its original back."
 msgstr "हर ऑप्टिमाइज़ की गई छवि को उसके बैकअप से वैसा कर दें जैसी वह अपलोड हुई थी, और WordPress उसके आकार फिर से बनाएगा। अगर आप अपनी मूल फ़ाइलें वापस अपनी जगह पर चाहते हैं, तो प्लगइन हटाने से पहले यह करें। जिस छवि को किसी दूसरे प्लगइन ने WebP या AVIF में बदला है, वह जस की तस रहती है, क्योंकि केवल वही प्लगइन उसकी मूल फ़ाइल वापस ला सकता है।"
 
-#: assets/build/bulk.js:33
+#: assets/build/bulk.js:35
 msgid "Put every optimized image back as it was uploaded? Their WebP and AVIF copies are deleted; the backups stay."
 msgstr "हर ऑप्टिमाइज़ की गई छवि को वैसा कर दें जैसी वह अपलोड हुई थी? उनकी WebP और AVIF प्रतियाँ मिटा दी जाती हैं; बैकअप बने रहते हैं।"
 
@@ -3741,3 +3741,20 @@ msgstr "https://www.iminify.com/wordpress-plugin"
 #, js-format
 msgid "%1$s becomes %2$s"
 msgstr "%1$s से बदलकर %2$s हो जाता है"
+
+#. translators: %s: how many images.
+#: includes/class-cli.php:625
+#: assets/build/bulk.js:18
+#, php-format,js-format
+msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
+msgstr[0] "पहले से Iminify की ओर जा रही %s छवि की प्रतीक्षा में। जैसे ही वह पूरी होगी, प्रक्रिया अपनी छवियाँ भेजेगी।"
+msgstr[1] "पहले से Iminify की ओर जा रही %s छवियों की प्रतीक्षा में। जैसे-जैसे वे पूरी होंगी, प्रक्रिया अपनी छवियाँ भेजेगी।"
+
+#. translators: %s: how many images.
+#: assets/build/bulk.js:17
+#, js-format
+msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
+msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."
+msgstr[0] "पहले से Iminify की ओर जा रही %s छवि की प्रतीक्षा में। यह पृष्ठ खुला रखें: जैसे ही वह पूरी होगी, प्रक्रिया अपनी छवियाँ भेजेगी।"
+msgstr[1] "पहले से Iminify की ओर जा रही %s छवियों की प्रतीक्षा में। यह पृष्ठ खुला रखें: जैसे-जैसे वे पूरी होंगी, प्रक्रिया अपनी छवियाँ भेजेगी।"
