@@ -92,6 +92,26 @@ class Optimizer {
 	const PRIORITY_COLLECT = 3;
 
 	/**
+	 * Seconds from a group's source arriving to its first check. Iminify makes
+	 * a library image's files in seconds, and a finished group not yet checked
+	 * still holds its place in a bulk run's window while the service waits for
+	 * the next image, so the first look comes soon.
+	 */
+	const FIRST_CHECK = 5;
+
+	/**
+	 * Seconds until the next look at a group still being made, both pipelines':
+	 * soon while it is young, easing to a minute as it takes longer, so a group
+	 * finished in seconds is collected within seconds and one waiting behind
+	 * others costs a look a minute.
+	 *
+	 * @param int $opened When the group opened.
+	 */
+	public static function next_check( int $opened ): int {
+		return (int) min( MINUTE_IN_SECONDS, self::FIRST_CHECK + max( 0, time() - $opened ) / 6 );
+	}
+
+	/**
 	 * Tries for a call that failed on the way (the service out of reach, or a 5xx) before the attachment shows the error.
 	 */
 	const MAX_ATTEMPTS = 6;
@@ -984,8 +1004,7 @@ class Optimizer {
 		}
 
 		if ( 'finished' !== $status ) {
-			/* Every 10 s at first, easing to a minute as the group takes longer. */
-			self::later( $attachment, self::CHECK_HOOK, array( $attachment ), (int) min( MINUTE_IN_SECONDS, 10 + ( time() - (int) ( $group['opened'] ?? time() ) ) / 6 ), false );
+			self::later( $attachment, self::CHECK_HOOK, array( $attachment ), self::next_check( (int) ( $group['opened'] ?? time() ) ), false );
 
 			return;
 		}
@@ -1048,7 +1067,7 @@ class Optimizer {
 		}
 
 		Records::update( $attachment, array( 'group' => array_merge( $group, array( 'sent' => ! is_wp_error( $sent ) ) ) ) );
-		self::later( $attachment, self::CHECK_HOOK, array( $attachment ), is_wp_error( $sent ) ? 0 : 15, false );
+		self::later( $attachment, self::CHECK_HOOK, array( $attachment ), is_wp_error( $sent ) ? 0 : self::FIRST_CHECK, false );
 	}
 
 	/**

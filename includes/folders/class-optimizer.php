@@ -465,7 +465,7 @@ class Optimizer {
 		}
 
 		if ( 'finished' !== $status ) {
-			self::later( $id, self::CHECK_HOOK, array( $id ), (int) min( MINUTE_IN_SECONDS, 10 + ( time() - (int) ( $group['opened'] ?? time() ) ) / 6 ), false );
+			self::later( $id, self::CHECK_HOOK, array( $id ), Media_Optimizer::next_check( (int) ( $group['opened'] ?? time() ) ), false );
 
 			return;
 		}
@@ -504,7 +504,7 @@ class Optimizer {
 		}
 
 		Table::update( $id, array( 'group' => array_merge( $group, array( 'sent' => ! is_wp_error( $sent ) ) ) ) );
-		self::later( $id, self::CHECK_HOOK, array( $id ), is_wp_error( $sent ) ? 0 : 15, false );
+		self::later( $id, self::CHECK_HOOK, array( $id ), is_wp_error( $sent ) ? 0 : Media_Optimizer::FIRST_CHECK, false );
 	}
 
 	/**

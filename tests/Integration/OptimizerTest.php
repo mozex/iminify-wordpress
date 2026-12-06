@@ -573,6 +573,34 @@ class OptimizerTest extends WP_UnitTestCase {
 		$this->assertGreaterThanOrEqual( time() + 44, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $other ), Optimizer::GROUP ) );
 	}
 
+	public function test_a_group_is_checked_soon_after_its_source_goes_and_often_while_it_is_young(): void {
+		$id = $this->attachment();
+
+		Optimizer::optimize( $id, Optimizer::BULK );
+
+		$this->assertTrue( Records::get( $id )['group']['sent'] );
+		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* Still being made a minute after it opened: looked at again a few seconds on, never ten or more. */
+		$answer           = Api_Stub::fixture( 'group' )['data'];
+		$answer['status'] = 'in_progress';
+		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
+		Records::update( $id, array( 'group' => array_merge( Records::get( $id )['group'], array( 'opened' => time() - 60 ) ) ) );
+		as_unschedule_all_actions( Optimizer::CHECK_HOOK );
+
+		Optimizer::check( $id );
+
+		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK + 10, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* One that has waited an hour behind others is looked at once a minute. */
+		Records::update( $id, array( 'group' => array_merge( Records::get( $id )['group'], array( 'opened' => time() - HOUR_IN_SECONDS ) ) ) );
+		as_unschedule_all_actions( Optimizer::CHECK_HOOK );
+
+		Optimizer::check( $id );
+
+		$this->assertEqualsWithDelta( time() + MINUTE_IN_SECONDS, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+	}
+
 	public function test_a_backup_of_a_file_replaced_in_place_is_moved_aside_and_the_new_original_kept(): void {
 		$id       = $this->attachment();
 		$attached = (string) get_attached_file( $id );

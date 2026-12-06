@@ -431,6 +431,30 @@ class FoldersTest extends WP_UnitTestCase {
 		$this->assertSame( 0, Bulk::counts()['restored'], 'The library counts its own images alone.' );
 	}
 
+	public function test_a_files_group_is_checked_soon_after_its_source_goes_and_often_while_it_is_young(): void {
+		$this->folder( array( 'photo.jpg' => 'canola.jpg' ) );
+		Folders::add( self::FOLDER );
+		Scanner::start();
+		Scanner::finish();
+		$id = $this->ids()[ self::FOLDER . '/photo.jpg' ];
+
+		Optimizer::queue( $id, Media_Optimizer::BULK );
+		Optimizer::optimize( $id, Media_Optimizer::BULK );
+
+		$this->assertTrue( Table::get( $id )['group']['sent'] );
+		$this->assertEqualsWithDelta( time() + Media_Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP ), 1 );
+
+		$answer           = Api_Stub::fixture( 'group' )['data'];
+		$answer['status'] = 'in_progress';
+		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
+		Table::update( $id, array( 'group' => array_merge( Table::get( $id )['group'], array( 'opened' => time() - 60 ) ) ) );
+		as_unschedule_all_actions( Optimizer::CHECK_HOOK );
+
+		Optimizer::check( $id );
+
+		$this->assertEqualsWithDelta( time() + Media_Optimizer::FIRST_CHECK + 10, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP ), 1 );
+	}
+
 	public function test_a_refused_file_waits_as_an_image_does_and_one_whose_folder_went_during_the_download_writes_nothing(): void {
 		$this->folder(
 			array(
