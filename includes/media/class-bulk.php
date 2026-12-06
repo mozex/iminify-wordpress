@@ -124,10 +124,14 @@ class Bulk {
 
 	/**
 	 * The window a run starts with, and the most it grows to, in files the service makes.
+	 * A full window holds images the service finished that wait for their check, and
+	 * images queued here that wait for a send, about half of it on a site whose cron runs
+	 * once a minute, so it reaches past what the service holds at once: the service's own
+	 * refusal (`rate_limited`), which halves it, is what keeps a run within its queue.
 	 */
 	const START_FILES = 60;
 
-	const MAX_FILES = 150;
+	const MAX_FILES = 300;
 
 	/**
 	 * The alt texts a run keeps on their way at once: the service writes an account's one at a time, so more would only wait there.
