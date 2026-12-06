@@ -519,8 +519,26 @@ class Cli {
 
 		$bar->tick( $shown );
 
+		try {
+			$this->steer( $bar, $shown );
+		} finally {
+			/* A command that ends, however it ends, leaves the run to the page or the background at once. */
+			Bulk::shell_drives( false );
+		}
+	}
+
+	/**
+	 * The looks of a run driven from here, until nothing is left for this process to do.
+	 *
+	 * @param \cli\progress\Bar $bar   The progress bar.
+	 * @param int               $shown What the bar already shows.
+	 */
+	protected function steer( $bar, int $shown ): void {
 		while ( true ) {
 			$this->forget();
+
+			/* The bulk page shows the run as one that goes on without it, and leaves the driving to this command. */
+			Bulk::shell_drives( true );
 
 			$wait = $this->look();
 
@@ -777,6 +795,7 @@ class Cli {
 
 		wp_cache_delete( Bulk::OPTION, 'options' );
 		wp_cache_delete( Media\Send_Hold::OPTION, 'options' );
+		wp_cache_delete( Bulk::SHELL_OPTION, 'options' );
 		wp_cache_delete( 'notoptions', 'options' );
 	}
 
@@ -853,6 +872,7 @@ class Cli {
 			}
 
 			$rows['run_stalled'] = $state['run']['stalled'] ? 'yes' : 'no';
+			$rows['run_shell']   = $state['run']['shell'] ? 'yes' : 'no';
 		}
 
 		$rows['next_batch'] = (string) ( $state['queue']['next_batch'] ?? '' );

@@ -200,6 +200,7 @@ Ask in the [support forum](https://wordpress.org/support/plugin/iminify-image-op
 * Bulk optimization keeps moving with the page closed on sites where another plugin keeps the scheduled tasks busy (a cache's preload, for one): the site runs Iminify's own steps itself between cron runs, and writes back the images Iminify has finished before it sends new ones.
 * While Iminify's queue for your account is full, the site waits for the time Iminify asks instead of sending each image in turn to be turned away.
 * The bulk page no longer says the site's scheduled tasks don't seem to run while they do and the plugin's steps only wait their turn.
+* A run a WP-CLI command drives shows on the bulk page as one that goes on without it, instead of asking you to keep the page open.
 
 = 1.0.1 =
 * When you switch from another optimizer, a screen reader reads each proposed change as one sentence ("Smart becomes Lossless"), so every language can put the words in its own order.

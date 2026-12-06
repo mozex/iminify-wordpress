@@ -7,6 +7,7 @@
 
 namespace Iminify\WordPress\Tests\Integration;
 
+use Iminify\WordPress\Admin\Bulk_State;
 use Iminify\WordPress\Cli;
 use Iminify\WordPress\Connection;
 use Iminify\WordPress\Media\Alt_Text;
@@ -380,6 +381,40 @@ class CliTest extends WP_UnitTestCase {
 
 		$this->assertSame( Bulk::DONE, Bulk::run()['status'] );
 		$this->assertSame( Records::NOT_OPTIMIZED, Records::get( $two )['status'] );
+	}
+
+	public function test_the_page_shows_a_run_the_shell_drives_as_going_on_without_it_until_the_command_ends(): void {
+		$id   = $this->fresh();
+		$seen = array();
+
+		/* The page reads the run between two looks, then the run ends with its one image done. */
+		$this->cli->between = static function () use ( &$seen, $id ): void {
+			$seen[] = Bulk_State::build()['run'];
+			Bulk::stop();
+			as_unschedule_all_actions( '', array(), Optimizer::GROUP );
+			Records::update(
+				$id,
+				array(
+					'status' => Records::OPTIMIZED,
+					'group'  => null,
+				)
+			);
+		};
+		$this->cli->optimize( array(), array( 'all' => true ) );
+
+		$this->assertNotEmpty( $seen );
+		$this->assertSame( Bulk::PAGE, Bulk::run()['mode'], 'The run itself stays in the page\'s mode.' );
+		$this->assertSame( Bulk::BACKGROUND, $seen[0]['mode'], 'While the shell drives it, the page only reads it, and says it goes on without the page.' );
+		$this->assertTrue( $seen[0]['shell'] );
+
+		/* The command has ended: a page opened now drives the run itself again. */
+		$this->assertFalse( Bulk::driven_from_shell() );
+		$this->assertSame( Bulk::PAGE, Bulk_State::build()['run']['mode'] );
+		$this->assertFalse( Bulk_State::build()['run']['shell'] );
+
+		/* A command that died without ending leaves the run to the page once its last look is old. */
+		update_option( Bulk::SHELL_OPTION, time() - Bulk::SHELL_SECONDS - 1, false );
+		$this->assertFalse( Bulk::driven_from_shell() );
 	}
 
 	public function test_run_carries_on_whatever_run_is_going_and_stop_ends_it(): void {

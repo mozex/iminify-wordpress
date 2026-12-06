@@ -225,10 +225,14 @@ class Bulk_State {
 
 		$stalled = Bulk::stalled();
 
+		/* A command in the shell driving a run in the page's mode keeps it going with the page closed: the page shows it as a background run and leaves the driving to the shell. */
+		$shell = Bulk::driven_from_shell();
+
 		return array(
 			'action'      => $run['action'],
 			'scope'       => $run['scope'],
-			'mode'        => $run['mode'],
+			'mode'        => $shell ? Bulk::BACKGROUND : $run['mode'],
+			'shell'       => $shell,
 			'status'      => $run['status'],
 			'reason'      => $run['reason'],
 			'hold_reason' => $run['hold_reason'],

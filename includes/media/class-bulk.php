@@ -167,6 +167,18 @@ class Bulk {
 	const LOCK_SECONDS = 60;
 
 	/**
+	 * When a command in the shell last looked at a run it drives (`Cli`), kept
+	 * apart from the run so its looks never race a Stop written to the run.
+	 */
+	const SHELL_OPTION = 'iminify_bulk_shell';
+
+	/**
+	 * How long after the shell's last look a run reads as the shell's: past the
+	 * longest wait between two of its looks (a minute) and one look's work.
+	 */
+	const SHELL_SECONDS = 2 * MINUTE_IN_SECONDS;
+
+	/**
 	 * The actions the bulk page runs itself, claimed by hook: an image's steps and
 	 * the queue's own, never another plugin's.
 	 */
@@ -616,6 +628,33 @@ class Bulk {
 		}
 
 		return self::until_due( $next );
+	}
+
+	/**
+	 * A command in the shell drives the run, or has stopped driving it. A run in
+	 * the page's mode that a shell drives goes on with the page closed, so the
+	 * page shows it as it shows a background run and leaves the driving to the
+	 * shell (`Admin\Bulk_State`).
+	 *
+	 * @param bool $driving Whether it drives it now.
+	 */
+	public static function shell_drives( bool $driving ): void {
+		if ( $driving ) {
+			update_option( self::SHELL_OPTION, time(), false );
+
+			return;
+		}
+
+		delete_option( self::SHELL_OPTION );
+	}
+
+	/**
+	 * Whether a command in the shell drives the run now.
+	 */
+	public static function driven_from_shell(): bool {
+		$run = self::run();
+
+		return null !== $run && self::PAGE === $run['mode'] && (int) get_option( self::SHELL_OPTION, 0 ) > time() - self::SHELL_SECONDS;
 	}
 
 	/**

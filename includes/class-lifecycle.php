@@ -82,6 +82,7 @@ class Lifecycle {
 		Pause::OPTION,
 		Bulk::OPTION,
 		Bulk::LOCK_OPTION,
+		Bulk::SHELL_OPTION,
 		Send_Hold::OPTION,
 		Runner::LOCK_OPTION,
 		Runner::TOKEN_OPTION,
