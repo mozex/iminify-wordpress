@@ -178,6 +178,11 @@ class BulkTest extends WP_UnitTestCase {
 		$this->assertSame( $window + 2, Bulk_State::build()['run']['ahead'] );
 		$this->assertSame( 0, Bulk_State::build()['queue']['with'], 'None of them reached Iminify yet.' );
 
+		/* The run's own hold only paces its sends: the images ahead still say why nothing of its own goes. */
+		update_option( Bulk::OPTION, array_merge( (array) get_option( Bulk::OPTION ), array( 'hold' => time() + 30 ) ), false );
+		$this->assertSame( $window + 2, Bulk::ahead( Bulk::run() ) );
+		update_option( Bulk::OPTION, array_merge( (array) get_option( Bulk::OPTION ), array( 'hold' => 0 ) ), false );
+
 		/* Waiting on anything else, the run says that instead. */
 		Pause::begin( time() + HOUR_IN_SECONDS, Pause::FROM_REFUSAL, 'free' );
 		$this->assertSame( 0, Bulk::ahead( Bulk::run() ) );
@@ -212,6 +217,8 @@ class BulkTest extends WP_UnitTestCase {
 	}
 
 	public function test_an_image_left_on_its_way_with_no_step_is_queued_again_while_the_window_is_full(): void {
+		global $wpdb;
+
 		Site_Record::fetch();
 		$window = intdiv( Bulk::START_FILES, Bulk::files_per_image() );
 		$stuck  = array();
@@ -232,6 +239,13 @@ class BulkTest extends WP_UnitTestCase {
 		$this->age( $running );
 		ActionScheduler::store()->log_execution( as_schedule_single_action( time() - 5, Optimizer::CHECK_HOOK, array( $running ), Optimizer::GROUP ) );
 
+		/* One whose check is still marked running long after it started died with its request, which nothing marks failed where the plugin's own runners ran it: it is queued again. */
+		$died   = $this->fresh( Records::WAITING );
+		$action = as_schedule_single_action( time() - 900, Optimizer::CHECK_HOOK, array( $died ), Optimizer::GROUP );
+		$this->age( $died );
+		ActionScheduler::store()->log_execution( $action );
+		$wpdb->update( $wpdb->prefix . 'actionscheduler_actions', array( 'last_attempt_gmt' => gmdate( 'Y-m-d H:i:s', time() - Bulk::STALL_SECONDS - 60 ) ), array( 'action_id' => $action ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- an attempt made long ago, which Action Scheduler has no call for.
+
 		$mine = $this->fresh();
 		Bulk::start( Bulk::OPTIMIZE, Bulk::BACKGROUND );
 
@@ -245,6 +259,7 @@ class BulkTest extends WP_UnitTestCase {
 		$this->assertSame( Records::WAITING, Records::get( $slow )['status'] );
 		$this->assertFalse( Optimizer::pending( Optimizer::OPTIMIZE_HOOK, array( $running, Optimizer::AUTOMATIC ) ) );
 		$this->assertSame( Records::WAITING, Records::get( $running )['status'] );
+		$this->assertTrue( Optimizer::pending( Optimizer::OPTIMIZE_HOOK, array( $died, Optimizer::AUTOMATIC ) ) );
 		$this->assertFalse( Optimizer::has_run( $mine ) );
 
 		/* Healed once a while: another image stuck since waits for the next time. */

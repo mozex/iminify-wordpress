@@ -1095,20 +1095,6 @@ function runStatus( run, queue ) {
 		];
 	}
 
-	if ( run.held ) {
-		return [
-			'clock',
-			sprintf(
-				/* translators: %s: the date and time the run goes on. */
-				__(
-					'Iminify is busy with the images already sent. The run sends more at %s.',
-					'iminify-image-optimizer'
-				),
-				run.held
-			),
-		];
-	}
-
 	/* Images the run didn't send fill its window, so its count stands still until they finish: the page says what it waits behind, the count falling as they do. */
 	if ( run.ahead > 0 ) {
 		return [
@@ -1134,6 +1120,20 @@ function runStatus( run, queue ) {
 						),
 						formatNumber( run.ahead )
 					),
+		];
+	}
+
+	if ( run.held ) {
+		return [
+			'clock',
+			sprintf(
+				/* translators: %s: the date and time the run goes on. */
+				__(
+					'Iminify is busy with the images already sent. The run sends more at %s.',
+					'iminify-image-optimizer'
+				),
+				run.held
+			),
 		];
 	}
 

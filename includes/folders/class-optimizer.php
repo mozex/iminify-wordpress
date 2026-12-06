@@ -802,19 +802,23 @@ class Optimizer {
 	}
 
 	/**
-	 * Whether a step of the file's is waiting or running now: a run under way is
-	 * no longer pending, so `has_run()` alone would read it as lost.
+	 * Whether a step of the file's is waiting or running now, as
+	 * `Media\Optimizer::has_step()` reads an image's.
 	 *
 	 * @param int $id The file's row id.
 	 */
 	public static function has_step( int $id ): bool {
+		if ( self::has_run( $id ) ) {
+			return true;
+		}
+
 		foreach ( array( Media_Optimizer::MANUAL, Media_Optimizer::BULK ) as $trigger ) {
-			if ( as_has_scheduled_action( self::OPTIMIZE_HOOK, array( $id, $trigger ), Media_Optimizer::GROUP ) ) {
+			if ( Media_Optimizer::running( self::OPTIMIZE_HOOK, array( $id, $trigger ) ) ) {
 				return true;
 			}
 		}
 
-		return as_has_scheduled_action( self::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP );
+		return Media_Optimizer::running( self::CHECK_HOOK, array( $id ) );
 	}
 
 	/**

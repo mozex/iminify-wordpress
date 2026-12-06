@@ -617,10 +617,10 @@ msgstr "Bare et nettsted i et nettverk der utvidelsen er aktiv, kan bli med i de
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:145
+#: includes/folders/class-optimizer.php:152
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:301
+#: includes/media/class-optimizer.php:307
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Dette nettstedet er ikke koblet til Iminify."
@@ -1053,40 +1053,40 @@ msgid "Bulk run"
 msgstr "Massekjøring"
 
 #. translators: %s: the date and time the alt texts come back.
-#: includes/class-cli.php:672
+#: includes/class-cli.php:670
 #, php-format
 msgid "The account's AI alt texts for the day are used up. The run goes on in the background when they come back on %s."
 msgstr "Dagens KI-alt-tekster på kontoen er brukt opp. Kjøringen fortsetter i bakgrunnen når de er tilbake %s."
 
-#: includes/class-cli.php:680
-#: includes/class-cli.php:707
+#: includes/class-cli.php:678
+#: includes/class-cli.php:705
 msgid "The run waits for this site's connection to Iminify, and goes on in the background once it works."
 msgstr "Kjøringen venter på dette nettstedets tilkobling til Iminify, og fortsetter i bakgrunnen så snart den virker."
 
-#: includes/class-cli.php:688
+#: includes/class-cli.php:686
 msgid "The run goes on in the background once it stops."
 msgstr "Kjøringen fortsetter i bakgrunnen når den andre utvidelsen stopper."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/class-cli.php:699
+#: includes/class-cli.php:697
 #, php-format
 msgid "The account's images for the day are used up. The run goes on in the background when the next batch opens on %s."
 msgstr "Dagens bilder på kontoen er brukt opp. Kjøringen fortsetter i bakgrunnen når neste pulje åpner %s."
 
-#: includes/class-cli.php:721
+#: includes/class-cli.php:719
 msgid "The run was stopped."
 msgstr "Kjøringen ble stoppet."
 
-#: includes/class-cli.php:728
+#: includes/class-cli.php:726
 msgid "The run paused: the server is low on disk space. Free some up, then run: wp iminify run"
 msgstr "Kjøringen ble satt på pause: serveren har lite diskplass. Frigjør litt, og kjør deretter: wp iminify run"
 
-#: includes/class-cli.php:731
+#: includes/class-cli.php:729
 msgid "The run was paused. Carry on with: wp iminify run"
 msgstr "Kjøringen ble satt på pause. Fortsett med: wp iminify run"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:740
+#: includes/class-cli.php:738
 #, php-format
 msgid "%s image couldn't be restored. Its panel in the media library says why."
 msgid_plural "%s images couldn't be restored. Their panels in the media library say why."
@@ -1094,7 +1094,7 @@ msgstr[0] "%s bilde kunne ikke gjenopprettes. Panelet til bildet i mediebibliote
 msgstr[1] "%s bilder kunne ikke gjenopprettes. Panelene til bildene i mediebiblioteket forklarer hvorfor."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:750
+#: includes/class-cli.php:748
 #: assets/build/bulk.js:29
 #, php-format,js-format
 msgid "%s image was left as it is: another plugin converted it to WebP or AVIF, and only that plugin can put its original back."
@@ -1103,7 +1103,7 @@ msgstr[0] "%s bilde ble latt være som det er: en annen utvidelse konverterte de
 msgstr[1] "%s bilder ble latt være som de er: andre utvidelser konverterte dem til WebP eller AVIF, og bare de utvidelsene kan sette originalene tilbake."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:758
+#: includes/class-cli.php:756
 #: assets/build/bulk.js:31
 #, php-format,js-format
 msgid "%s image was left as the other plugin made it: its original is gone, too large to send, or only that plugin can put it back. Its panel in the media library says which."
@@ -1112,7 +1112,7 @@ msgstr[0] "%s bilde ble latt være slik den andre utvidelsen laget det: original
 msgstr[1] "%s bilder ble latt være slik de andre utvidelsene laget dem: originalene er borte, for store til å sendes, eller bare de utvidelsene kan sette dem tilbake. Panelene til bildene i mediebiblioteket forteller hva som gjelder."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:766
+#: includes/class-cli.php:764
 #: assets/build/bulk.js:30
 #, php-format,js-format
 msgid "%s image was left as it is: it shares its files with another attachment, or has alt text by now."
@@ -1121,7 +1121,7 @@ msgstr[0] "%s bilde ble latt være som det er: det deler filene sine med et anne
 msgstr[1] "%s bilder ble latt være som de er: de deler filene sine med et annet vedlegg, eller har fått alt-tekst i mellomtiden."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:774
+#: includes/class-cli.php:772
 #: assets/build/bulk.js:32
 #, php-format,js-format
 msgid "%s image has no original to go from, or changed since it was optimized, so nothing was made for it."
@@ -1130,7 +1130,7 @@ msgstr[0] "%s bilde har ingen original å gå ut fra, eller er endret siden det 
 msgstr[1] "%s bilder har ingen original å gå ut fra, eller er endret siden de ble optimalisert, så ingenting ble laget for dem."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:784
+#: includes/class-cli.php:782
 #, php-format
 msgid "%s file restored."
 msgid_plural "%s files restored."
@@ -1138,7 +1138,7 @@ msgstr[0] "%s fil gjenopprettet."
 msgstr[1] "%s filer gjenopprettet."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:786
+#: includes/class-cli.php:784
 #, php-format
 msgid "%s file sent to Iminify."
 msgid_plural "%s files sent to Iminify."
@@ -1146,7 +1146,7 @@ msgstr[0] "%s fil sendt til Iminify."
 msgstr[1] "%s filer sendt til Iminify."
 
 #. translators: 1: how many files are optimized, 2: how many the folders have, 3: how many failed.
-#: includes/class-cli.php:791
+#: includes/class-cli.php:789
 #, php-format
 msgid "Your folders have %1$s of %2$s file optimized, %3$s failed."
 msgid_plural "Your folders have %1$s of %2$s files optimized, %3$s failed."
@@ -1154,7 +1154,7 @@ msgstr[0] "Mappene dine har %1$s av %2$s fil optimalisert, %3$s mislyktes."
 msgstr[1] "Mappene dine har %1$s av %2$s filer optimalisert, %3$s mislyktes."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:804
+#: includes/class-cli.php:802
 #, php-format
 msgid "%s image restored."
 msgid_plural "%s images restored."
@@ -1162,7 +1162,7 @@ msgstr[0] "%s bilde gjenopprettet."
 msgstr[1] "%s bilder gjenopprettet."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:806
+#: includes/class-cli.php:804
 #, php-format
 msgid "%s image sent to Iminify."
 msgid_plural "%s images sent to Iminify."
@@ -1170,7 +1170,7 @@ msgstr[0] "%s bilde sendt til Iminify."
 msgstr[1] "%s bilder sendt til Iminify."
 
 #. translators: 1: how many images are optimized, 2: how many the library has, 3: how many failed.
-#: includes/class-cli.php:811
+#: includes/class-cli.php:809
 #, php-format
 msgid "The library has %1$s of %2$s image optimized, %3$s failed."
 msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
@@ -1178,12 +1178,12 @@ msgstr[0] "Biblioteket har %1$s av %2$s bilde optimalisert, %3$s mislyktes."
 msgstr[1] "Biblioteket har %1$s av %2$s bilder optimalisert, %3$s mislyktes."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:860
+#: includes/class-cli.php:858
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s er ikke et vedlegg."
 
-#: includes/class-cli.php:881
+#: includes/class-cli.php:879
 msgid "This account can't run bulk commands."
 msgstr "Denne kontoen kan ikke kjøre massekommandoer."
 
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Ikke optimalisert: serveren har lite diskplass. Frigjør litt, og optimaliser deretter dette bildet."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:351
+#: includes/media/class-optimizer.php:357
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Ikke sendt: PHP på denne serveren kan ikke åpne zip-filer. Be nettverten din slå på zip-modulen i PHP."
 
@@ -1706,30 +1706,30 @@ msgstr "Den mappen er allerede i listen, inne i %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Listen har så mange mapper som den kan ha. Fjern en, eller velg mappen som inneholder flere av dem."
 
-#: includes/folders/class-optimizer.php:153
-#: includes/media/class-optimizer.php:309
+#: includes/folders/class-optimizer.php:160
+#: includes/media/class-optimizer.php:315
 msgid "Update the Iminify plugin first."
 msgstr "Oppdater Iminify-utvidelsen først."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:163
-#: includes/media/class-optimizer.php:319
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:325
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Dagens bilder på kontoen din er brukt opp. Neste pulje åpner %s."
 
-#: includes/folders/class-optimizer.php:171
-#: includes/media/class-optimizer.php:331
-#: includes/media/class-optimizer.php:346
+#: includes/folders/class-optimizer.php:178
+#: includes/media/class-optimizer.php:337
+#: includes/media/class-optimizer.php:352
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Serveren har lite diskplass. Frigjør litt, og optimaliser deretter dette bildet."
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:327
+#: includes/folders/class-optimizer.php:185
+#: includes/media/class-optimizer.php:333
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Ingen original av dette bildet ble tatt vare på, så det kan ikke optimaliseres på nytt."
 
-#: includes/folders/class-optimizer.php:184
+#: includes/folders/class-optimizer.php:191
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Dette bildet er for stort til å sendes: over filstørrelsen abonnementet ditt tillater, eller mer enn minnet på denne serveren kan håndtere."
 
@@ -1753,51 +1753,51 @@ msgstr "Iminify går fortsatt gjennom mappene dine. Start på nytt når gjennomg
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Serveren har lite diskplass. Frigjør litt, og start deretter på nytt."
 
-#: includes/media/class-bulk.php:1353
+#: includes/media/class-bulk.php:1355
 msgid "Choose a folder first."
 msgstr "Velg en mappe først."
 
-#: includes/media/class-bulk.php:1358
+#: includes/media/class-bulk.php:1360
 msgid "No optimized file is left to restore in your folders."
 msgstr "Det er ingen optimalisert fil igjen å gjenopprette i mappene dine."
 
-#: includes/media/class-bulk.php:1360
+#: includes/media/class-bulk.php:1362
 msgid "No file in your folders failed."
 msgstr "Ingen filer i mappene dine mislyktes."
 
-#: includes/media/class-bulk.php:1362
+#: includes/media/class-bulk.php:1364
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Alle filer i mappene dine er allerede optimalisert eller på vei."
 
-#: includes/media/class-bulk.php:1367
+#: includes/media/class-bulk.php:1369
 msgid "No optimized image is left to restore."
 msgstr "Det er ingen optimaliserte bilder igjen å gjenopprette."
 
-#: includes/media/class-bulk.php:1371
+#: includes/media/class-bulk.php:1373
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Ingen bilder som en annen utvidelse optimaliserte, har en original igjen å optimalisere dem på nytt fra."
 
-#: includes/media/class-bulk.php:1375
+#: includes/media/class-bulk.php:1377
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Alle bilder har allerede alt-tekst, eller teksten er på vei."
 
-#: includes/media/class-bulk.php:1378
+#: includes/media/class-bulk.php:1380
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Ingen optimaliserte bilder mangler noe nettstedet ditt nå ber om."
 
-#: includes/media/class-bulk.php:1378
+#: includes/media/class-bulk.php:1380
 msgid "Every image is already optimized or on its way."
 msgstr "Alle bilder er allerede optimalisert eller på vei."
 
-#: includes/media/class-optimizer.php:230
+#: includes/media/class-optimizer.php:236
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Dette bildet er endret siden Iminify optimaliserte det, så optimaliser det på nytt i stedet."
 
-#: includes/media/class-optimizer.php:234
+#: includes/media/class-optimizer.php:240
 msgid "This image lacks nothing your site asks for now."
 msgstr "Dette bildet mangler ingenting nettstedet ditt nå ber om."
 
-#: includes/media/class-optimizer.php:341
+#: includes/media/class-optimizer.php:347
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Originalen til dette bildet er for stor til å sendes: over filstørrelsen abonnementet ditt tillater, eller mer enn minnet på denne serveren kan håndtere."
 
@@ -2562,7 +2562,7 @@ msgid "Your account's AI alt texts for the day are used up. The run goes on by i
 msgstr "Dagens KI-alt-tekster på kontoen din er brukt opp. Kjøringen fortsetter automatisk %s."
 
 #. translators: %s: the date and time the run goes on.
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 #, js-format
 msgid "Iminify is busy with the images already sent. The run sends more at %s."
 msgstr "Iminify er opptatt med bildene som allerede er sendt. Kjøringen sender flere %s."
@@ -3743,8 +3743,8 @@ msgid "%1$s becomes %2$s"
 msgstr "%1$s blir %2$s"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:625
-#: assets/build/bulk.js:18
+#: includes/class-cli.php:623
+#: assets/build/bulk.js:17
 #, php-format,js-format
 msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
@@ -3752,7 +3752,7 @@ msgstr[0] "Venter på %s bilde som allerede er på vei til Iminify. Kjøringen s
 msgstr[1] "Venter på %s bilder som allerede er på vei til Iminify. Kjøringen sender sine egne etter hvert som de bildene blir ferdige."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:16
 #, js-format
 msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."

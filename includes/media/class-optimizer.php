@@ -1492,18 +1492,46 @@ class Optimizer {
 
 	/**
 	 * Whether a step of the attachment's is waiting or running now: a run under
-	 * way is no longer pending, so `has_run()` alone would read it as lost.
+	 * way is no longer pending, so `has_run()` alone would read it as lost. A step
+	 * still marked running long after it started died with its request (a fatal
+	 * error, a time limit), and nothing marks it failed where the plugin's own
+	 * runners ran it, so it counts only while it started lately.
 	 *
 	 * @param int $attachment The attachment's id.
 	 */
 	public static function has_step( int $attachment ): bool {
+		if ( self::has_run( $attachment ) ) {
+			return true;
+		}
+
 		foreach ( self::TRIGGERS as $trigger ) {
-			if ( as_has_scheduled_action( self::OPTIMIZE_HOOK, array( $attachment, $trigger ), self::GROUP ) ) {
+			if ( self::running( self::OPTIMIZE_HOOK, array( $attachment, $trigger ) ) ) {
 				return true;
 			}
 		}
 
-		return as_has_scheduled_action( self::CHECK_HOOK, array( $attachment ), self::GROUP );
+		return self::running( self::CHECK_HOOK, array( $attachment ) );
+	}
+
+	/**
+	 * Whether this step started lately and is still running.
+	 *
+	 * @param string      $hook The step's hook.
+	 * @param list<mixed> $args Its arguments.
+	 */
+	public static function running( string $hook, array $args ): bool {
+		return array() !== as_get_scheduled_actions(
+			array(
+				'hook'             => $hook,
+				'args'             => $args,
+				'group'            => self::GROUP,
+				'status'           => 'in-progress',
+				'modified'         => time() - Bulk::STALL_SECONDS,
+				'modified_compare' => '>=',
+				'per_page'         => 1,
+			),
+			'ids'
+		);
 	}
 
 	/**

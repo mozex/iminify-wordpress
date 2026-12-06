@@ -816,7 +816,8 @@ class Bulk {
 	 * How many images on their way the run waits behind: those it didn't send
 	 * that fill its window, so it sends nothing of its own until they finish (an
 	 * upload's, a regeneration's, an earlier run's). 0 while it has room, and
-	 * whenever it waits on something else, which `send_some()` checks first.
+	 * whenever it waits on something else `send_some()` checks first, but its own
+	 * hold, which only paces its sends.
 	 *
 	 * Nothing records which images on their way are the run's, so the run's own
 	 * are taken as many as it can have out: what it sent, at most the window's
@@ -831,8 +832,8 @@ class Bulk {
 			return 0;
 		}
 
-		/* The run waits on these rather than on the images ahead, and the page says so in their own words. */
-		if ( null !== Others::acting() || ! Plugin::connected() || null !== Pause::until() || ! Disk::has_room_for( 0 ) || $run['hold'] > time() || Records::count_with_status( array( Records::PARKED ) ) + Table::count_anywhere( array( Records::PARKED ) ) > 0 ) {
+		/* The run waits on these rather than on the images ahead, and the page says so in their own words. Its hold only paces its sends, so the images ahead still say why nothing of its own goes. */
+		if ( null !== Others::acting() || ! Plugin::connected() || null !== Pause::until() || ! Disk::has_room_for( 0 ) || Records::count_with_status( array( Records::PARKED ) ) + Table::count_anywhere( array( Records::PARKED ) ) > 0 ) {
 			return 0;
 		}
 

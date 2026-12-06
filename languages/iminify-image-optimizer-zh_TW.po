@@ -614,10 +614,10 @@ msgstr "只有在已啟用這個外掛的多站網路中，網站才能加入該
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:145
+#: includes/folders/class-optimizer.php:152
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:301
+#: includes/media/class-optimizer.php:307
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "這個網站尚未連線至 Iminify。"
@@ -1040,47 +1040,47 @@ msgid "Bulk run"
 msgstr "批次作業"
 
 #. translators: %s: the date and time the alt texts come back.
-#: includes/class-cli.php:672
+#: includes/class-cli.php:670
 #, php-format
 msgid "The account's AI alt texts for the day are used up. The run goes on in the background when they come back on %s."
 msgstr "這個帳號今日的 AI 替代文字額度已用完。額度將於 %s 恢復，屆時作業會在背景繼續進行。"
 
-#: includes/class-cli.php:680
-#: includes/class-cli.php:707
+#: includes/class-cli.php:678
+#: includes/class-cli.php:705
 msgid "The run waits for this site's connection to Iminify, and goes on in the background once it works."
 msgstr "作業正在等待這個網站與 Iminify 的連線，連線恢復正常後便會在背景繼續進行。"
 
-#: includes/class-cli.php:688
+#: includes/class-cli.php:686
 msgid "The run goes on in the background once it stops."
 msgstr "該外掛停止運作後，作業便會在背景繼續進行。"
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/class-cli.php:699
+#: includes/class-cli.php:697
 #, php-format
 msgid "The account's images for the day are used up. The run goes on in the background when the next batch opens on %s."
 msgstr "這個帳號今日的圖片額度已用完。下一輪額度將於 %s 開放，屆時作業會在背景繼續進行。"
 
-#: includes/class-cli.php:721
+#: includes/class-cli.php:719
 msgid "The run was stopped."
 msgstr "作業已停止。"
 
-#: includes/class-cli.php:728
+#: includes/class-cli.php:726
 msgid "The run paused: the server is low on disk space. Free some up, then run: wp iminify run"
 msgstr "作業已暫停：伺服器磁碟空間不足。請釋放部分空間，然後執行：wp iminify run"
 
-#: includes/class-cli.php:731
+#: includes/class-cli.php:729
 msgid "The run was paused. Carry on with: wp iminify run"
 msgstr "作業已暫停。使用以下指令繼續：wp iminify run"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:740
+#: includes/class-cli.php:738
 #, php-format
 msgid "%s image couldn't be restored. Its panel in the media library says why."
 msgid_plural "%s images couldn't be restored. Their panels in the media library say why."
 msgstr[0] "%s 張圖片無法還原。原因請見媒體庫中的圖片面板。"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:750
+#: includes/class-cli.php:748
 #: assets/build/bulk.js:29
 #, php-format,js-format
 msgid "%s image was left as it is: another plugin converted it to WebP or AVIF, and only that plugin can put its original back."
@@ -1088,7 +1088,7 @@ msgid_plural "%s images were left as they are: other plugins converted them to W
 msgstr[0] "%s 張圖片維持原樣：其他外掛已將圖片轉換為 WebP 或 AVIF，只有該外掛能還原原始圖片。"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:758
+#: includes/class-cli.php:756
 #: assets/build/bulk.js:31
 #, php-format,js-format
 msgid "%s image was left as the other plugin made it: its original is gone, too large to send, or only that plugin can put it back. Its panel in the media library says which."
@@ -1096,7 +1096,7 @@ msgid_plural "%s images were left as the other plugins made them: their original
 msgstr[0] "%s 張圖片維持其他外掛處理後的樣子：原始圖片已不存在、檔案過大無法傳送，或只有該外掛能還原。實際原因請見媒體庫中的圖片面板。"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:766
+#: includes/class-cli.php:764
 #: assets/build/bulk.js:30
 #, php-format,js-format
 msgid "%s image was left as it is: it shares its files with another attachment, or has alt text by now."
@@ -1104,7 +1104,7 @@ msgid_plural "%s images were left as they are: they share their files with anoth
 msgstr[0] "%s 張圖片維持原樣：圖片與其他附件共用檔案，或目前已有替代文字。"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:774
+#: includes/class-cli.php:772
 #: assets/build/bulk.js:32
 #, php-format,js-format
 msgid "%s image has no original to go from, or changed since it was optimized, so nothing was made for it."
@@ -1112,54 +1112,54 @@ msgid_plural "%s images have no original to go from, or changed since they were 
 msgstr[0] "%s 張圖片沒有可用的原始圖片，或在最佳化後已經變更，因此沒有為其建立任何檔案。"
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:784
+#: includes/class-cli.php:782
 #, php-format
 msgid "%s file restored."
 msgid_plural "%s files restored."
 msgstr[0] "已還原 %s 個檔案。"
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:786
+#: includes/class-cli.php:784
 #, php-format
 msgid "%s file sent to Iminify."
 msgid_plural "%s files sent to Iminify."
 msgstr[0] "已將 %s 個檔案傳送至 Iminify。"
 
 #. translators: 1: how many files are optimized, 2: how many the folders have, 3: how many failed.
-#: includes/class-cli.php:791
+#: includes/class-cli.php:789
 #, php-format
 msgid "Your folders have %1$s of %2$s file optimized, %3$s failed."
 msgid_plural "Your folders have %1$s of %2$s files optimized, %3$s failed."
 msgstr[0] "資料夾中共有 %2$s 個檔案，已最佳化 %1$s 個，失敗 %3$s 個。"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:804
+#: includes/class-cli.php:802
 #, php-format
 msgid "%s image restored."
 msgid_plural "%s images restored."
 msgstr[0] "已還原 %s 張圖片。"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:806
+#: includes/class-cli.php:804
 #, php-format
 msgid "%s image sent to Iminify."
 msgid_plural "%s images sent to Iminify."
 msgstr[0] "已將 %s 張圖片傳送至 Iminify。"
 
 #. translators: 1: how many images are optimized, 2: how many the library has, 3: how many failed.
-#: includes/class-cli.php:811
+#: includes/class-cli.php:809
 #, php-format
 msgid "The library has %1$s of %2$s image optimized, %3$s failed."
 msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
 msgstr[0] "媒體庫中共有 %2$s 張圖片，已最佳化 %1$s 張，失敗 %3$s 張。"
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:860
+#: includes/class-cli.php:858
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s 不是附件。"
 
-#: includes/class-cli.php:881
+#: includes/class-cli.php:879
 msgid "This account can't run bulk commands."
 msgstr "這個使用者帳號無法執行批次指令。"
 
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "未最佳化：伺服器磁碟空間不足。請釋放部分空間，再最佳化這張圖片。"
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:351
+#: includes/media/class-optimizer.php:357
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "未傳送：這部伺服器的 PHP 無法開啟 zip 檔案。請要求主機服務提供商啟用 PHP 的 zip 擴充功能。"
 
@@ -1682,30 +1682,30 @@ msgstr "清單中已包含這個資料夾，它位於 %s 之中。"
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "清單中的資料夾數量已達上限。請移除 1 個資料夾，或改選包含其中多個資料夾的上層資料夾。"
 
-#: includes/folders/class-optimizer.php:153
-#: includes/media/class-optimizer.php:309
+#: includes/folders/class-optimizer.php:160
+#: includes/media/class-optimizer.php:315
 msgid "Update the Iminify plugin first."
 msgstr "請先更新 Iminify 外掛。"
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:163
-#: includes/media/class-optimizer.php:319
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:325
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "帳號今日的圖片額度已用完。下一輪額度將於 %s 開放。"
 
-#: includes/folders/class-optimizer.php:171
-#: includes/media/class-optimizer.php:331
-#: includes/media/class-optimizer.php:346
+#: includes/folders/class-optimizer.php:178
+#: includes/media/class-optimizer.php:337
+#: includes/media/class-optimizer.php:352
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "伺服器磁碟空間不足。請釋放部分空間，再最佳化這張圖片。"
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:327
+#: includes/folders/class-optimizer.php:185
+#: includes/media/class-optimizer.php:333
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "這張圖片沒有保留原始圖片，因此無法重新最佳化。"
 
-#: includes/folders/class-optimizer.php:184
+#: includes/folders/class-optimizer.php:191
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "這張圖片過大，無法傳送：可能超過方案允許的檔案大小，或超過這部伺服器的記憶體容量。"
 
@@ -1729,51 +1729,51 @@ msgstr "Iminify 仍在檢查資料夾。請在檢查完成後再開始。"
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "伺服器磁碟空間不足。請釋放部分空間，再重新開始。"
 
-#: includes/media/class-bulk.php:1353
+#: includes/media/class-bulk.php:1355
 msgid "Choose a folder first."
 msgstr "請先選擇資料夾。"
 
-#: includes/media/class-bulk.php:1358
+#: includes/media/class-bulk.php:1360
 msgid "No optimized file is left to restore in your folders."
 msgstr "資料夾中已沒有可還原的最佳化檔案。"
 
-#: includes/media/class-bulk.php:1360
+#: includes/media/class-bulk.php:1362
 msgid "No file in your folders failed."
 msgstr "資料夾中沒有處理失敗的檔案。"
 
-#: includes/media/class-bulk.php:1362
+#: includes/media/class-bulk.php:1364
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "資料夾中的每個檔案都已最佳化或正在處理中。"
 
-#: includes/media/class-bulk.php:1367
+#: includes/media/class-bulk.php:1369
 msgid "No optimized image is left to restore."
 msgstr "已沒有可還原的最佳化圖片。"
 
-#: includes/media/class-bulk.php:1371
+#: includes/media/class-bulk.php:1373
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "其他外掛最佳化的圖片中，沒有任何一張留有可用來重新最佳化的原始圖片。"
 
-#: includes/media/class-bulk.php:1375
+#: includes/media/class-bulk.php:1377
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "每張圖片都已有替代文字，或替代文字正在處理中。"
 
-#: includes/media/class-bulk.php:1378
+#: includes/media/class-bulk.php:1380
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "已最佳化的圖片都不缺少網站目前要求的任何檔案。"
 
-#: includes/media/class-bulk.php:1378
+#: includes/media/class-bulk.php:1380
 msgid "Every image is already optimized or on its way."
 msgstr "每張圖片都已最佳化或正在處理中。"
 
-#: includes/media/class-optimizer.php:230
+#: includes/media/class-optimizer.php:236
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "這張圖片在 Iminify 最佳化後已經變更，請改為重新最佳化。"
 
-#: includes/media/class-optimizer.php:234
+#: includes/media/class-optimizer.php:240
 msgid "This image lacks nothing your site asks for now."
 msgstr "這張圖片不缺少網站目前要求的任何檔案。"
 
-#: includes/media/class-optimizer.php:341
+#: includes/media/class-optimizer.php:347
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "這張圖片的原始圖片過大，無法傳送：可能超過方案允許的檔案大小，或超過這部伺服器的記憶體容量。"
 
@@ -2520,7 +2520,7 @@ msgid "Your account's AI alt texts for the day are used up. The run goes on by i
 msgstr "帳號今日的 AI 替代文字額度已用完。作業會在 %s 自動繼續。"
 
 #. translators: %s: the date and time the run goes on.
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 #, js-format
 msgid "Iminify is busy with the images already sent. The run sends more at %s."
 msgstr "Iminify 正在處理已傳送的圖片。作業會在 %s 傳送更多圖片。"
@@ -3687,15 +3687,15 @@ msgid "%1$s becomes %2$s"
 msgstr "%1$s 變更為 %2$s"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:625
-#: assets/build/bulk.js:18
+#: includes/class-cli.php:623
+#: assets/build/bulk.js:17
 #, php-format,js-format
 msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
 msgstr[0] "正在等待 %s 張已送往 Iminify 的圖片。上述圖片處理完成後，作業便會傳送自己的圖片。"
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:16
 #, js-format
 msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."

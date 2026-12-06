@@ -620,10 +620,10 @@ msgstr "Do sítě se může připojit jen web ze sítě, pro kterou je plugin ak
 #: includes/admin/class-settings-import.php:272
 #: includes/api/class-client.php:386
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:145
+#: includes/folders/class-optimizer.php:152
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:301
+#: includes/media/class-optimizer.php:307
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Tento web není připojen k Iminify."
@@ -1066,40 +1066,40 @@ msgid "Bulk run"
 msgstr "Hromadné zpracování"
 
 #. translators: %s: the date and time the alt texts come back.
-#: includes/class-cli.php:672
+#: includes/class-cli.php:670
 #, php-format
 msgid "The account's AI alt texts for the day are used up. The run goes on in the background when they come back on %s."
 msgstr "Dnešní alternativní texty od AI tohoto účtu jsou vyčerpané. Zpracování bude pokračovat na pozadí, až budou %s znovu k dispozici."
 
-#: includes/class-cli.php:680
-#: includes/class-cli.php:707
+#: includes/class-cli.php:678
+#: includes/class-cli.php:705
 msgid "The run waits for this site's connection to Iminify, and goes on in the background once it works."
 msgstr "Zpracování čeká na připojení tohoto webu k Iminify a bude pokračovat na pozadí, jakmile připojení začne fungovat."
 
-#: includes/class-cli.php:688
+#: includes/class-cli.php:686
 msgid "The run goes on in the background once it stops."
 msgstr "Zpracování bude pokračovat na pozadí, jakmile ten plugin přestane optimalizovat."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/class-cli.php:699
+#: includes/class-cli.php:697
 #, php-format
 msgid "The account's images for the day are used up. The run goes on in the background when the next batch opens on %s."
 msgstr "Dnešní obrázky tohoto účtu jsou vyčerpané. Zpracování bude pokračovat na pozadí, až se %s uvolní další dávka."
 
-#: includes/class-cli.php:721
+#: includes/class-cli.php:719
 msgid "The run was stopped."
 msgstr "Zpracování bylo zastaveno."
 
-#: includes/class-cli.php:728
+#: includes/class-cli.php:726
 msgid "The run paused: the server is low on disk space. Free some up, then run: wp iminify run"
 msgstr "Zpracování se pozastavilo: na serveru dochází místo na disku. Uvolněte trochu místa a pak spusťte: wp iminify run"
 
-#: includes/class-cli.php:731
+#: includes/class-cli.php:729
 msgid "The run was paused. Carry on with: wp iminify run"
 msgstr "Zpracování bylo pozastaveno. Pokračujte příkazem: wp iminify run"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:740
+#: includes/class-cli.php:738
 #, php-format
 msgid "%s image couldn't be restored. Its panel in the media library says why."
 msgid_plural "%s images couldn't be restored. Their panels in the media library say why."
@@ -1108,7 +1108,7 @@ msgstr[1] "%s obrázky se nepodařilo obnovit. Důvod uvádějí jejich panely v
 msgstr[2] "%s obrázků se nepodařilo obnovit. Důvod uvádějí jejich panely v knihovně médií."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:750
+#: includes/class-cli.php:748
 #: assets/build/bulk.js:29
 #, php-format,js-format
 msgid "%s image was left as it is: another plugin converted it to WebP or AVIF, and only that plugin can put its original back."
@@ -1118,7 +1118,7 @@ msgstr[1] "%s obrázky zůstaly beze změny: jiné pluginy je převedly na WebP 
 msgstr[2] "%s obrázků zůstalo beze změny: jiné pluginy je převedly na WebP nebo AVIF a jejich originály mohou vrátit jen ty pluginy."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:758
+#: includes/class-cli.php:756
 #: assets/build/bulk.js:31
 #, php-format,js-format
 msgid "%s image was left as the other plugin made it: its original is gone, too large to send, or only that plugin can put it back. Its panel in the media library says which."
@@ -1128,7 +1128,7 @@ msgstr[1] "%s obrázky zůstaly tak, jak je vytvořily jiné pluginy: jejich ori
 msgstr[2] "%s obrázků zůstalo tak, jak je vytvořily jiné pluginy: jejich originály chybí, jsou příliš velké k odeslání, nebo je mohou vrátit jen ty pluginy. Co z toho platí, uvádějí jejich panely v knihovně médií."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:766
+#: includes/class-cli.php:764
 #: assets/build/bulk.js:30
 #, php-format,js-format
 msgid "%s image was left as it is: it shares its files with another attachment, or has alt text by now."
@@ -1138,7 +1138,7 @@ msgstr[1] "%s obrázky zůstaly beze změny: sdílejí své soubory s jinou př�
 msgstr[2] "%s obrázků zůstalo beze změny: sdílejí své soubory s jinou přílohou, nebo už mají alternativní text."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:774
+#: includes/class-cli.php:772
 #: assets/build/bulk.js:32
 #, php-format,js-format
 msgid "%s image has no original to go from, or changed since it was optimized, so nothing was made for it."
@@ -1148,7 +1148,7 @@ msgstr[1] "%s obrázky nemají originál, ze kterého by se dalo vycházet, nebo
 msgstr[2] "%s obrázků nemá originál, ze kterého by se dalo vycházet, nebo se od optimalizace změnilo, takže se pro ně nic nevytvořilo."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:784
+#: includes/class-cli.php:782
 #, php-format
 msgid "%s file restored."
 msgid_plural "%s files restored."
@@ -1157,7 +1157,7 @@ msgstr[1] "%s soubory obnoveny."
 msgstr[2] "%s souborů obnoveno."
 
 #. translators: %s: how many files.
-#: includes/class-cli.php:786
+#: includes/class-cli.php:784
 #, php-format
 msgid "%s file sent to Iminify."
 msgid_plural "%s files sent to Iminify."
@@ -1166,7 +1166,7 @@ msgstr[1] "%s soubory odeslány do Iminify."
 msgstr[2] "%s souborů odesláno do Iminify."
 
 #. translators: 1: how many files are optimized, 2: how many the folders have, 3: how many failed.
-#: includes/class-cli.php:791
+#: includes/class-cli.php:789
 #, php-format
 msgid "Your folders have %1$s of %2$s file optimized, %3$s failed."
 msgid_plural "Your folders have %1$s of %2$s files optimized, %3$s failed."
@@ -1175,7 +1175,7 @@ msgstr[1] "Optimalizováno: %1$s z %2$s souborů ve vašich složkách, selhalo:
 msgstr[2] "Optimalizováno: %1$s z %2$s souborů ve vašich složkách, selhalo: %3$s."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:804
+#: includes/class-cli.php:802
 #, php-format
 msgid "%s image restored."
 msgid_plural "%s images restored."
@@ -1184,7 +1184,7 @@ msgstr[1] "%s obrázky obnoveny."
 msgstr[2] "%s obrázků obnoveno."
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:806
+#: includes/class-cli.php:804
 #, php-format
 msgid "%s image sent to Iminify."
 msgid_plural "%s images sent to Iminify."
@@ -1193,7 +1193,7 @@ msgstr[1] "%s obrázky odeslány do Iminify."
 msgstr[2] "%s obrázků odesláno do Iminify."
 
 #. translators: 1: how many images are optimized, 2: how many the library has, 3: how many failed.
-#: includes/class-cli.php:811
+#: includes/class-cli.php:809
 #, php-format
 msgid "The library has %1$s of %2$s image optimized, %3$s failed."
 msgid_plural "The library has %1$s of %2$s images optimized, %3$s failed."
@@ -1202,12 +1202,12 @@ msgstr[1] "Optimalizováno: %1$s z %2$s obrázků v knihovně, selhalo: %3$s."
 msgstr[2] "Optimalizováno: %1$s z %2$s obrázků v knihovně, selhalo: %3$s."
 
 #. translators: %s: what was given as an attachment's id.
-#: includes/class-cli.php:860
+#: includes/class-cli.php:858
 #, php-format
 msgid "%s isn't an attachment."
 msgstr "%s není příloha."
 
-#: includes/class-cli.php:881
+#: includes/class-cli.php:879
 msgid "This account can't run bulk commands."
 msgstr "Tento účet nemůže spouštět hromadné příkazy."
 
@@ -1496,7 +1496,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Neoptimalizováno: na serveru dochází místo na disku. Uvolněte trochu místa a pak tento obrázek optimalizujte."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:351
+#: includes/media/class-optimizer.php:357
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Neodesláno: PHP na tomto serveru neumí otevírat soubory zip. Požádejte poskytovatele hostingu, aby zapnul rozšíření PHP zip."
 
@@ -1730,30 +1730,30 @@ msgstr "Tato složka už v seznamu je, uvnitř %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Seznam už obsahuje tolik složek, kolik může. Jednu odstraňte, nebo zvolte složku, která jich obsahuje několik."
 
-#: includes/folders/class-optimizer.php:153
-#: includes/media/class-optimizer.php:309
+#: includes/folders/class-optimizer.php:160
+#: includes/media/class-optimizer.php:315
 msgid "Update the Iminify plugin first."
 msgstr "Nejdřív aktualizujte plugin Iminify."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:163
-#: includes/media/class-optimizer.php:319
+#: includes/folders/class-optimizer.php:170
+#: includes/media/class-optimizer.php:325
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Dnešní obrázky vašeho účtu jsou vyčerpané. Další dávka se uvolní %s."
 
-#: includes/folders/class-optimizer.php:171
-#: includes/media/class-optimizer.php:331
-#: includes/media/class-optimizer.php:346
+#: includes/folders/class-optimizer.php:178
+#: includes/media/class-optimizer.php:337
+#: includes/media/class-optimizer.php:352
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Na serveru dochází místo na disku. Uvolněte trochu místa a pak tento obrázek optimalizujte."
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:327
+#: includes/folders/class-optimizer.php:185
+#: includes/media/class-optimizer.php:333
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Originál tohoto obrázku se nezachoval, takže ho nelze znovu optimalizovat."
 
-#: includes/folders/class-optimizer.php:184
+#: includes/folders/class-optimizer.php:191
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Tento obrázek je příliš velký k odeslání: přesahuje velikost souboru povolenou vaším tarifem nebo je větší, než pojme paměť tohoto serveru."
 
@@ -1777,51 +1777,51 @@ msgstr "Iminify ještě prochází vaše složky. Začněte znovu, až skončí.
 msgid "The server is low on disk space. Free some up, then start again."
 msgstr "Na serveru dochází místo na disku. Uvolněte trochu místa a pak začněte znovu."
 
-#: includes/media/class-bulk.php:1353
+#: includes/media/class-bulk.php:1355
 msgid "Choose a folder first."
 msgstr "Nejdřív zvolte složku."
 
-#: includes/media/class-bulk.php:1358
+#: includes/media/class-bulk.php:1360
 msgid "No optimized file is left to restore in your folders."
 msgstr "Ve vašich složkách nezbyl žádný optimalizovaný soubor k obnovení."
 
-#: includes/media/class-bulk.php:1360
+#: includes/media/class-bulk.php:1362
 msgid "No file in your folders failed."
 msgstr "Žádný soubor ve vašich složkách neselhal."
 
-#: includes/media/class-bulk.php:1362
+#: includes/media/class-bulk.php:1364
 msgid "Every file in your folders is already optimized or on its way."
 msgstr "Všechny soubory ve vašich složkách jsou už optimalizované, nebo se zpracovávají."
 
-#: includes/media/class-bulk.php:1367
+#: includes/media/class-bulk.php:1369
 msgid "No optimized image is left to restore."
 msgstr "Nezbyl žádný optimalizovaný obrázek k obnovení."
 
-#: includes/media/class-bulk.php:1371
+#: includes/media/class-bulk.php:1373
 msgid "No image another plugin optimized has an original left to optimize it again from."
 msgstr "Žádný obrázek optimalizovaný jiným pluginem nemá originál, ze kterého by šel znovu optimalizovat."
 
-#: includes/media/class-bulk.php:1375
+#: includes/media/class-bulk.php:1377
 msgid "Every image already has alt text, or its text is on the way."
 msgstr "Všechny obrázky už mají alternativní text, nebo se jejich text právě připravuje."
 
-#: includes/media/class-bulk.php:1378
+#: includes/media/class-bulk.php:1380
 msgid "No optimized image lacks anything your site asks for now."
 msgstr "Žádnému optimalizovanému obrázku nechybí nic, co teď váš web požaduje."
 
-#: includes/media/class-bulk.php:1378
+#: includes/media/class-bulk.php:1380
 msgid "Every image is already optimized or on its way."
 msgstr "Všechny obrázky jsou už optimalizované, nebo se zpracovávají."
 
-#: includes/media/class-optimizer.php:230
+#: includes/media/class-optimizer.php:236
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Tento obrázek se od optimalizace v Iminify změnil, takže ho místo toho znovu optimalizujte."
 
-#: includes/media/class-optimizer.php:234
+#: includes/media/class-optimizer.php:240
 msgid "This image lacks nothing your site asks for now."
 msgstr "Tomuto obrázku nechybí nic, co teď váš web požaduje."
 
-#: includes/media/class-optimizer.php:341
+#: includes/media/class-optimizer.php:347
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Originál tohoto obrázku je příliš velký k odeslání: přesahuje velikost souboru povolenou vaším tarifem nebo je větší, než pojme paměť tohoto serveru."
 
@@ -2604,7 +2604,7 @@ msgid "Your account's AI alt texts for the day are used up. The run goes on by i
 msgstr "Dnešní alternativní texty od AI vašeho účtu jsou vyčerpané. Zpracování bude pokračovat samo %s."
 
 #. translators: %s: the date and time the run goes on.
-#: assets/build/bulk.js:16
+#: assets/build/bulk.js:18
 #, js-format
 msgid "Iminify is busy with the images already sent. The run sends more at %s."
 msgstr "Iminify zpracovává už odeslané obrázky. Další obrázky se odešlou %s."
@@ -3799,8 +3799,8 @@ msgid "%1$s becomes %2$s"
 msgstr "%1$s se změní na %2$s"
 
 #. translators: %s: how many images.
-#: includes/class-cli.php:625
-#: assets/build/bulk.js:18
+#: includes/class-cli.php:623
+#: assets/build/bulk.js:17
 #, php-format,js-format
 msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
@@ -3809,7 +3809,7 @@ msgstr[1] "Čeká na %s obrázky, které už jsou na cestě do Iminify. Jak budo
 msgstr[2] "Čeká na %s obrázků, které už jsou na cestě do Iminify. Jak budou postupně hotové, zpracování bude odesílat své vlastní obrázky."
 
 #. translators: %s: how many images.
-#: assets/build/bulk.js:17
+#: assets/build/bulk.js:16
 #, js-format
 msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."
