@@ -68,6 +68,9 @@ class Optimizer {
 	 * library image's on purpose: a folders run sends one to three files a group,
 	 * so the compressions a minute the account allows hold it rather than its
 	 * window, and every early look would be one more of its requests a minute.
+	 * Every look also waits at least `Media_Optimizer::look_every( true )`, so a
+	 * run holding a hundred groups on a slow day spends no more than half the
+	 * account's requests a minute on its looks, as the library's do.
 	 */
 	const FIRST_CHECK = 15;
 
@@ -473,8 +476,8 @@ class Optimizer {
 		}
 
 		if ( 'finished' !== $status ) {
-			/* Every 10 s at first, easing to a minute as the group takes longer. */
-			self::later( $id, self::CHECK_HOOK, array( $id ), (int) min( MINUTE_IN_SECONDS, 10 + ( time() - (int) ( $group['opened'] ?? time() ) ) / 6 ), false );
+			/* Every 10 s at first, easing to a minute as the group takes longer, and never sooner than the account's requests allow. */
+			self::later( $id, self::CHECK_HOOK, array( $id ), max( Media_Optimizer::look_every( true ), (int) min( MINUTE_IN_SECONDS, 10 + ( time() - (int) ( $group['opened'] ?? time() ) ) / 6 ) ), false );
 
 			return;
 		}
@@ -513,7 +516,7 @@ class Optimizer {
 		}
 
 		Table::update( $id, array( 'group' => array_merge( $group, array( 'sent' => ! is_wp_error( $sent ) ) ) ) );
-		self::later( $id, self::CHECK_HOOK, array( $id ), is_wp_error( $sent ) ? 0 : self::FIRST_CHECK, false );
+		self::later( $id, self::CHECK_HOOK, array( $id ), is_wp_error( $sent ) ? 0 : max( self::FIRST_CHECK, Media_Optimizer::look_every( true ) ), false );
 	}
 
 	/**

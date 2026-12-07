@@ -10,6 +10,7 @@ namespace Iminify\WordPress\Tests\Integration;
 use ActionScheduler;
 use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Api\Upload;
+use Iminify\WordPress\Folders\Optimizer as Folders_Optimizer;
 use Iminify\WordPress\Local_Settings;
 use Iminify\WordPress\Media\Alt_Text;
 use Iminify\WordPress\Media\Disk;
@@ -19,6 +20,7 @@ use Iminify\WordPress\Media\Optimizer;
 use Iminify\WordPress\Media\Originals;
 use Iminify\WordPress\Media\Paths;
 use Iminify\WordPress\Media\Records;
+use Iminify\WordPress\Media\Runner;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Site_Record;
 use Iminify\WordPress\Tests\Support\Api_Stub;
@@ -585,7 +587,7 @@ class OptimizerTest extends WP_UnitTestCase {
 		$this->assertTrue( Records::get( $id )['group']['sent'] );
 		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
 
-		/* Three of its four files made after a wait in Iminify's queue: it is making them now, so it is looked at again in a few seconds, whatever the wait. */
+		/* Three of its four files made after a wait in Iminify's queue: it is making them now, so it is looked at again within the site's own runner's wait (Iminify makes a group's files over half a minute or so on a big plan, and a look every 5 s saw it part made five times), whatever the wait. */
 		$answer            = Api_Stub::fixture( 'group' )['data'];
 		$answer['status']  = 'in_progress';
 		$answer['outputs'] = array_slice( $answer['outputs'], 0, 4 );
@@ -597,7 +599,16 @@ class OptimizerTest extends WP_UnitTestCase {
 		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ) );
 		$this->check_after( $id, 42 );
 
-		$this->assertEqualsWithDelta( time() + Optimizer::FIRST_CHECK, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+		$this->assertEqualsWithDelta( time() + Runner::WAIT, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Optimizer::GROUP ), 1 );
+
+		/* A folder's group on its way counts for nothing here, so an upload during a folders run keeps its looks. */
+		as_schedule_single_action( time() + 30, Folders_Optimizer::CHECK_HOOK, array( 7 ), Optimizer::GROUP );
+		update_option( Client::LIMIT_OPTION, 12, false );
+
+		$this->assertSame( 10, Optimizer::look_every() );
+		$this->assertSame( 20, Optimizer::look_every( true ) );
+		delete_option( Client::LIMIT_OPTION );
+		as_unschedule_all_actions( Folders_Optimizer::CHECK_HOOK );
 
 		/* On a small allowance the looks spread out so they spend at most half of it: 12 requests a minute leave one look every 10 s while one group's check is coming. A record left waiting with no check coming counts for nothing. */
 		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => $answer ), array( 'X-RateLimit-Limit' => '12' ) );

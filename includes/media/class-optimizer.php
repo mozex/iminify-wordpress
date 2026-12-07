@@ -11,6 +11,7 @@ use Iminify\WordPress\Admin\State;
 use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Compat\Offload_Media;
+use Iminify\WordPress\Folders\Optimizer as Folders_Optimizer;
 use Iminify\WordPress\Local_Settings;
 use Iminify\WordPress\Plugin;
 use Iminify\WordPress\Reasons;
@@ -102,12 +103,16 @@ class Optimizer {
 	/**
 	 * Seconds until the next look at a library image's group still being made.
 	 * While Iminify is making its files (some ended, the rest queued or being
-	 * made), the next look comes in `look_every()` (5 s, more on a small
-	 * allowance), since the rest follow within seconds; otherwise (none made yet while Iminify works on others, or a
-	 * status this version doesn't know) the looks ease from 10 s to a minute as
-	 * the group waits, as they always did, each a request the account's requests
-	 * a minute count. The pace isn't read from the time since the group opened,
-	 * which holds its wait in Iminify's queue.
+	 * made), the next look comes in `Runner::WAIT` (10 s, more on a small
+	 * allowance through `look_every()`): Iminify makes a group's files a few at a
+	 * time over half a minute or so on a big plan, and a look every 5 s saw a
+	 * group part made five times where every 10 s sees it three or four, while a
+	 * longer wait would end the site's own runner's chain and leave the look to
+	 * the next run of the scheduled tasks. Otherwise (none made yet while Iminify
+	 * works on others, or a status this version doesn't know) the looks ease from
+	 * 10 s to a minute as the group waits, as they always did, each a request the
+	 * account's requests a minute count. The pace isn't read from the time since
+	 * the group opened, which holds its wait in Iminify's queue.
 	 *
 	 * @param int                  $opened When the group opened.
 	 * @param array<string, mixed> $answer The group as the service answered it.
@@ -130,7 +135,7 @@ class Optimizer {
 		$every = self::look_every();
 
 		if ( $ended > 0 && $going > 0 && count( $outputs ) === $ended + $going ) {
-			return $every;
+			return max( $every, Runner::WAIT );
 		}
 
 		return max( $every, (int) min( MINUTE_IN_SECONDS, 10 + max( 0, time() - $opened ) / 6 ) );
@@ -146,8 +151,16 @@ class Optimizer {
 	 * running checks in Action Scheduler's own table, whose index makes it cost
 	 * what the groups on their way do, never a read of every image's post meta
 	 * by value, and leaves out a record no check is coming for.
+	 *
+	 * A folder file's looks (`$folders`) count both pipelines' groups, so a
+	 * folders run and the uploads beside it spend no more than that half between
+	 * them; the library's count its own alone, so an upload during a folders run
+	 * keeps its looks seconds apart. A library run and a folders run never go
+	 * together, so the uploads' few looks are all a folders run adds to it.
+	 *
+	 * @param bool $folders Whether the look is at a folder file's group.
 	 */
-	public static function look_every(): int {
+	public static function look_every( bool $folders = false ): int {
 		global $wpdb;
 
 		$limit = Client::request_limit();
@@ -157,7 +170,7 @@ class Optimizer {
 		}
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Action Scheduler's own table, counted by its hook and status index on every look, which no cache would keep current.
-		$groups = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}actionscheduler_actions WHERE hook = %s AND status IN (%s, %s)", self::CHECK_HOOK, 'pending', 'in-progress' ) );
+		$groups = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}actionscheduler_actions WHERE hook IN (%s, %s) AND status IN (%s, %s)", self::CHECK_HOOK, $folders ? Folders_Optimizer::CHECK_HOOK : self::CHECK_HOOK, 'pending', 'in-progress' ) );
 
 		return max( self::FIRST_CHECK, (int) ceil( MINUTE_IN_SECONDS * $groups / max( 1, $limit / 2 ) ) );
 	}

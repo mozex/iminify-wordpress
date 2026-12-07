@@ -24,6 +24,7 @@ use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Compat\Caches;
 use Iminify\WordPress\Compat\Offload_Media;
 use Iminify\WordPress\Compat\Woocommerce;
+use Iminify\WordPress\Compat\Wp_Rocket;
 use Iminify\WordPress\Delivery\Buffer;
 use Iminify\WordPress\Delivery\Rules;
 use Iminify\WordPress\Folders\Hooks as Folder_Hooks;
@@ -60,6 +61,7 @@ class Plugin {
 		Caches::register();
 		Offload_Media::register();
 		Woocommerce::register();
+		Wp_Rocket::register();
 		Upload::register();
 		Loopback::register();
 		Runner::register();

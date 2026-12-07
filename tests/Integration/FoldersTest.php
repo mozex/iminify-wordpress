@@ -9,6 +9,7 @@ namespace Iminify\WordPress\Tests\Integration;
 
 use ActionScheduler;
 use Iminify\WordPress\Admin\Folders_State;
+use Iminify\WordPress\Api\Client;
 use Iminify\WordPress\Api\Upload;
 use Iminify\WordPress\Cli;
 use Iminify\WordPress\Folders\Folders;
@@ -453,6 +454,20 @@ class FoldersTest extends WP_UnitTestCase {
 		Optimizer::check( $id );
 
 		$this->assertEqualsWithDelta( time() + 20, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP ), 1 );
+
+		/* Its looks spend no more than the library's do: on 12 requests a minute, with four groups of either pipeline being looked at, one look every 40 s. */
+		update_option( Client::LIMIT_OPTION, 12, false );
+
+		foreach ( array( 1, 2 ) as $other ) {
+			as_schedule_single_action( time() + 30, Optimizer::CHECK_HOOK, array( $id + $other ), Media_Optimizer::GROUP );
+			as_schedule_single_action( time() + 30, Media_Optimizer::CHECK_HOOK, array( $id + $other ), Media_Optimizer::GROUP );
+		}
+
+		as_unschedule_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP );
+		Optimizer::check( $id );
+
+		$this->assertEqualsWithDelta( time() + 40, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP ), 1 );
+		delete_option( Client::LIMIT_OPTION );
 	}
 
 	public function test_a_refused_file_waits_as_an_image_does_and_one_whose_folder_went_during_the_download_writes_nothing(): void {
