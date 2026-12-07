@@ -197,7 +197,7 @@ Ask in the [support forum](https://wordpress.org/support/plugin/iminify-image-op
 == Changelog ==
 
 = 1.0.4 =
-* A bulk run checks an image every 10 seconds while Iminify makes its files, instead of every 5, so a large library spends about a third fewer requests on checks and finished images are still written back within seconds.
+* A bulk run checks an image every 10 seconds while Iminify makes its files, instead of every 5: about 3 or 4 checks for those files rather than 5 or 6, and a finished image is still written back within seconds.
 * Checks on images in other folders stay within half the requests a minute your plan allows, like the library's.
 * With WP Rocket's WebP compatibility on, choosing "Don't change the pages" now stops WP Rocket from serving the WebP copies too.
 

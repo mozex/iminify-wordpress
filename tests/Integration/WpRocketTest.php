@@ -18,21 +18,44 @@ use WP_UnitTestCase;
  */
 class WpRocketTest extends WP_UnitTestCase {
 
+	/**
+	 * The serving setting the test reads, given without saving it, since a save
+	 * writes the server's rules into the test site's own `.htaccess`.
+	 *
+	 * @var string
+	 */
+	protected $delivery = Local_Settings::DELIVERY_PICTURE;
+
+	public function set_up(): void {
+		parent::set_up();
+		add_filter( 'pre_option_' . Local_Settings::OPTION, array( $this, 'settings' ) );
+	}
+
 	public function tear_down(): void {
-		delete_option( Local_Settings::OPTION );
+		remove_filter( 'pre_option_' . Local_Settings::OPTION, array( $this, 'settings' ) );
 		parent::tear_down();
+	}
+
+	/**
+	 * The plugin's local settings with the test's way of serving.
+	 *
+	 * @return array<string, string>
+	 */
+	public function settings(): array {
+		return array( 'delivery' => $this->delivery );
 	}
 
 	public function test_wp_rocket_finds_no_image_to_serve_as_webp_while_the_plugin_serves_no_copies(): void {
 		$types = array( 'jpg', 'jpeg', 'jpe', 'png', 'gif' );
 
 		foreach ( array( Local_Settings::DELIVERY_PICTURE, Local_Settings::DELIVERY_PAGE, Local_Settings::DELIVERY_RULES ) as $delivery ) {
-			Local_Settings::update( array( 'delivery' => $delivery ) );
+			$this->delivery = $delivery;
 
+			$this->assertSame( $delivery, Local_Settings::get()['delivery'] );
 			$this->assertSame( $types, apply_filters( 'rocket_file_extensions_for_webp', $types ), $delivery ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WP Rocket's own filter.
 		}
 
-		Local_Settings::update( array( 'delivery' => Local_Settings::DELIVERY_OFF ) );
+		$this->delivery = Local_Settings::DELIVERY_OFF;
 
 		/* Whatever another filter added before it, since the plugin's runs last. */
 		add_filter( 'rocket_file_extensions_for_webp', array( $this, 'add_webp_source' ), 100 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WP Rocket's own filter.

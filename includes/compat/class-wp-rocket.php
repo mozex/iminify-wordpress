@@ -15,7 +15,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * WP Rocket's WebP compatibility rewrites an image's address in a cached page
- * to a WebP file beside it whenever one exists, whoever made it, so with it on
+ * to a WebP file beside it whoever made it (from its 3.24.3, one smaller than
+ * the image), so with it on
  * the plugin's copies reach the pages even when the person chose to serve them
  * nowhere. While the plugin's serving is Off, WP Rocket's documented filter of
  * the file types that may have a WebP answers none: its rewrite then finds no

@@ -467,6 +467,14 @@ class FoldersTest extends WP_UnitTestCase {
 		Optimizer::check( $id );
 
 		$this->assertEqualsWithDelta( time() + 40, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP ), 1 );
+
+		/* So does a file's first look once its source goes: the same four groups ahead of its own leave one look every 40 s, not 15. */
+		as_unschedule_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP );
+		$this->api->on( 'GET', 'groups/' . self::GROUP, 200, array( 'data' => array_merge( $answer, array( 'status' => 'awaiting_source' ) ) ) );
+		Optimizer::check( $id );
+
+		$this->assertTrue( Table::get( $id )['group']['sent'] );
+		$this->assertEqualsWithDelta( time() + 40, as_next_scheduled_action( Optimizer::CHECK_HOOK, array( $id ), Media_Optimizer::GROUP ), 1 );
 		delete_option( Client::LIMIT_OPTION );
 	}
 

@@ -153,10 +153,10 @@ class Optimizer {
 	 * by value, and leaves out a record no check is coming for.
 	 *
 	 * A folder file's looks (`$folders`) count both pipelines' groups, so a
-	 * folders run and the uploads beside it spend no more than that half between
-	 * them; the library's count its own alone, so an upload during a folders run
-	 * keeps its looks seconds apart. A library run and a folders run never go
-	 * together, so the uploads' few looks are all a folders run adds to it.
+	 * folders run keeps its looks within that half, counting the uploads' groups
+	 * as its own; the library's count its own alone, so an upload during a
+	 * folders run keeps its looks seconds apart, its few looks coming on top. A
+	 * library run and a folders run never go together.
 	 *
 	 * @param bool $folders Whether the look is at a folder file's group.
 	 */
