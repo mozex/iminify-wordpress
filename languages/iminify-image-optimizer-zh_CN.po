@@ -612,12 +612,12 @@ msgstr "只有启用了此插件的站点网络中的站点才能加入该站点
 
 #: includes/admin/class-rest-controller.php:284
 #: includes/admin/class-settings-import.php:272
-#: includes/api/class-client.php:386
+#: includes/api/class-client.php:415
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:152
+#: includes/folders/class-optimizer.php:163
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:307
+#: includes/media/class-optimizer.php:391
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "此站点未连接到 Iminify。"
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "未优化：服务器磁盘空间不足。请释放部分空间，然后优化此图片。"
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:357
+#: includes/media/class-optimizer.php:441
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "未发送：此服务器的 PHP 无法打开 zip 文件。请让您的主机商开启 PHP 的 zip 扩展。"
 
@@ -1682,30 +1682,30 @@ msgstr "该文件夹已在列表中，位于 %s 内。"
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "列表中的文件夹数量已达上限。请先移除某个文件夹，或选择包含其中多个文件夹的上级文件夹。"
 
-#: includes/folders/class-optimizer.php:160
-#: includes/media/class-optimizer.php:315
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:399
 msgid "Update the Iminify plugin first."
 msgstr "请先更新 Iminify 插件。"
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:325
+#: includes/folders/class-optimizer.php:181
+#: includes/media/class-optimizer.php:409
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "您账户今日的图片额度已用完。下一批次将于 %s 开放。"
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:337
-#: includes/media/class-optimizer.php:352
+#: includes/folders/class-optimizer.php:189
+#: includes/media/class-optimizer.php:421
+#: includes/media/class-optimizer.php:436
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "服务器磁盘空间不足。请释放部分空间，然后优化此图片。"
 
-#: includes/folders/class-optimizer.php:185
-#: includes/media/class-optimizer.php:333
+#: includes/folders/class-optimizer.php:196
+#: includes/media/class-optimizer.php:417
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "此图片没有保留原图，因此无法重新优化。"
 
-#: includes/folders/class-optimizer.php:191
+#: includes/folders/class-optimizer.php:202
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "此图片过大，无法发送：超出了您套餐允许的文件大小，或超出了此服务器内存所能容纳的范围。"
 
@@ -1765,15 +1765,15 @@ msgstr "所有已优化的图片都已满足站点当前的要求。"
 msgid "Every image is already optimized or on its way."
 msgstr "所有图片都已优化或正在处理。"
 
-#: includes/media/class-optimizer.php:236
+#: includes/media/class-optimizer.php:320
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "此图片在 Iminify 优化后已被更改，请改为重新优化。"
 
-#: includes/media/class-optimizer.php:240
+#: includes/media/class-optimizer.php:324
 msgid "This image lacks nothing your site asks for now."
 msgstr "此图片已满足站点当前的要求，没有缺少任何内容。"
 
-#: includes/media/class-optimizer.php:347
+#: includes/media/class-optimizer.php:431
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "此图片的原图过大，无法发送：超出了您套餐允许的文件大小，或超出了此服务器内存所能容纳的范围。"
 

@@ -615,12 +615,12 @@ msgstr "Bara en webbplats i ett nätverk som tillägget är aktiverat för kan g
 
 #: includes/admin/class-rest-controller.php:284
 #: includes/admin/class-settings-import.php:272
-#: includes/api/class-client.php:386
+#: includes/api/class-client.php:415
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:152
+#: includes/folders/class-optimizer.php:163
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:307
+#: includes/media/class-optimizer.php:391
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Den här webbplatsen är inte ansluten till Iminify."
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Inte optimerad: servern har ont om diskutrymme. Frigör lite utrymme och optimera sedan den här bilden."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:357
+#: includes/media/class-optimizer.php:441
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Inte skickad: den här serverns PHP kan inte öppna zip-filer. Be ditt webbhotell att aktivera PHP-utökningen zip."
 
@@ -1706,30 +1706,30 @@ msgstr "Den mappen finns redan i listan, inuti %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Listan innehåller så många mappar som den kan. Ta bort en, eller välj mappen som innehåller flera av dem."
 
-#: includes/folders/class-optimizer.php:160
-#: includes/media/class-optimizer.php:315
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:399
 msgid "Update the Iminify plugin first."
 msgstr "Uppdatera Iminify-tillägget först."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:325
+#: includes/folders/class-optimizer.php:181
+#: includes/media/class-optimizer.php:409
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Ditt kontos bilder för dagen är slut. Nästa omgång öppnas den %s."
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:337
-#: includes/media/class-optimizer.php:352
+#: includes/folders/class-optimizer.php:189
+#: includes/media/class-optimizer.php:421
+#: includes/media/class-optimizer.php:436
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Servern har ont om diskutrymme. Frigör lite utrymme och optimera sedan den här bilden."
 
-#: includes/folders/class-optimizer.php:185
-#: includes/media/class-optimizer.php:333
+#: includes/folders/class-optimizer.php:196
+#: includes/media/class-optimizer.php:417
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Inget original av den här bilden behölls, så den kan inte optimeras igen."
 
-#: includes/folders/class-optimizer.php:191
+#: includes/folders/class-optimizer.php:202
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Den här bilden är för stor för att skickas: över ditt pakets maximala filstorlek, eller mer än den här serverns minne kan hantera."
 
@@ -1789,15 +1789,15 @@ msgstr "Ingen optimerad bild saknar något som din webbplats kräver nu."
 msgid "Every image is already optimized or on its way."
 msgstr "Alla bilder är redan optimerade eller på väg."
 
-#: includes/media/class-optimizer.php:236
+#: includes/media/class-optimizer.php:320
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Den här bilden har ändrats sedan Iminify optimerade den, så optimera den igen i stället."
 
-#: includes/media/class-optimizer.php:240
+#: includes/media/class-optimizer.php:324
 msgid "This image lacks nothing your site asks for now."
 msgstr "Den här bilden saknar inget som din webbplats kräver nu."
 
-#: includes/media/class-optimizer.php:347
+#: includes/media/class-optimizer.php:431
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Originalet till den här bilden är för stort för att skickas: över ditt pakets maximala filstorlek, eller mer än den här serverns minne kan hantera."
 
@@ -3748,13 +3748,13 @@ msgstr "%1$s blir %2$s"
 #, php-format,js-format
 msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
-msgstr[0] "Väntar på %s bild som redan är på väg till Iminify. Körningen skickar sina egna när Iminify har slutfört bilden."
-msgstr[1] "Väntar på %s bilder som redan är på väg till Iminify. Körningen skickar sina egna när Iminify har slutfört bilderna."
+msgstr[0] "Väntar på %s bild som redan är på väg till Iminify. Körningen skickar sina egna bilder när den har slutförts."
+msgstr[1] "Väntar på %s bilder som redan är på väg till Iminify. Körningen skickar sina egna bilder när de har slutförts."
 
 #. translators: %s: how many images.
 #: assets/build/bulk.js:16
 #, js-format
 msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."
-msgstr[0] "Väntar på %s bild som redan är på väg till Iminify. Håll den här sidan öppen: körningen skickar sina egna när Iminify har slutfört bilden."
-msgstr[1] "Väntar på %s bilder som redan är på väg till Iminify. Håll den här sidan öppen: körningen skickar sina egna när Iminify har slutfört bilderna."
+msgstr[0] "Väntar på %s bild som redan är på väg till Iminify. Håll den här sidan öppen: körningen skickar sina egna bilder när den har slutförts."
+msgstr[1] "Väntar på %s bilder som redan är på väg till Iminify. Håll den här sidan öppen: körningen skickar sina egna bilder när de har slutförts."

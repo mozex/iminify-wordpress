@@ -615,12 +615,12 @@ msgstr "Solo un sito di un network per cui il plugin è attivo può unirsi a ess
 
 #: includes/admin/class-rest-controller.php:284
 #: includes/admin/class-settings-import.php:272
-#: includes/api/class-client.php:386
+#: includes/api/class-client.php:415
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:152
+#: includes/folders/class-optimizer.php:163
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:307
+#: includes/media/class-optimizer.php:391
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Questo sito non è collegato a Iminify."
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Non ottimizzata: il server ha poco spazio su disco. Liberane un po', poi ottimizza questa immagine."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:357
+#: includes/media/class-optimizer.php:441
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Non inviata: il PHP di questo server non può aprire i file zip. Chiedi al tuo hosting di attivare l'estensione zip di PHP."
 
@@ -1706,30 +1706,30 @@ msgstr "Quella cartella è già nell'elenco, dentro %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "L'elenco contiene già il numero massimo di cartelle. Rimuovine una, oppure scegli la cartella che ne contiene diverse."
 
-#: includes/folders/class-optimizer.php:160
-#: includes/media/class-optimizer.php:315
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:399
 msgid "Update the Iminify plugin first."
 msgstr "Aggiorna prima il plugin Iminify."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:325
+#: includes/folders/class-optimizer.php:181
+#: includes/media/class-optimizer.php:409
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Le immagini giornaliere del tuo account sono esaurite. Il prossimo lotto si apre il %s."
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:337
-#: includes/media/class-optimizer.php:352
+#: includes/folders/class-optimizer.php:189
+#: includes/media/class-optimizer.php:421
+#: includes/media/class-optimizer.php:436
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Il server ha poco spazio su disco. Liberane un po', poi ottimizza questa immagine."
 
-#: includes/folders/class-optimizer.php:185
-#: includes/media/class-optimizer.php:333
+#: includes/folders/class-optimizer.php:196
+#: includes/media/class-optimizer.php:417
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Non è stato conservato alcun originale di questa immagine, quindi non può essere ottimizzata di nuovo."
 
-#: includes/folders/class-optimizer.php:191
+#: includes/folders/class-optimizer.php:202
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Questa immagine è troppo grande per essere inviata: supera la dimensione dei file consentita dal tuo piano, o la memoria di questo server."
 
@@ -1789,15 +1789,15 @@ msgstr "A nessuna immagine ottimizzata manca qualcosa di ciò che il tuo sito ri
 msgid "Every image is already optimized or on its way."
 msgstr "Ogni immagine è già ottimizzata o in elaborazione."
 
-#: includes/media/class-optimizer.php:236
+#: includes/media/class-optimizer.php:320
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Questa immagine è cambiata da quando Iminify l'ha ottimizzata, quindi ottimizzala di nuovo."
 
-#: includes/media/class-optimizer.php:240
+#: includes/media/class-optimizer.php:324
 msgid "This image lacks nothing your site asks for now."
 msgstr "A questa immagine non manca nulla di ciò che il tuo sito richiede ora."
 
-#: includes/media/class-optimizer.php:347
+#: includes/media/class-optimizer.php:431
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "L'originale di questa immagine è troppo grande per essere inviato: supera la dimensione dei file consentita dal tuo piano, o la memoria di questo server."
 

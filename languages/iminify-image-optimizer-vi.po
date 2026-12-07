@@ -612,12 +612,12 @@ msgstr "Chỉ trang web thuộc một mạng mà plugin được kích hoạt m�
 
 #: includes/admin/class-rest-controller.php:284
 #: includes/admin/class-settings-import.php:272
-#: includes/api/class-client.php:386
+#: includes/api/class-client.php:415
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:152
+#: includes/folders/class-optimizer.php:163
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:307
+#: includes/media/class-optimizer.php:391
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Trang web này chưa được kết nối với Iminify."
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Chưa tối ưu hóa: máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi tối ưu hóa ảnh này."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:357
+#: includes/media/class-optimizer.php:441
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Chưa gửi: PHP trên máy chủ này không mở được tệp zip. Hãy nhờ nhà cung cấp hosting bật extension zip của PHP."
 
@@ -1682,30 +1682,30 @@ msgstr "Thư mục đó đã có trong danh sách, nằm bên trong %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "Danh sách đã chứa số thư mục tối đa. Hãy xóa bớt một thư mục, hoặc chọn thư mục chứa nhiều thư mục trong số đó."
 
-#: includes/folders/class-optimizer.php:160
-#: includes/media/class-optimizer.php:315
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:399
 msgid "Update the Iminify plugin first."
 msgstr "Hãy cập nhật plugin Iminify trước."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:325
+#: includes/folders/class-optimizer.php:181
+#: includes/media/class-optimizer.php:409
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Tài khoản của bạn đã dùng hết số ảnh trong ngày. Đợt tiếp theo mở vào %s."
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:337
-#: includes/media/class-optimizer.php:352
+#: includes/folders/class-optimizer.php:189
+#: includes/media/class-optimizer.php:421
+#: includes/media/class-optimizer.php:436
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "Máy chủ sắp hết dung lượng ổ đĩa. Hãy giải phóng bớt dung lượng, rồi tối ưu hóa ảnh này."
 
-#: includes/folders/class-optimizer.php:185
-#: includes/media/class-optimizer.php:333
+#: includes/folders/class-optimizer.php:196
+#: includes/media/class-optimizer.php:417
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Không có bản gốc nào của ảnh này được giữ lại, nên không thể tối ưu hóa lại."
 
-#: includes/folders/class-optimizer.php:191
+#: includes/folders/class-optimizer.php:202
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Ảnh này quá lớn để gửi: vượt quá dung lượng tệp mà gói của bạn cho phép, hoặc vượt quá bộ nhớ mà máy chủ này có thể xử lý."
 
@@ -1765,15 +1765,15 @@ msgstr "Không có ảnh đã tối ưu hóa nào thiếu thứ mà trang web c�
 msgid "Every image is already optimized or on its way."
 msgstr "Mọi ảnh đều đã được tối ưu hóa hoặc đang được xử lý."
 
-#: includes/media/class-optimizer.php:236
+#: includes/media/class-optimizer.php:320
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Ảnh này đã thay đổi kể từ khi Iminify tối ưu hóa, nên hãy tối ưu hóa lại ảnh."
 
-#: includes/media/class-optimizer.php:240
+#: includes/media/class-optimizer.php:324
 msgid "This image lacks nothing your site asks for now."
 msgstr "Ảnh này không thiếu thứ gì mà trang web của bạn hiện yêu cầu."
 
-#: includes/media/class-optimizer.php:347
+#: includes/media/class-optimizer.php:431
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Bản gốc của ảnh này quá lớn để gửi: vượt quá dung lượng tệp mà gói của bạn cho phép, hoặc vượt quá bộ nhớ mà máy chủ này có thể xử lý."
 

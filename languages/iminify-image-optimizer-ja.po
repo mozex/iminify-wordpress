@@ -612,12 +612,12 @@ msgstr "参加できるのは、プラグインが有効化されているサイ
 
 #: includes/admin/class-rest-controller.php:284
 #: includes/admin/class-settings-import.php:272
-#: includes/api/class-client.php:386
+#: includes/api/class-client.php:415
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:152
+#: includes/folders/class-optimizer.php:163
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:307
+#: includes/media/class-optimizer.php:391
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "このサイトは Iminify に接続されていません。"
@@ -1448,7 +1448,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "未最適化: サーバーのディスク容量が不足しています。空き容量を確保してから、この画像を最適化してください。"
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:357
+#: includes/media/class-optimizer.php:441
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "未送信: このサーバーの PHP は zip ファイルを開けません。PHP の zip 拡張機能を有効にするよう、ホスティング会社に依頼してください。"
 
@@ -1682,30 +1682,30 @@ msgstr "そのフォルダーはすでにリストにあります (%s 内)。"
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "リストに追加できるフォルダーの上限に達しています。いずれかを削除するか、複数のフォルダーを含む上位のフォルダーを選択してください。"
 
-#: includes/folders/class-optimizer.php:160
-#: includes/media/class-optimizer.php:315
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:399
 msgid "Update the Iminify plugin first."
 msgstr "先に Iminify プラグインを更新してください。"
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:325
+#: includes/folders/class-optimizer.php:181
+#: includes/media/class-optimizer.php:409
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "アカウントの本日の画像枠を使い切りました。次の枠は %s に開きます。"
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:337
-#: includes/media/class-optimizer.php:352
+#: includes/folders/class-optimizer.php:189
+#: includes/media/class-optimizer.php:421
+#: includes/media/class-optimizer.php:436
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "サーバーのディスク容量が不足しています。空き容量を確保してから、この画像を最適化してください。"
 
-#: includes/folders/class-optimizer.php:185
-#: includes/media/class-optimizer.php:333
+#: includes/folders/class-optimizer.php:196
+#: includes/media/class-optimizer.php:417
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "元の画像が保持されていないため、この画像は再最適化できません。"
 
-#: includes/folders/class-optimizer.php:191
+#: includes/folders/class-optimizer.php:202
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "この画像は大きすぎて送信できません。プランのファイルサイズ上限を超えているか、このサーバーのメモリに収まりません。"
 
@@ -1765,15 +1765,15 @@ msgstr "最適化済みの画像で、現在のサイトの設定に対して不
 msgid "Every image is already optimized or on its way."
 msgstr "すべての画像がすでに最適化済みか処理中です。"
 
-#: includes/media/class-optimizer.php:236
+#: includes/media/class-optimizer.php:320
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "この画像は Iminify が最適化した後に変更されているため、代わりに再最適化してください。"
 
-#: includes/media/class-optimizer.php:240
+#: includes/media/class-optimizer.php:324
 msgid "This image lacks nothing your site asks for now."
 msgstr "この画像には、現在のサイトの設定に対して不足しているものはありません。"
 
-#: includes/media/class-optimizer.php:347
+#: includes/media/class-optimizer.php:431
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "この画像は元の画像が大きすぎて送信できません。プランのファイルサイズ上限を超えているか、このサーバーのメモリに収まりません。"
 

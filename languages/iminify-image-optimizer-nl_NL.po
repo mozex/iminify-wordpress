@@ -615,12 +615,12 @@ msgstr "Alleen een site van een netwerk waarvoor de plugin actief is, kan zich e
 
 #: includes/admin/class-rest-controller.php:284
 #: includes/admin/class-settings-import.php:272
-#: includes/api/class-client.php:386
+#: includes/api/class-client.php:415
 #: includes/class-connection.php:529
-#: includes/folders/class-optimizer.php:152
+#: includes/folders/class-optimizer.php:163
 #: includes/media/class-alt-text.php:238
 #: includes/media/class-bulk.php:268
-#: includes/media/class-optimizer.php:307
+#: includes/media/class-optimizer.php:391
 #: includes/media/class-queue.php:137
 msgid "This site isn't connected to Iminify."
 msgstr "Deze site is niet verbonden met Iminify."
@@ -1472,7 +1472,7 @@ msgid "Not optimized: the server is low on disk space. Free some up, then optimi
 msgstr "Niet geoptimaliseerd: de server heeft weinig schijfruimte. Maak wat ruimte vrij en optimaliseer deze afbeelding daarna."
 
 #: includes/class-reasons.php:165
-#: includes/media/class-optimizer.php:357
+#: includes/media/class-optimizer.php:441
 msgid "Not sent: this server's PHP can't open zip files. Ask your host to turn on PHP's zip extension."
 msgstr "Niet verzonden: de PHP van deze server kan geen zipbestanden openen. Vraag je hostingprovider om de zip-extensie van PHP in te schakelen."
 
@@ -1706,30 +1706,30 @@ msgstr "Die map staat al in de lijst, binnen %s."
 msgid "The list holds as many folders as it can. Remove one, or choose the folder that holds several of them."
 msgstr "De lijst bevat al het maximale aantal mappen. Verwijder er een, of kies de map waar er meerdere in staan."
 
-#: includes/folders/class-optimizer.php:160
-#: includes/media/class-optimizer.php:315
+#: includes/folders/class-optimizer.php:171
+#: includes/media/class-optimizer.php:399
 msgid "Update the Iminify plugin first."
 msgstr "Update eerst de Iminify plugin."
 
 #. translators: %s: the date and time the next batch opens.
-#: includes/folders/class-optimizer.php:170
-#: includes/media/class-optimizer.php:325
+#: includes/folders/class-optimizer.php:181
+#: includes/media/class-optimizer.php:409
 #, php-format
 msgid "Your account's images for the day are used up. The next batch opens on %s."
 msgstr "Je account heeft voor vandaag geen afbeeldingen meer. De volgende batch gaat open op %s."
 
-#: includes/folders/class-optimizer.php:178
-#: includes/media/class-optimizer.php:337
-#: includes/media/class-optimizer.php:352
+#: includes/folders/class-optimizer.php:189
+#: includes/media/class-optimizer.php:421
+#: includes/media/class-optimizer.php:436
 msgid "The server is low on disk space. Free some up, then optimize this image."
 msgstr "De server heeft weinig schijfruimte. Maak wat ruimte vrij en optimaliseer deze afbeelding daarna."
 
-#: includes/folders/class-optimizer.php:185
-#: includes/media/class-optimizer.php:333
+#: includes/folders/class-optimizer.php:196
+#: includes/media/class-optimizer.php:417
 msgid "No original of this image was kept, so it can't be optimized again."
 msgstr "Er is geen origineel van deze afbeelding bewaard, dus ze kan niet opnieuw worden geoptimaliseerd."
 
-#: includes/folders/class-optimizer.php:191
+#: includes/folders/class-optimizer.php:202
 msgid "This image is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Deze afbeelding is te groot om te versturen: groter dan je abonnement toestaat, of meer dan het geheugen van deze server aankan."
 
@@ -1789,15 +1789,15 @@ msgstr "Geen enkele geoptimaliseerde afbeelding mist iets wat je site nu vraagt.
 msgid "Every image is already optimized or on its way."
 msgstr "Elke afbeelding is al geoptimaliseerd of onderweg."
 
-#: includes/media/class-optimizer.php:236
+#: includes/media/class-optimizer.php:320
 msgid "This image has changed since Iminify optimized it, so optimize it again instead."
 msgstr "Deze afbeelding is gewijzigd sinds Iminify ze optimaliseerde, dus optimaliseer ze in plaats daarvan opnieuw."
 
-#: includes/media/class-optimizer.php:240
+#: includes/media/class-optimizer.php:324
 msgid "This image lacks nothing your site asks for now."
 msgstr "Deze afbeelding mist niets wat je site nu vraagt."
 
-#: includes/media/class-optimizer.php:347
+#: includes/media/class-optimizer.php:431
 msgid "This image's original is too large to send: past your plan's file size, or more than this server's memory can hold."
 msgstr "Het origineel van deze afbeelding is te groot om te versturen: groter dan je abonnement toestaat, of meer dan het geheugen van deze server aankan."
 
@@ -3748,13 +3748,13 @@ msgstr "%1$s wordt %2$s"
 #, php-format,js-format
 msgid "Waiting for %s image already on its way to Iminify. The run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. The run sends its own as they finish."
-msgstr[0] "Wacht op %s afbeelding die al onderweg is naar Iminify. Zodra die afbeelding klaar is, verzendt het uitvoeren zijn eigen afbeeldingen."
-msgstr[1] "Wacht op %s afbeeldingen die al onderweg zijn naar Iminify. Zodra die afbeeldingen klaar zijn, verzendt het uitvoeren zijn eigen afbeeldingen."
+msgstr[0] "Wacht op %s afbeelding die al onderweg is naar Iminify. Zodra die afbeelding klaar is, verzendt het programma zijn eigen."
+msgstr[1] "Wacht op %s afbeeldingen die al onderweg zijn naar Iminify. Zodra die afbeeldingen klaar zijn, verzendt het programma zijn eigen afbeeldingen."
 
 #. translators: %s: how many images.
 #: assets/build/bulk.js:16
 #, js-format
 msgid "Waiting for %s image already on its way to Iminify. Keep this page open: the run sends its own as it finishes."
 msgid_plural "Waiting for %s images already on their way to Iminify. Keep this page open: the run sends its own as they finish."
-msgstr[0] "Wacht op %s afbeelding die al onderweg is naar Iminify. Houd deze pagina open: zodra die afbeelding klaar is, verzendt het uitvoeren zijn eigen afbeeldingen."
-msgstr[1] "Wacht op %s afbeeldingen die al onderweg zijn naar Iminify. Houd deze pagina open: zodra die afbeeldingen klaar zijn, verzendt het uitvoeren zijn eigen afbeeldingen."
+msgstr[0] "Wachten op %s afbeelding, die al onderweg is naar Iminify. Houd deze pagina open: het programma stuurt de afbeelding zelf door zodra het klaar is."
+msgstr[1] "Wachten op %s afbeeldingen, die al onderweg zijn naar Iminify. Houd deze pagina open: het programma stuurt de afbeelding zelf door zodra het klaar is."
