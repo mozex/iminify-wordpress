@@ -4,7 +4,7 @@ Tags: image optimization, compress images, optimize images, webp, avif
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,11 @@ Ask in the [support forum](https://wordpress.org/support/plugin/iminify-image-op
 7. More settings: a size limit in KB, AI alt text in the language you pick, backups, and how the copies reach your pages.
 
 == Changelog ==
+
+= 1.0.4 =
+* A bulk run checks an image every 10 seconds while Iminify makes its files, instead of every 5, so a large library spends about a third fewer requests on checks and finished images are still written back within seconds.
+* Checks on images in other folders stay within half the requests a minute your plan allows, like the library's.
+* With WP Rocket's WebP compatibility on, choosing "Don't change the pages" now stops WP Rocket from serving the WebP copies too.
 
 = 1.0.3 =
 * Bulk optimization goes through a large library faster. Up to 300 files can be on their way to Iminify at once (150 before), and the site checks an image 5 seconds after sending it instead of 15, then again as Iminify makes its files, so a finished image no longer holds a place while Iminify waits for the next.
